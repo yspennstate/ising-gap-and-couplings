@@ -1,0 +1,120 @@
+\section{Strong contacts and low temperature}\label{sec:low}
+\leavevmode\phantomsection\label{def:Cstar}In this section there are $n$ sites, $V$ is the set of sites, $C_*=\min_vC_v$ and $C_\Sigma=\sum_vC_v$.
+
+\begin{theorem}\label{thm:strong}
+Let $n\ge4$, and let $J_{ac}\ge L$ and $J_{bc}\ge L$ for every site $c\ne a,b$, where
+\[ e^{4L}\ \ge\ 2^{2n-3}(n-1)^2\,\frac{C_\Sigma}{C_*} . \]
+Let the couplings between the other sites be arbitrary, possibly zero. Then the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{theorem}
+\begin{corollary}\label{cor:low}
+Let $n\ge4$, let the clocks be fixed, and let $J_{ij}>0$ for all pairs. There is $\beta_0$ such that for $\beta\ge\beta_0$ the gap of the system with couplings $\beta J_{ij}$ is nonincreasing in every coupling.
+\end{corollary}
+For $n\le4$ both statements hold without conditions, by Theorem~\ref{thm:four}. With unit clocks one may take $L=2.31$ for $n=5$. For the corollary at a pair $a,b$ it is enough that the couplings of $a$ and $b$ to all other sites are positive.
+
+Both statements follow from a bound for all graphs. Put $J_{ab}=0$ and let the graph of the positive couplings be connected. \leavevmode\phantomsection\label{def:XE}We describe a configuration by the set $X\subseteq V$ of its minus spins. Let $J(X,Y)$ be the sum of $J_{ij}$ over $i\in X$, $j\in Y$, let
+$E(X)=J(X,V\setminus X)$, and give $X$ the weight $w_X=e^{-2E(X)}$. This is $\mu_J$ up to a constant factor. For all $X,Y\subseteq V$
+\begin{align}
+E(X\cup Y)+E(X\cap Y)&=E(X)+E(Y)-2J(X\setminus Y,Y\setminus X),\label{eq:sub1}\\
+E(X\setminus Y)+E(Y\setminus X)&=E(X)+E(Y)-2J(X\cap Y,V\setminus(X\cup Y)).\label{eq:sub2}
+\end{align}
+\leavevmode\phantomsection\label{def:GammaE}Let $\Gamma$ be the least number such that one can go from $\emptyset$ to $V$ by changing one site at a time without leaving $\{E\le\Gamma\}$. Let $\mathcal A$ be the family of sets which contain exactly one of $a,b$.
+
+\begin{lemma}\label{lem:nested}
+There is an order $v_1,\dots,v_n$ of the sites such that $E(\{v_1,\dots,v_t\})\le\Gamma$ for all $t$.
+\end{lemma}
+\begin{proof}
+This is the argument of Bienstock and Seymour \cite{BS}. Let $T$ be the length of a path as in the definition of $\Gamma$. Consider the sequences $\emptyset=X_0,X_1,\dots,X_T=V$ with $E(X_i)\le\Gamma$ and $|X_i\setminus X_{i-1}|\le1$ for all $i$. Choose one for which $\sum E(X_i)$ is least, and among these one
+for which $\sum|X_i|$ is least. Replacing $X_i$ by $X_{i-1}\cup X_i$ keeps the condition on the differences, so $E(X_{i-1}\cup X_i)\ge E(X_i)$. By \eqref{eq:sub1}, $E(X_{i-1}\cap X_i)\le E(X_{i-1})$. Replacing $X_{i-1}$ by $X_{i-1}\cap X_i$ also keeps the condition, so
+$|X_{i-1}\cap X_i|\ge|X_{i-1}|$, that is, $X_{i-1}\subseteq X_i$. Drop the repetitions.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:MA}Let $A\in\mathcal A$ with $a\in A$. For an order as in the lemma put $X_t=\{v_1,\dots,v_t\}$ and $b=v_\tau$, and let $M$ be the largest of the numbers
+\[ E(X_t\cup A)\quad(0\le t<\tau),\qquad E(X_t\setminus A)\quad(\tau\le t\le n). \]
+Let $M_A$ be the least value of $M$ over such orders. If $b\in A$, define $M_A$ with $a$ and $b$ exchanged. Put $\delta=\min_{A\in\mathcal A}\bigl(\Gamma+E(A)-M_A\bigr)$. By \eqref{eq:sub1} and \eqref{eq:sub2}, $\delta\ge0$.
+
+\begin{theorem}\label{thm:height}
+Let the graph of the positive couplings other than $J_{ab}$ be connected. If $2^{2n-3}(n-1)^2(C_\Sigma/C_*)\,e^{-2\delta}\le1$, the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{theorem}
+\begin{proof}
+\leavevmode\phantomsection\label{def:DN}Let $g$ be the gap at $J_{ab}=0$ and $f$ an odd increasing eigenfunction, see Lemma~\ref{lem:eigen}. As a function of the set of minus spins $f$ is decreasing, and $f(V\setminus X)=-f(X)$. Let
+\[ D=\sum_{A\in\mathcal A}w_A\,e_0(f)(A),\qquad N=\sum_{A\in\mathcal A}w_A\,f(A)^2 . \]
+By Lemma~\ref{lem:criterion} it is enough to show $D\ge gN$.
+
+\emph{Upper bound for $g$.} \leavevmode\phantomsection\label{def:BB}Let $\mathcal B$ be the family of sets that can be reached from $\emptyset$ through sets with $E<\Gamma$, and let $\mathcal B'$ be the family of their complements. By the definition of $\Gamma$ these families are disjoint, and no change of one site leads from one to the other. As the graph is connected, $\Gamma>0$, so $\emptyset\in\mathcal B$. Let $h=1$ on $\mathcal B$, $h=-1$ on $\mathcal B'$ and $h=0$ elsewhere. Then
+$h$ is odd and $\sum w_Xh(X)^2\ge w_\emptyset+w_V=2$. If $h$ differs at $X$ and at $X'$, where $X'$ arises from $X$ by a change at $v$, then one of the two sets has $E\ge\Gamma$, so $C_vw_Xw_{X'}/(w_X+w_{X'})\le C_ve^{-2\Gamma}$, and $(h(X)-h(X'))^2=1$. There are $2^{n-1}$ such pairs for each $v$. Hence
+\begin{equation}\label{eq:gup} g\le2^{n-2}C_\Sigma\,e^{-2\Gamma}. \end{equation}
+
+\emph{Lower bound for $D$.} We claim that
+\begin{equation}\label{eq:Dlow} D\ \ge\ \frac{C_*}{(n-1)^2}\,e^{-2M_A}f(A)^2\qquad(A\in\mathcal A,\ f(A)>0). \end{equation}
+As $a$ and $b$ may be exchanged, let $a\in A$. \leavevmode\phantomsection\label{def:Yt}Take an order for which $M=M_A$, and put $Y_t=X_t\cup A$ for $t<\tau$ and $Y_t=X_t\setminus A$ for $t\ge\tau$. These sets are in $\mathcal A$: for $t<\tau$ they contain $a$ and not $b$, for $t\ge\tau$ they
+contain $b$ and not $a$. We have $Y_0=A$ and $Y_n=V\setminus A$, so $f(Y_0)-f(Y_n)=2f(A)$. The step at which $a$ enters $X_t$ does not change $Y_t$. So there is another step with $f(Y_{t-1})-f(Y_t)\ge d$, where $d=2f(A)/(n-1)$.
+
+If $t\ne\tau$, then $Y_{t-1}$ and $Y_t$ differ at one site $v\ne a,b$. The two sets contribute to $D$ at least
+\[ C_v\,\frac{w_{Y_{t-1}}w_{Y_t}}{w_{Y_{t-1}}+w_{Y_t}}\,d^2\ \ge\ \frac{C_*}{2}\,e^{-2M}d^2 . \]
+If $t=\tau$, let $P=Y_{\tau-1}=X_{\tau-1}\cup A$ and $Z=X_{\tau-1}\setminus A$, so that $Y_\tau=Z\cup\{b\}$. As $Z\subseteq P$ and $f$ is decreasing, both $f(P)-f(P\cup\{b\})$ and $f(Z)-f(Z\cup\{b\})$ are at least $f(P)-f(Z\cup\{b\})\ge d$. By \eqref{eq:sub1}, $E(P\cup\{b\})-E(P)\le E(Z\cup\{b\})-E(Z)$. So $E(P\cup\{b\})\le E(P)$ or $E(Z)\le E(Z\cup\{b\})$. In the
+first case the term of $D$ at $P$ with the site $b$ is
+\[ C_bw_P\Bigl(\frac{w_{P\cup\{b\}}}{w_P+w_{P\cup\{b\}}}\Bigr)^2\bigl(f(P)-f(P\cup\{b\})\bigr)^2\ \ge\ \frac{C_*}{4}\,e^{-2M}d^2 . \]
+In the second case the term at $Z\cup\{b\}$ has the same lower bound. In all cases $D\ge\frac14C_*e^{-2M}d^2$, which is \eqref{eq:Dlow}.
+
+\emph{Conclusion.} The numbers $w_A$ and $f(A)^2$ are the same for $A$ and $V\setminus A$, and $f(V\setminus A)=-f(A)$. So $N$ is twice the sum of $w_Af(A)^2$ over the sets $A\in\mathcal A$ with $f(A)>0$. There are at most $2^{n-2}$ of them, and $M_A-E(A)\le\Gamma-\delta$. By \eqref{eq:Dlow}, $N\le2^{n-1}(n-1)^2C_*^{-1}e^{2\Gamma-2\delta}D$. With \eqref{eq:gup} this gives $gN\le2^{2n-3}(n-1)^2(C_\Sigma/C_*)e^{-2\delta}D\le D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+We show that $\delta\ge2L$. First, $E(X)\ge2L$ for every $X\ne\emptyset,V$. If $X$ separates $a$ from $b$, each of the other $n-2\ge2$ sites is separated from $a$ or from $b$. If $X$ contains neither $a$ nor $b$, a site $c\in X$ contributes at least $J_{ac}+J_{bc}$. If $X$ contains both, pass to the complement. In particular $\Gamma\ge2L$.
+
+Let $a\in A$, $b\notin A$ and take any order as in Lemma~\ref{lem:nested}. For $t<\tau$ we have $b\notin X_t$, and by \eqref{eq:sub1}
+\[ \Gamma+E(A)-E(X_t\cup A)=\Gamma-E(X_t)+E(X_t\cap A)+2J(X_t\setminus A,A\setminus X_t). \]
+If $X_t\cap A\ne\emptyset$, the term $E(X_t\cap A)$ is at least $2L$. If $X_t\cap A=\emptyset$ and $X_t\ne\emptyset$, then $X_t$ contains a site $c\ne a,b$, and the last term is at least $2J_{ac}$. If $X_t=\emptyset$, use $\Gamma\ge2L$. For $t\ge\tau$ we have $b\in X_t$, and by \eqref{eq:sub2}
+\[ \Gamma+E(A)-E(X_t\setminus A)=\Gamma-E(X_t)+E(A\setminus X_t)+2J(X_t\cap A,V\setminus(X_t\cup A)). \]
+If $A\not\subseteq X_t$, the term $E(A\setminus X_t)$ is at least $2L$. If $A\subseteq X_t\ne V$, there is a site $c\ne a,b$ outside $X_t$, and the last term is at least $2J_{ac}$. If $X_t=V$, use $\Gamma\ge2L$. The case $b\in A$ is the same with $a$ and $b$ exchanged. So $\delta\ge2L$, and Theorem~\ref{thm:height} applies.
+\end{proof}
+
+If the graph remains connected without the edge $ab$, Theorem~\ref{thm:height} gives monotonicity at low temperature whenever $\delta>0$. This can fail on sparse graphs. If every order as in Lemma~\ref{lem:nested} has a set $X_t$ with $E(X_t)=\Gamma$ which contains neither $a$ nor $b$ and no neighbour of $a$, then $\delta=0$, as the choice $A=\{a\}$ shows. For example, take two triangles with couplings $1$, choose one site in each, and join both $a$ and $b$ to these two sites by couplings $\frac1{10}$. Then $\Gamma=2$ and $\delta=0$.
+
+\input{lowall}
+
+\subsection*{Two weakly attached sites}
+The next result holds at any temperature. It concerns two new sites with small contacts.
+\begin{theorem}\label{thm:weak}
+Let $B$ be a connected system whose gap $g_B$ is nonincreasing in the coupling of every pair of sites of $B$, also of pairs with coupling zero. Attach two sites $a,b$ with $J_{ac}=\varepsilon h_c$, $J_{bc}=\varepsilon k_c$ for $c\in B$, where $h,k\ge0$ are not identically zero, and with clocks $C_a,C_b>g_B$. If $\varepsilon>0$ is small enough, depending on $B$, $h$, $k$ and the clocks, the
+gap of the system with $a$ and $b$ is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{theorem}
+By Theorem~\ref{thm:four} the assumption on monotonicity can be dropped if $B$ has at most four sites. This gives examples with six sites in which $a$ and $b$ may be joined to any sites of $B$.
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:weakB}For a site $p$ let $H_p$ be the field at $p$, $D_pf$ the value of $f$ at $\sigma_p=1$ minus that at $\sigma_p=-1$, and $T_pf=\frac12C_p\operatorname{sech}^2(H_p)D_pf$. This function does not depend on $\sigma_p$.
+
+\emph{The derivative of the gap.} If the graph is connected, the gap $g$ is simple on odd functions by Lemma~\ref{lem:simple}. With the odd eigenfunction $f$ its derivative in $J_{pq}$ is $E[\sigma_p\sigma_q(e(f)-gf^2)]/E[f^2]$, as in the proof of Lemma~\ref{lem:deriv}. At $J_{pq}=0$ this is the derivative from the right. Since $gf=\sum_vC_v(f-P_vf)$, we have $e(f)-gf^2=-\sum_vC_vP_vf\,(f-P_vf)$. The terms with $v\ne p,q$ have mean zero after
+multiplication by $\sigma_p\sigma_q$, and the conditional covariance of $\sigma_p$ and $f$ given the other spins is $\frac12\operatorname{sech}^2(H_p)D_pf$. So
+\begin{equation}\label{eq:dgap}
+\frac{\partial g}{\partial J_{pq}}=-\frac{E[\sigma_q\,T_pf\,P_pf]+E[\sigma_p\,T_qf\,P_qf]}{E[f^2]} .
+\end{equation}
+
+\emph{Expansion.} Let $J_{ab}=0$. \leavevmode\phantomsection\label{def:expand}Let $\varphi$ be the odd increasing gap eigenfunction of $B$, let $E_B$ and $\mathcal L$ be the mean and the generator of $B$, and let $u_p=T_p\varphi\ge0$ for $p\in B$. Put $u_h=\sum_ph_pu_p$ and $u_k=\sum_pk_pu_p$. At $\varepsilon=0$ the odd eigenfunctions which depend on $\sigma_a$ or $\sigma_b$ have eigenvalues at least $\min(C_a,C_b)>g_B$. So for small $\varepsilon$ the gap of the large system is simple on odd functions and tends to $g_B$, and its odd eigenfunction can be expanded as
+\[ f=\varphi+\varepsilon\sigma_a\alpha+\varepsilon\sigma_b\beta+\varepsilon^2\sigma_a\sigma_b\gamma+\varepsilon^2\rho+O(\varepsilon^3), \]
+with functions $\alpha,\beta,\gamma,\rho$ on $B$. Comparing coefficients in the eigenvalue equation gives
+\begin{align*}
+(C_a-g_B-\mathcal L)\alpha&=u_h,\qquad (C_b-g_B-\mathcal L)\beta=u_k,\\
+(C_a+C_b-g_B-\mathcal L)\gamma&=\sum_{p\in B}(h_pT_p\beta+k_pT_p\alpha)-2\sum_{p\in B}h_pk_p\tanh(H_p)u_p .
+\end{align*}
+Here $T_p$ and $H_p$ are those of $B$. Put $s_h=\sum_ph_p\sigma_p$ and $s_k=\sum_pk_p\sigma_p$. The mean of $\sigma_b$ given the spins of $B$ is $\varepsilon s_k+O(\varepsilon^3)$. \leavevmode\phantomsection\label{def:Sweak}Inserting the expansion in \eqref{eq:dgap} for the pair $a,b$ we get $\partial g/\partial J_{ab}=-\varepsilon^2S/E_B[\varphi^2]+O(\varepsilon^3)$ with
+\[ S=(C_a+C_b)\bigl(E_B[\alpha\beta]+E_B[\gamma\varphi]\bigr)+C_aE_B[\alpha\varphi s_k]+C_bE_B[\beta\varphi s_h]. \]
+
+\emph{The sign of $S$.} Pairing the equation for $\gamma$ with $\varphi$ and using $-\mathcal L\varphi=g_B\varphi$ we find
+\[ (C_a+C_b)E_B[\gamma\varphi]=\sum_pE_B[\varphi(h_pT_p\beta+k_pT_p\alpha)]-2\sum_ph_pk_pE_B[\varphi\tanh(H_p)u_p]. \]
+For $q\in B$ one checks that $P_q(\varphi\sigma_q)=\tanh(H_q)P_q\varphi+u_q/C_q$ and
+\[ -\mathcal L(\varphi\sigma_q)=g_B\varphi\sigma_q+C_q(\sigma_q-\tanh H_q)P_q\varphi-u_q . \]
+Pairing the equation for $\alpha$ with $\varphi\sigma_q$ gives
+\[ C_aE_B[\alpha\varphi\sigma_q]=E_B[\varphi\sigma_qu_h]+E_B[\alpha u_q]-E_B[\varphi T_q\alpha], \]
+and there is a similar identity for $\beta$. In the sum the terms with $T_p\alpha$ and $T_p\beta$ cancel, and
+\begin{multline*}
+S=\sum_{p,q\in B}h_pk_q\bigl(E_B[\varphi\sigma_qu_p]+E_B[\varphi\sigma_pu_q]\bigr)-2\sum_ph_pk_pE_B[\varphi\tanh(H_p)u_p]\\
+{}+E_B[\alpha u_k]+E_B[\beta u_h]+(C_a+C_b)E_B[\alpha\beta].
+\end{multline*}
+For $p\ne q$ the bracket is $-E_B[\varphi^2]\,\partial g_B/\partial J_{pq}\ge0$, by \eqref{eq:dgap} for $B$. For $p=q$ it is $2E_B[u_pP_p(\varphi\sigma_p)]=2E_B[u_p\tanh(H_p)P_p\varphi]+2E_B[u_p^2]/C_p$. The first part cancels the corresponding term of the second sum. So the first line is nonnegative.
+
+It remains to see that the second line is positive. No $D_p\varphi$ is identically zero. Otherwise take the difference in $\sigma_p$ of the equation $\sum_vC_v(\varphi-P_v\varphi)=g_B\varphi$. As $\varphi$ and $D_v\varphi$ do not depend on $\sigma_p$, this gives $\sum_{v\ne p}C_vD_v\varphi\,(\tanh H_v|_{\sigma_p=1}-\tanh H_v|_{\sigma_p=-1})=0$. All terms are nonnegative, so $D_v\varphi=0$ for all
+neighbours $v$ of $p$. As $B$ is connected, $\varphi$ would be constant. So $u_h$ and $u_k$ are nonnegative and not zero. The resolvents of the irreducible generator $\mathcal L$ at the positive numbers $C_a-g_B$ and $C_b-g_B$ have positive kernels, so $\alpha,\beta>0$ and $S>0$.
+
+For small $\varepsilon$ the derivative at $J_{ab}=0$ is therefore negative. Up to a positive factor it is $-E_{\nu_-}[e_0(f)-gf^2]$, as the mean of $e_0(f)-gf^2$ at $J_{ab}=0$ is zero, and Lemma~\ref{lem:criterion} gives the claim.
+\end{proof}

@@ -1,0 +1,43 @@
+\subsection*{One weakly attached site, and systems built site by site}
+With one new site the derivative of the gap has a sign already at first order in $\varepsilon$.
+\begin{theorem}\label{thm:onesite}
+Let $B$ be as in Theorem~\ref{thm:weak}. Attach one site $a$ with a clock $C_a>g_B$, and let $b\in B$. Let $J_{ac}=\varepsilon h_c$ for $c\in B$, $c\ne b$, where the numbers $h_c\ge0$ are not all zero. If $\varepsilon>0$ is small enough, depending on $B$, $h$ and $C_a$, the gap of the system
+with $a$ is nonincreasing in $J_{ab}$ on $[0,\infty)$. At $J_{ab}=0$ its derivative in $J_{ab}$ is negative.
+\end{theorem}
+\begin{proof}
+We use the notation of the last proof, with $h_b=0$, and let $J_{ab}=0$. As there, the gap is simple on odd functions for small $\varepsilon$, and $f=\varphi+\varepsilon\sigma_a\alpha+O(\varepsilon^2)$ with the same $\alpha$ as there. The law of the spins of $B$ differs from its law without $a$ by $O(\varepsilon^2)$, and the mean of $\sigma_a$ given these
+spins is $\varepsilon s_h+O(\varepsilon^3)$. So
+\[ E[\sigma_b\,T_af\,P_af]=\varepsilon\,C_aE_B[\alpha\varphi\sigma_b]+O(\varepsilon^2). \]
+Since $T_bf=u_b+\varepsilon\sigma_aT_b\alpha+O(\varepsilon^2)$ and $P_bf=P_b\varphi+\varepsilon\sigma_aP_b\alpha+O(\varepsilon^2)$, and since $s_h$, $u_b$ and $T_b\alpha$ do not depend on $\sigma_b$,
+\[ E[\sigma_a\,T_bf\,P_bf]=\varepsilon\bigl(E_B[\varphi s_hu_b]+E_B[\varphi T_b\alpha]+E_B[\alpha u_b]\bigr)+O(\varepsilon^2). \]
+\leavevmode\phantomsection\label{def:Sone}We add the two and use the identity for $C_aE_B[\alpha\varphi\sigma_q]$ of the last proof with $q=b$. The terms with $T_b\alpha$ cancel, and \eqref{eq:dgap} gives $\partial g/\partial J_{ab}=-\varepsilon S_1/E_B[\varphi^2]+O(\varepsilon^2)$ with
+\[ S_1=\sum_{c\ne b}h_c\bigl(E_B[\varphi\sigma_bu_c]+E_B[\varphi\sigma_cu_b]\bigr)+2E_B[\alpha u_b]. \]
+The bracket is $-E_B[\varphi^2]\,\partial g_B/\partial J_{bc}\ge0$ by \eqref{eq:dgap} for $B$. As in the last proof $\alpha>0$, and $u_b\ge0$ is not zero. So $S_1>0$, and the derivative at $J_{ab}=0$ is negative for small $\varepsilon$. The claim on $[0,\infty)$ follows as before from Lemma~\ref{lem:criterion}.
+\end{proof}
+
+This can be repeated. \leavevmode\phantomsection\label{def:strict}For a system $J$ and a pair $p,q$ let $J^{pq}$ be the system with $J_{pq}$ replaced by $0$. We call $J$ \emph{strict} if for every pair $p,q$ the graph of $J^{pq}$ is connected and the gap of $J^{pq}$ has a negative derivative in $J_{pq}$ at $J_{pq}=0$. By
+Lemma~\ref{lem:criterion} the gap of a strict system is nonincreasing in every coupling $J_{pq}$ on $[0,\infty)$, the others being kept.
+\begin{theorem}\label{thm:hier}
+\begin{enumerate}
+\item[(a)] Three sites with positive couplings form a strict system, for all clocks.
+\item[(b)] Let $B$ be strict, let $C_a\ge\min_{v\in B}C_v$, and let $h\ge0$ have at least two positive entries. For small $\varepsilon>0$ the system obtained from $B$ by attaching $a$ with $J_{ac}=\varepsilon h_c$ for all $c\in B$ is strict.
+\end{enumerate}
+\end{theorem}
+\begin{corollary}\label{cor:hier}
+For every $n\ge3$ and all clocks there is a nonempty open set of couplings of the complete graph on $n$ sites for which the gap is nonincreasing in every coupling. The couplings between three chosen sites can be any positive numbers, if one of these sites has the smallest clock.
+\end{corollary}
+The corollary follows from the theorem by adding the sites one at a time. The conditions in the definition of a strict system are open, because the derivative of a simple eigenvalue is continuous in the couplings. When all couplings are small and the clocks are $1$, monotonicity is contained in \cite{SogaFour,Lean725}. In the same way one gets such couplings on every graph whose sites can be ordered so that the first three are joined to each
+other, one of them has the smallest clock, and every later site is joined to at least two earlier ones.
+\begin{proof}[Proof of Theorem~\ref{thm:hier}]
+(a) Let $J^{pq}$ be the path $p,r,q$. By the proof of Lemma~\ref{lem:linear} the gap is the least eigenvalue of $M$. As the path is connected, the eigenvector of $M^T$ for it is positive. So we may take
+$f=x_p\sigma_p+x_r\sigma_r+x_q\sigma_q$ with positive coefficients. Now $T_pf=C_px_p\operatorname{sech}^2(J_{pr})$ is a positive constant, and
+\[ E[\sigma_qP_pf]=x_p\tanh(J_{pr})E[\sigma_q\sigma_r]+x_rE[\sigma_q\sigma_r]+x_q>0 . \]
+The same holds with $p$ and $q$ exchanged, and \eqref{eq:dgap} gives the claim.
+
+(b) For a system on $B$ whose graph is connected the test function $\sigma_v$ shows that the gap is less than $C_v$ for every $v$. So $C_a$ is larger than the gap of $B$ and than the gap of every $B^{pq}$.
+
+Let $p,q\in B$. The graph remains connected when $J_{pq}$ is replaced by $0$, since $B^{pq}$ is connected and $a$ has a contact. As $\varepsilon\to0$ the system tends to $B^{pq}$ together with a free site $a$. There the gap is that of $B^{pq}$ and is simple on odd functions: on $B^{pq}$ this is Lemma~\ref{lem:simple}, and the remaining odd eigenfunctions have the form
+$\sigma_a\psi$ with $\psi$ even, and their eigenvalues are at least $C_a$. A simple eigenvalue and its derivative in $J_{pq}$ are continuous, so for small $\varepsilon$ the derivative is negative.
+
+Let $p=a$ and $q=b\in B$. Then $a$ has a contact with a site $c\ne b$, so the graph is connected at $J_{ab}=0$. Theorem~\ref{thm:onesite} gives the claim: $B$ is connected and its gap is nonincreasing in every coupling. There are finitely many pairs.
+\end{proof}

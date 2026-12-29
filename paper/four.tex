@@ -1,0 +1,115 @@
+\section{Four sites}\label{sec:four}
+In this section we prove Theorem~\ref{thm:four}. The proof is by hand except for Lemma~\ref{lem:cert}. That lemma states seven polynomial inequalities, which are proved by exact computer algebra as described after it. The first two steps hold for any number of sites.
+
+It is enough to treat four sites. If there are fewer, add isolated sites with clock $\min_vC_v$. The gap is at most $\min_vC_v$, because the Dirichlet quotient of $\sigma_v$ is at most $C_v$, so the added
+sites do not change it.
+
+\subsection*{A static inequality}
+Let $V=\{a,b\}\cup H$, where $H$ is finite. We use the notation of Lemma~\ref{lem:merge} with $J_{ab}=0$, and $g$ is the gap at $J_{ab}=0$. \leavevmode\phantomsection\label{def:thetalaw}Let $\theta$ be the law on $\{-1,1\}^H$ with weights
+$e^{H(\sigma)+A-B}$. This is the law of the spins of $H$ under $\nu_-$ given $\sigma_a=+$, $\sigma_b=-$. Let $u$ be an increasing function on $\{-1,1\}^H$, and let $w(\sigma)=u(\sigma)+u(-\sigma)$. \leavevmode\phantomsection\label{def:Dv}Put
+\[ D_au=\tfrac12w^+,\qquad D_bu=\tfrac12w^-,\qquad D_cu(\sigma)=\tfrac12\bigl(u(\sigma^{c+})-u(\sigma^{c-})\bigr)\quad(c\in H), \]
+where $\sigma^{c\pm}$ is $\sigma$ with the spin at $c$ set to $\pm$. All of these are nonnegative. \leavevmode\phantomsection\label{def:Wv}With $\alpha=e^A/(2\cosh A)$ and $\beta=e^B/(2\cosh B)$ put
+\[ W_a=4(1-\alpha)^2\theta,\qquad W_b=4\beta^2\theta,\qquad W_c=\theta\operatorname{Var}_\theta(\sigma_c\mid\text{the other spins of }H)\quad(c\in H), \]
+and $e_v(u)=\sum_\sigma W_v\,(D_vu)^2$ for $v\in V$.
+\leavevmode\phantomsection\label{def:Vfour}Finally let, for the system at $J_{ab}=0$ and with $E_0$ for its mean,
+\[ V_v=E_0\operatorname{Var}(\sigma_v\mid\text{the other spins}),\qquad R_{ij}=E_0[\sigma_i\sigma_j],\qquad r_v=\sqrt{e_v(u)/V_v}. \]
+We have $V_v>0$, and $R_{ij}\ge0$ by the first Griffiths inequality \cite{Griffiths}.
+
+\begin{lemma}\label{lem:static}
+Suppose that for every increasing function $u$ on $\{-1,1\}^H$
+\begin{equation}\label{eq:linear}
+\sum_{i,j\in V}R_{ij}\,r_ir_j\ \ge\ E_\theta[u^2].
+\end{equation}
+Then the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$, for all clocks.
+\end{lemma}
+\begin{proof}
+Let $f$ be an odd increasing eigenfunction for $g$ and let $u(\sigma)=f(+,-,\sigma)$, which is increasing. As $f$ is odd, $E_{\nu_-}[f^2]=E_\theta[u^2]$. In the proof of Lemma~\ref{lem:merge} we saw that
+at $(+,-,\sigma)$ the differences $f-P_af$ and $P_bf-f$ are at least $(1-\alpha)w^+$ and $\beta w^-$. For $c\in H$ the mean of $(f-P_cf)^2$ under $\nu_-$ is $e_c(u)$. Hence
+\[ E_{\nu_-}[e_0(f)]\ \ge\ \sum_{v\in V}C_v\,e_v(u). \]
+Let $G=\sum_vr_v\sigma_v$. It is odd, so its mean is $0$. Given all spins but $\sigma_v$, its variance is $r_v^2$ times that of $\sigma_v$. The definition of $g$ gives
+\[ g\sum_{i,j}R_{ij}r_ir_j=g\,E_0[G^2]\le\sum_vC_vV_vr_v^2=\sum_vC_v\,e_v(u). \]
+With \eqref{eq:linear} we get $E_{\nu_-}[e_0(f)]\ge gE_{\nu_-}[f^2]$. Use Lemma~\ref{lem:criterion}.
+\end{proof}
+
+\subsection*{A bilinear lower bound}
+\leavevmode\phantomsection\label{def:Ov}Let $O_v=\sum_\sigma W_v$.
+\begin{lemma}\label{lem:OV}
+For every finite $H$ we have $O_v\ge V_v$ for all $v\in V$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:Tfour}Put $T=\tanh A$, the conditional mean of $\sigma_a$ at $J_{ab}=0$. As $1-T=2(1-\alpha)$, we have $O_a=E_\theta[(1-T)^2]$. By the symmetry under the flip of all spins,
+\[ V_a=E_0[(\sigma_a-T)^2]=E_0[(1-T)^2\mid\sigma_a=+]. \]
+Under $E_0$ and given $\sigma_a=+$, the law of the spins of $H$ is a mixture of $\theta$, for $\sigma_b=-$, and of the law with weights $e^{H(\sigma)+A+B}$, for $\sigma_b=+$. The density of the second law with respect to $\theta$ is a
+constant times $e^{2B}$, which is increasing. By the FKG inequality for $\theta$ the mean of the decreasing function $(1-T)^2$ under the second law is at most its mean under $\theta$. So $V_a\le O_a$. The case $v=b$ follows by the map
+$\sigma\mapsto-\sigma$ and the exchange of $a$ and $b$.
+
+Let $c\in H$. Given the other spins, the variance of $\sigma_c$ does not depend on $J_{ab}$. Denote it by $F$. Then $O_c=E_{\nu_-}[F]$ and $V_c=E_0[F]$. The law at $J_{ab}=s$ is a mixture of $\nu_-$ and $\nu_+$ in which the weight of $\nu_+$ is
+strictly increasing in $s$. By Lemma~\ref{lem:var} the mean of $F$ is nonincreasing in $s$, so $E_{\nu_+}[F]\le E_{\nu_-}[F]$, and $V_c\le O_c$.
+\end{proof}
+\leavevmode\phantomsection\label{def:Dbar}Let $\bar D_vu=O_v^{-1}\sum_\sigma W_vD_vu$. By the Cauchy--Schwarz inequality $e_v(u)\ge O_v(\bar D_vu)^2$, so $r_v\ge\bar D_vu\ge0$. Since $R_{vv}=1$ and
+$r_v^2=e_v(u)/V_v$, the left side of \eqref{eq:linear} minus the right side is at least $Q(u,u)$, where
+\[ Q(u,u')=\sum_v\frac1{V_v}\sum_\sigma W_v\,D_vu\,D_vu'+\sum_{i\ne j}R_{ij}\,\bar D_iu\,\bar D_ju'-E_\theta[uu']. \]
+\leavevmode\phantomsection\label{def:QS}For $S\subset V$ let $Q_S$ be the same expression with $1/V_v$ replaced by $1/O_v$ for $v\notin S$. As $D_vu,D_vu'\ge0$, we have $Q(u,u')\ge Q_S(u,u')$ for increasing $u,u'$.
+
+\subsection*{The cones for two exterior sites}
+Now let $H=\{c,d\}$. \leavevmode\phantomsection\label{def:chi}Let $\chi$ be the indicator of $\sigma_c=\sigma_d=+$ and $\omega$ that of $\sigma_c=\sigma_d=-$. Write
+\[ u=x_0+x_c\sigma_c+x_d\sigma_d+z\,\sigma_c\sigma_d . \]
+Then $u$ is increasing if and only if $x_c\ge|z|$ and $x_d\ge|z|$, and $w=2(x_0+z\sigma_c\sigma_d)$.
+
+\emph{The region $x_0\ge|z|$.} Here $w\ge0$, so $D_bu=0$ and $D_au=x_0+z\sigma_c\sigma_d$. We have
+\[ u=(x_0-|z|)\,1+(x_c-|z|)\,\sigma_c+(x_d-|z|)\,\sigma_d+|z|\,\eta,\qquad \eta=4\chi\ (z\ge0),\quad \eta=2(1-2\omega)\ (z\le0). \]
+
+\emph{The region $z\ge|x_0|$.} If $\sigma_c=\sigma_d$, then $D_au=x_0+z$ and $D_bu=0$. If $\sigma_c\ne\sigma_d$, then $D_au=0$ and $D_bu=z-x_0$. We have
+\[ u=(x_c-z)\,\sigma_c+(x_d-z)\,\sigma_d+2(z+x_0)\,\chi+(z-x_0)(2\chi-1). \]
+
+The regions $x_0\le-|z|$ and $z\le-|x_0|$ are the images of these two under $u(\sigma)\mapsto-u(-\sigma)$. This map leaves both sides of \eqref{eq:linear} unchanged if $a$ and $b$ are exchanged at the same time. The four regions cover
+all $u$.
+
+In each of the first two regions every $D_v$ is linear in $u$, and the functions in the decomposition lie in the region and have nonnegative coefficients. So $Q$ is bilinear on the region, and $Q(u,u)\ge0$ follows if $Q\ge0$
+on every pair of functions from $\{1,\sigma_c,\sigma_d,\chi\}$, from $\{1,\sigma_c,\sigma_d,1-2\omega\}$ and from $\{\sigma_c,\sigma_d,\chi,2\chi-1\}$.
+
+For the pairs from $\{1,\sigma_c,\sigma_d\}$ this is seen by hand. A function paired with itself gives $O_v/V_v-1$ with $v=a,c,d$, which is nonnegative by Lemma~\ref{lem:OV}. Two different functions give $R_{ij}-E_{\nu_-}[\sigma_i\sigma_j]$ with $i,j\in\{a,c,d\}$.
+Since $E_0$ is a mixture of $\nu_-$ and $\nu_+$, this difference has the sign of $E_{\nu_+}[\sigma_i\sigma_j]-E_{\nu_-}[\sigma_i\sigma_j]$, which is the sign of the covariance of $\sigma_a\sigma_b$ and $\sigma_i\sigma_j$ at $J_{ab}=0$.
+It is nonnegative by the second Griffiths inequality \cite{Griffiths,Ginibre}. The exchange of $c$ and $d$, and the map $u(\sigma)\mapsto-u(-\sigma)$, which takes $2\chi-1$ to $1-2\omega$, reduce the remaining pairs to those in the next lemma.
+
+\begin{lemma}\label{lem:cert}
+Let $H=\{c,d\}$ and $J_{ab}=0$. For all $J_{ac},J_{ad},J_{bc},J_{bd},J_{cd}\ge0$ we have
+\begin{align*}
+&\textup{(E1)}\ \ Q_{\{a\}}(\chi,1)\ge0, &&\textup{(E2)}\ \ Q_{\{c\}}(\chi,\sigma_c)\ge0, &&\textup{(E3)}\ \ Q_S(\chi,\chi)\ge0,\\
+&\textup{(E4)}\ \ Q_\emptyset(1-2\omega,1)\ge0, &&\textup{(E5)}\ \ Q_\emptyset(1-2\omega,\sigma_c)\ge0, &&\textup{(E6)}\ \ Q_\emptyset(1-2\omega,1-2\omega)\ge0,\\
+&\textup{(E7)}\ \ Q_{\{d\}}(\chi,2\chi-1)\ge0,
+\end{align*}
+where in \textup{(E3)} $S=\{a,c\}$ if $J_{bc}\ge J_{bd}$ and $S=\{a,d\}$ if $J_{bc}\le J_{bd}$.
+\end{lemma}
+Lemma~\ref{lem:cert} and Lemma~\ref{lem:static} prove Theorem~\ref{thm:four}.
+
+\subsection*{The computation}
+\leavevmode\phantomsection\label{def:Xi}Let $X_1,\dots,X_5$ be $e^{2J}$ for the couplings $J_{ac},J_{ad},J_{bc},J_{bd},J_{cd}$, in this order. All quantities in Lemma~\ref{lem:cert} are rational functions of $X_1,\dots,X_5$ with integer coefficients, and each inequality takes the form
+$N/D\ge0$, where $N$ and $D$ are polynomials with integer coefficients and $D$ is a product of polynomials with positive coefficients. In (E1), (E2) and (E7) put $X_i=1+t_i$. In (E4), (E5) and (E6) there are two cases. If $X_3\ge X_4$, put
+$X_3=1+t_3+t_4$ and $X_i=1+t_i$ for $i\ne3$, and if $X_4\ge X_3$, exchange the roles of $X_3$ and $X_4$. In (E3) only the case $X_3\ge X_4$ is needed, because the other one is the same statement with $c$ and $d$ exchanged. The proof of
+Lemma~\ref{lem:cert} is that in each of the ten cases every coefficient of $N$, as a polynomial in the variables $t_i\ge0$, is nonnegative. Table~\ref{tab:cert} gives the number of nonzero coefficients.
+
+\begin{table}[ht]
+\begin{tabular}{llrr}
+inequality & case & program 1 & program 2\\ \hline
+(E1) & all & 8383 & 5085\\
+(E2) & all & 23944 & 23944\\
+(E3) & $X_3\ge X_4$ & 140454 & 162608\\
+(E4) & $X_3\ge X_4$ & 11099 & 5138\\
+(E4) & $X_4\ge X_3$ & 11099 & 5138\\
+(E5) & $X_3\ge X_4$ & 10285 & 4626\\
+(E5) & $X_4\ge X_3$ & 9970 & 4459\\
+(E6) & $X_3\ge X_4$ & 5685 & 12499\\
+(E6) & $X_4\ge X_3$ & 5685 & 12499\\
+(E7) & all & 115487 & 115487
+\end{tabular}
+\caption{Number of nonzero coefficients of the expanded numerators. None is negative. The two programs clear denominators differently, so the numbers need not agree.}\label{tab:cert}
+\end{table}
+
+Two programs carried this out, both in exact integer arithmetic. The first, \texttt{certall.py} with the modules \texttt{poly.py}, \texttt{certdef.py} and \texttt{cert3.py}, starts from formulas for the numerators that were simplified by hand. It compares each
+expansion with a direct integer evaluation at three random points. A separate script, \texttt{ident.py}, compares the formulas with the definitions at sixty random rational points. There the definitions are evaluated from the sixteen states in rational arithmetic. The second program,
+\texttt{cert.py}, was written from the statement of the lemma without use of the first. It builds the numerators from the definitions as sums over the sixteen states, and compares them with a rational evaluation at three random integer points.
+The comparisons at random points guard against programming errors and are not part of the proof. The proof uses only the expansions.
+
+Some care in the choice of $S$ and of the cases is needed. With $S=\emptyset$ the inequalities (E1), (E2) and (E3) are false for some couplings. Without the division into cases the numerators of (E3), (E4), (E5) and (E6) in the second program have $3$, $52$, $31$ and $23$ negative
+coefficients.

@@ -1,0 +1,22 @@
+\begin{lemma}\label{lem:fermion}
+Let the graph of the couplings have maximum degree at most $2$, with couplings of any sign and any clocks. As in the proof of Lemma~\ref{lem:linear} write $P_v\sigma_v=\sum_w\alpha_{vw}\sigma_w$. Here we keep the signs of the numbers $\alpha_{vw}$ and put $M_{vw}=C_v(\delta_{vw}-\alpha_{vw})$, so that $-L\sigma_v=\sum_wM_{vw}\sigma_w$. \leavevmode\phantomsection\label{def:MK}For each component $K$ of the graph let $M_K$ be the block of $M$ on $K$. If $K$ is a cycle, let $M_K'$
+be the block obtained when the coupling of one edge of $K$ changes its sign; if $K$ is a path, let $M_K'=M_K$. Then the eigenvalues of all $M_K$ and $M_K'$ are positive. The eigenvalues of $-L$ on the odd functions orthogonal to the linear ones are the following sums. Choose numbers $j_K$ with $0\le j_K\le|K|$
+whose sum is odd and at least $3$. For each $K$ take $j_K$ different members of the list of eigenvalues of $M_K$ if $j_K$ is odd, and of $M_K'$ if $j_K$ is even, and add all the numbers taken. The lists contain eigenvalues with multiplicity.
+\end{lemma}
+\begin{proof}
+\emph{Positivity.} \leavevmode\phantomsection\label{def:Sigma}Let $\Sigma$ be the covariance matrix of the spins and $U$ the diagonal matrix with entries $U_{vv}=E\operatorname{Var}_v\sigma_v>0$. For $w\ne v$ the function $\sigma_v-P_v\sigma_v$ is orthogonal to $\sigma_w$, and its product with $\sigma_v$ has mean $U_{vv}$. So $(I-\alpha)\Sigma=U$ and $M=CU\Sigma^{-1}$, where $C$ is the diagonal matrix of the clocks. This is similar to
+the positive definite matrix $(CU)^{1/2}\Sigma^{-1}(CU)^{1/2}$. Since $\alpha(p,q)$ is odd in $p$ and even in $q$, the change of sign of one coupling changes the sign of the two entries of $\alpha$ on that edge and nothing else. So $M_K'$ belongs to a system of the same kind. Its eigenvalues do not depend on the choice of the edge, because replacing $\sigma_v$ by $-\sigma_v$ changes the signs of both edges of a cycle at $v$ and is a change of basis for $M$.
+
+\emph{Products of degree $j$.} Let $S\subset V$ have $j$ elements. For $v\in S$ we have $P_v\sigma_S=\sum_w\alpha_{vw}\sigma_{S\setminus v}\sigma_w$. The terms with $w\in S$ have degree $j-2$. So modulo products of smaller degree
+\begin{equation}\label{eq:hop}
+-L\sigma_S=\sum_{v\in S}C_v\Bigl(\sigma_S-\sum_{w\notin S}\alpha_{vw}\,\sigma_{(S\setminus v)\cup w}\Bigr).
+\end{equation}
+The number $j_K$ of elements of $S$ in a component $K$ does not change. Fix these numbers. Order the sites so that each component is an interval in which consecutive sites are neighbours; if $K$ is a cycle, its last site is also joined to its first. Identify $\sigma_S$ with $e_{v_1}\wedge\dots\wedge e_{v_j}$, where
+$v_1<\dots<v_j$ are the elements of $S$. \leavevmode\phantomsection\label{def:Tmap}Let $T$ be the linear map with $Te_v=\sum_wM_{vw}e_w$, where on each cycle $K$ the entries of $\alpha$ between the last and the first site are multiplied by $(-1)^{j_K-1}$, and extend $T$ to the exterior power as a derivation. In $T(e_{v_1}\wedge\dots\wedge e_{v_j})$ the terms
+in which $e_v$ is replaced by $e_w$ with $w\in S$ vanish. If $w\notin S$ is next to $v$ in the order, the replacement keeps the order. If $v$ and $w$ are the last and the first site of a cycle $K$, then $e_w$ has to pass the $j_K-1$ other factors of $K$, and the sign from this is cancelled by the sign in $T$. So $T$ acts as \eqref{eq:hop}. By
+the first part $T$ is diagonalizable, and its eigenvalues on the exterior power, for given numbers $j_K$, are the sums in the statement.
+
+\emph{Conclusion.} The products of degree at most $j$ span an invariant space for each $j$. So the eigenvalues of $-L$ on odd functions are those of its actions on degree $j$ modulo smaller degree, for $j=1,3,5,\dots$, with multiplicity. The linear functions are invariant and carry the eigenvalues with $j=1$. As $L$ is self-adjoint, the orthogonal complement is invariant and carries the
+others.
+\end{proof}
+For translation invariant chains the reduction to free fermions is classical, and one-particle operators with site dependent rates are used in \cite[Section~3]{GTZ} for products of an even number of spins on the line.

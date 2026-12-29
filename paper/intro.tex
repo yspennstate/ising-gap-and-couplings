@@ -1,0 +1,92 @@
+\section{Introduction}
+Consider the Ising model without external field on a finite set of sites, with couplings $J_{ij}\ge0$, and its heat-bath dynamics: \leavevmode\phantomsection\label{def:clock}each site $v$ has a Poisson clock of rate $C_v>0$, and when the clock rings the spin at the site is drawn again from
+its conditional law given the other spins. Levin and Peres ask whether the spectral gap of this dynamics is nonincreasing in each coupling \cite[Section~26.1, Question~2]{LPW}. The question goes back to Peres and was stated as a
+conjecture by Nacu \cite[Conjecture~2]{Nacu}. A positive answer would also say that the gap increases with the temperature and decreases when edges are added. We prove it in several cases. The general question remains open.
+
+The absence of a field is needed: Pei \cite{Pei} gives a path with three sites in a uniform field on which raising a coupling raises the gap. The stronger question in \cite{LPW}, whether the distance $\bar d(t)$ at a fixed time is monotone in each coupling, has a negative answer by the counterexample in our earlier paper \cite{ShmaloDistance}. Before that, Shirai \cite{Shirai} showed that the expectation of a single spin at a fixed time, started from all spins up, need not be increasing in the couplings. Both results concern a fixed time and do not decide the question for the gap.
+
+\subsection*{Results}
+In all statements the field is zero and the couplings are nonnegative. The two main results are the following.
+\begin{theorem}\label{thm:product}
+Let all clocks have rate $1$, and let $J_{ij}=w_iw_j$ with $w_i\ge0$.
+\begin{enumerate}
+\item[(1)] The gap is nonincreasing in every weight $w_i$.
+\item[(2)] If all couplings except $J_{ab}$ are kept, the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}\label{thm:four}
+On at most four sites the gap is nonincreasing in every coupling, for all couplings $J\ge0$ and all clock rates $C_v>0$.
+\end{theorem}
+The proof of Theorem~\ref{thm:four} uses exact computer algebra for seven polynomial inequalities in five variables.
+
+The other results concern a single coupling $J_{ab}$ in larger systems. By the contacts of $a$ and $b$ we mean their couplings to the other sites.
+\begin{itemize}
+\item Theorem~\ref{thm:ordered}: monotonicity on $n-1$ sites implies monotonicity in certain couplings on $n$ sites, namely when the contacts of one endpoint are dominated in a suitable order. For five sites this needs no
+hypothesis on smaller systems.
+\item Theorem~\ref{thm:three}: monotonicity on $n-1$ sites implies monotonicity in $J_{ab}$ on $n$ sites if $b$ has at most three neighbours other than $a$, $J_{bc}\le J_{ac}$ for all $c\ne a,b$ and $C_a\le C_b$. This too needs no hypothesis for five sites.
+\item Theorem~\ref{thm:complete}: for a complete graph with equal couplings $K$ and one further site $b$ joined to it by couplings $c_1\ge0$ and $c_2,\dots,c_N\in[0,K]$, the gap is nonincreasing in $c_1$.
+\item Theorem~\ref{thm:triangle}: a triangle can be added to a system along an edge in which the gap is already known to be monotone.
+\item Theorem~\ref{thm:pages}: the gap is nonincreasing in $J_{ab}$ for certain sets of triangles on the common edge $ab$, with arbitrary graphs attached at $a$ and at the third vertex of each triangle.
+\item Theorem~\ref{thm:comparable}: monotonicity on $n-1$ sites implies monotonicity in $J_{ab}$ on $n$ sites if $a$ and $b$ have contacts with at most three sites, the ratios $J_{bc}/J_{ac}$ lie in $[\frac12,\frac32]$, the couplings between these sites are not too small, and $C_a\le C_b$. The contacts need not be ordered, and for five sites no hypothesis is needed.
+\item Theorem~\ref{thm:G}, Theorem~\ref{thm:Q} and Corollary~\ref{cor:K4path}: the gap is nonincreasing in $J_{ab}$ when the system in which $a$ and $b$ are replaced by one site has maximum degree at most two, under conditions on the ratios of
+the contacts of $a$ and $b$ and on the clocks. If $a$ and $b$ have only two further neighbours in all and equal clocks, no condition on the contacts is needed. An example is the complete graph on four sites with one edge replaced by a path. The proof of Theorem~\ref{thm:Q}
+uses exact computer algebra for two more polynomial inequalities.
+\item Theorem~\ref{thm:strong} and Corollary~\ref{cor:low}: the gap is nonincreasing in $J_{ab}$ if the contacts of $a$ and $b$ with all other sites are large enough, whatever the other couplings are. If all couplings are positive, the gap is nonincreasing in every coupling at low temperature. Theorem~\ref{thm:height} is a condition for general graphs.
+\item Theorem~\ref{thm:lowall} and its corollaries: on every graph that is connected without the edge $ab$, raising $J_{ab}$ at low temperature can raise the gap at most by a factor $1+Ce^{-c\beta}$, where $\beta$ is the inverse temperature and $c>0$. If the quotient in Soga's criterion does not tend to $1$, the gap is nonincreasing in $J_{ab}$ at low temperature.
+\item Theorem~\ref{thm:weak}: the gap is nonincreasing in $J_{ab}$ if $a$ and $b$ have small contacts with a connected system whose gap is nonincreasing in the coupling of every pair, and their clocks are fast enough. If that system has at most four sites, its monotonicity need not be assumed.
+\item Theorems~\ref{thm:onesite} and~\ref{thm:hier}: the same with one weakly attached site, where all couplings of the new site are treated. By induction there are, for every $n\ge3$ and all clocks, systems on the complete graph in which the gap is nonincreasing in every coupling and in which the couplings between three of the sites are arbitrary positive numbers (Corollary~\ref{cor:hier}). For unit clocks and systems in which all couplings are small, monotonicity is known from \cite{SogaFour,Lean725}.
+\end{itemize}
+
+\subsection*{The idea of the proofs}
+Raising $J_{ab}$ gives more weight to the configurations in which the spins at $a$ and $b$ agree, and leaves the others as they are. The gap $g$ is the smallest ratio of a Dirichlet form to a variance, so the question is what the
+configurations with $\sigma_a\ne\sigma_b$ contribute to the two. By a criterion of Soga \cite{SogaStrong}, the gap is nonincreasing in $J_{ab}\ge0$ if at $J_{ab}=0$ this part of the Dirichlet form is at least $g$ times this part of the variance. In words: where $a$ and $b$ disagree, the slowest
+function must not be slower than it is on average.
+
+The configurations with $\sigma_a\ne\sigma_b$ form an Ising model with one site fewer, in which $a$ and $b$ are replaced by one site with couplings $J_{ac}-J_{bc}$. If the gap of this smaller system is at least $g$, the criterion holds. This is Titov's comparison. The contacts of $a$ and $b$
+partly cancel in the difference, so one expects the smaller system to be faster, and most of the proofs consist in showing that it is. The difficulty is that the couplings $J_{ac}-J_{bc}$ can have both signs.
+
+\subsection*{What was known}
+All results in this list are for zero field and unit clocks, unless we say otherwise.
+
+Nacu \cite[Theorem~1]{Nacu} proved monotonicity in every coupling on cycles, and hence on paths. The same paper contains the lemma of Peres that the gap has an increasing eigenfunction. Kargin \cite[Theorem~1]{Kargin} treated the complete graph with
+equal couplings which all move together. A uniform field is allowed in the statement; the proof uses the symmetry of the eigenfunction under a global flip, which holds at zero field.
+
+Peres and Winkler \cite[Theorem~3.4]{PeresWinkler} proved a comparison for mixing times. Let $H$ be a subgraph of $G$ such that at most one vertex of $H$ has neighbours outside $H$. Then, from the state with all spins equal to $+1$, the dynamics on $H$ alone comes within any given distance of equilibrium no later than the restriction to $H$ of the dynamics on $G$. They conjecture this for every subgraph $H$.
+
+Several results were posted on GitHub in December 2026. Mike N. \cite{MikeN} proved that the Dirichlet quotient of every linear function with nonnegative coefficients is nonincreasing in every coupling, on every graph. This gives the
+monotonicity of the gap on graphs of maximum degree two. The same text compares the gap at any strength of a bridge with the gap without the bridge.
+
+Soga \cite{Soga} proved monotonicity in the coupling of every bridge, and so on all trees, and that on any graph the gap is a quasiconcave function of each single coupling. The supplement \cite{SogaStrong} gives a necessary and sufficient criterion in terms of the eigenfunctions at
+coupling zero, shows that the gap is nonincreasing in any coupling once that coupling is large enough, and combines these results with \cite{MikeN} to treat any edge whose removal leaves a graph of maximum degree two. The supplement \cite{SogaFour} treats
+sufficiently weak couplings on a fixed graph, and the complete graph on four sites with $J_{ac}=J_{ad}=J_{bc}=J_{bd}$ and any $J_{cd}$, in the coupling $J_{ab}$. The last result also uses computer algebra. Soga writes there that the
+case of arbitrary unequal cross couplings on four sites is open.
+
+Titov \cite{TitovTwin} considered two sites $a,b$ with equal contacts, $J_{ac}=J_{bc}$ for all $c$. The result is that the gap is nonincreasing in $J_{ab}$ from any value at which it is at most the gap of the system without $a$ and $b$. On four sites this gives the case $J_{ac}=J_{bc}$,
+$J_{ad}=J_{bd}$ with any $J_{cd}$. In \cite{Titov} the contacts are arbitrary, and the gap is compared with that of the system in which $a$ and $b$ are replaced by one site with couplings $J_{ac}-J_{bc}$. This comparison is the main tool of the present paper. Among the
+applications are the free edge of a triangle attached to an arbitrary graph at one site, and a pair with equal contacts for which a slowest component of the rest is a complete graph with equal couplings. Titov also shows that in a counterexample with the smallest number of edges the two contact vectors are not ordered.
+
+Two statements have been proved in Lean. The first \cite{Lean725} treats every edge of every graph on which the row sums $\sum_j\tanh J_{ij}$ of the given couplings are at most $1/1024$, with no bound on the
+strength added to the edge. The second \cite{Lean788} is a formal proof of Soga's result on edges whose removal leaves a graph of maximum degree two. We read the statements and did not run the formal proofs.
+
+For arbitrary clocks we know of one source, \cite{SauersML}. It contains the quasiconcavity in a single coupling for arbitrary clocks, and a proof of monotonicity in the limit in which all sites but at most two are infinitely fast. It also asks whether signs on the couplings can lower the gap on odd functions. A negative answer would
+imply monotonicity in every coupling; see Section~\ref{sec:open}.
+
+\subsection*{How the results relate to these}
+For unit clocks Lemma~\ref{lem:eigen} and the lemmas of Sections~\ref{sec:merge} and~\ref{sec:zero} are due to Peres, Soga and Titov, as stated there. We prove them for arbitrary clocks.
+
+The proof of Theorem~\ref{thm:product} combines Titov's comparison with an induction on the number of sites that stays inside the class of product couplings. For (2) the comparison is needed with a weight on the configurations in which two spins disagree (Lemma~\ref{lem:weighted}). For equal weights (2) is due to Titov \cite{Titov}.
+
+With unit clocks and four sites the results above cover all graphs with at most four edges, and the cases of the complete graph mentioned there. Theorem~\ref{thm:four} adds the remaining cases, among them the complete graph with unequal contacts
+and couplings that are not small, and it allows arbitrary clocks.
+
+Theorem~\ref{thm:ordered} uses Titov's comparison and the observation in \cite{Titov} that ordered contacts are favourable, with an induction on sites instead of edges. Theorem~\ref{thm:three} uses the same comparison and the sum over the spin at $b$. The case $c_2=\dots=c_N=K$, $C_b=1$ of
+Theorem~\ref{thm:complete} is due to Titov. Theorem~\ref{thm:triangle} is the step in Titov's proof for the free edge of a triangle, applied to an edge which need not be pendant.
+
+Theorem~\ref{thm:pages} uses Titov's comparison and Soga's criterion. For unit clocks its case of one triangle without a graph at $a$ is contained in Titov's result on the free edge of a triangle \cite{Titov}, and the other cases with an earlier source are listed after the theorem.
+
+Theorems~\ref{thm:strong} and~\ref{thm:height} use Soga's criterion. The order of the sites in their proof comes from the argument of Bienstock and Seymour \cite{BS} for graph searching. Corollary~\ref{cor:low} is a counterpart, for fixed positive couplings and low temperature, of the results on weak couplings in \cite{SogaFour,Lean725}. For cycles the monotonicity at every temperature is Nacu's theorem.
+
+Theorem~\ref{thm:comparable} uses Titov's comparison when the merged site has contacts of both signs. Lemma~\ref{lem:convex} extends the argument of Soga for a single coupling \cite{Soga} to mixtures of arbitrary even laws.
+
+The case of equal contacts and unit clocks in Theorem~\ref{thm:G} is due to Titov \cite{TitovTwin}. For unit clocks further cases follow from \cite{Titov} and \cite{MikeN}, as explained after the theorem. The theorem also allows unequal clocks, and a merged site on a cycle with a negative product of
+couplings. Theorem~\ref{thm:Q} and Corollary~\ref{cor:K4path} contain some cases which are in \cite{Nacu,SogaStrong,SogaFour,TitovTwin}, among them equal contacts, and contacts such that $J_{ab}$ is a chord of a cycle.

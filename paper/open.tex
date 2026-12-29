@@ -1,0 +1,55 @@
+\section{Open problems}\label{sec:open}
+The numerical tests mentioned in this section were done in floating-point arithmetic. They are evidence and prove nothing.
+
+\begin{question}[Unordered contacts on five sites]
+Let $H$ have three sites and unit clocks everywhere. Is the gap nonincreasing in $J_{ab}$ when neither $J_{ac}\ge J_{bc}$ for all $c\in H$ nor $J_{ac}\le J_{bc}$ for all $c\in H$?
+\end{question}
+If one of the two orders holds, the answer is yes by Theorem~\ref{thm:three}. Some unordered cases are covered by Theorem~\ref{thm:G} and Corollary~\ref{cor:K4path}, which need that $H\ast m$ has maximum degree at most two, and by Corollary~\ref{cor:hung}. Theorem~\ref{thm:comparable} covers contacts of comparable size, unless the couplings between sites of $H$ with unequal contacts are small. For example, $H$ may be a triangle joined to $a$ and $b$ at all its sites. The other cases are open. The proofs of Theorems~\ref{thm:ordered}, \ref{thm:three}, \ref{thm:complete}, \ref{thm:comparable}, \ref{thm:G},
+\ref{thm:triangle} and~\ref{thm:pages} need $\lambda_{ab}\ge g$, where $g$ is the gap at $J_{ab}=0$. This can fail for unordered contacts, as the remark after Theorem~\ref{thm:triangle} shows. The proof of Theorem~\ref{thm:four} stops at inequality~\eqref{eq:linear}: numerically it is false for some increasing $u$ on three exterior sites, for instance in one case where $H$ is a
+triangle. The reason is that Lemma~\ref{lem:static} tests the gap at $J_{ab}=0$ with linear functions only. The hypothesis of Lemma~\ref{lem:criterion} itself was not violated in numerical minimizations over couplings and clocks on five and six sites.
+
+\begin{question}[Low temperature on sparse graphs]
+Let $J$ and the clocks be fixed. Is the gap of the system with couplings $\beta J$ nonincreasing in every coupling for all large $\beta$?
+\end{question}
+Consider the coupling of $a$ and $b$. If $a$ and $b$ are not connected without the edge $ab$, the answer is yes. Otherwise we may pass to the component of $a$ and $b$, and so assume that the graph is connected without the edge $ab$. Let $\ell$ be the limit of the quotient $gN/D$ as $\beta\to\infty$. By Theorem~\ref{thm:lowall} and Corollary~\ref{cor:lowall:limit} it exists and is at most $1$, and the answer is yes if $\ell<1$. By Theorem~\ref{thm:height} we have $\ell=0$ if $\delta>0$, in particular if $a$ and $b$ are joined to all other sites. The case $\ell=1$ is open. The proof of Theorem~\ref{thm:lowall} stops there because it bounds $gN-D$ only from above, by a small multiple of $D$, and says nothing about its sign. In this case a rise of the gap, if there is one, is small by Corollary~\ref{cor:lowall:gap}. Numerically $gN/D$ did not exceed $1$.
+
+\begin{question}[Triangles on an edge]
+Let the couplings be as in Section~\ref{sec:pages} with $k_i\le h_i$ for all $i$, and let $C_a\le C_b$. Is the gap nonincreasing in $J_{ab}$?
+\end{question}
+Lemma~\ref{lem:signs} does not give this in general, because the random signs need not exist. One case is $r=3$ with small $k_i$ and no couplings between the $v_i$. \leavevmode\phantomsection\label{def:zeta}Let $k_i=\zeta h_i$ for $i=1,2,3$ and let all $h_i$ tend to $0$. Then $x_i\to(1-\zeta)/(1+\zeta)$ and $\pi_\pm\to\frac12$. The signs would have to take the value $(-1,-1,-1)$ with a probability that tends, for fixed $\zeta$, to a number of the form $-\zeta^3/4+O(\zeta^4)$. So they do not
+exist for small $\zeta>0$. The inequality $\lambda_{ab}\ge g$ itself held in all of $249$ random systems with three triangles, $k_i\le h_i$ and at most six sites. The signs existed in $189$ of them. Another case is $r=2$ with unequal contacts, when $J_{v_1v_2}$ is small and not zero. Let $k_1=h_1$, $k_2=0$ and $J_{v_1v_2}=h_1h_2$, and let $h_1=h_2$ tend to $0$. The moments
+of $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_1\varepsilon_2$ would have to tend to $0$, $1$ and $\frac12$, which is impossible. A proof would need a map from $H\ast m$ which also uses the spin $\sigma_b$, or test functions that depend on $F$ in a nonlinear way.
+
+\begin{question}[A merging inequality with the true gap]
+Let $J_{ab}=0$, and let $e_v(u)$ and $\theta$ be as in Section~\ref{sec:four}, for any finite $H$. \leavevmode\phantomsection\label{def:gab}Let $g_a$ and $g_b$ be the gaps of the systems obtained by removing $b$ and $a$. Is
+\begin{equation}\label{eq:claimM}
+\sum_{v\in V}C_v\,e_v(u)\ \ge\ \min(g_a,g_b)\,E_\theta[u^2]
+\end{equation}
+for every increasing function $u$ on $\{-1,1\}^H$?
+\end{question}
+A positive answer would settle Peres's question for all clocks. Indeed, argue by induction on the number of edges with positive coupling. At $J_{ab}=0$ lower the couplings of $b$ to $0$ one at a time. By induction the gap $g$ does not decrease, so
+$g\le g_a$, and in the same way $g\le g_b$. Then \eqref{eq:claimM} and the first display in the proof of Lemma~\ref{lem:static} give the hypothesis of Lemma~\ref{lem:criterion}. The proof of Lemma~\ref{lem:merge} gives \eqref{eq:claimM} with
+$\lambda_{ab}$ in place of the minimum. It loses information in the last step, where the function $F$ on $H\ast m$ is treated as an arbitrary odd function although $u$ is increasing. Numerical minimization over couplings, clocks and $u$ with two to four
+sites in $H$ gave no violation.
+
+\begin{question}[Product couplings]
+Let $J_{ij}=w_iw_j$ with $w_i\ge0$. Is the gap nonincreasing in every weight when the clocks are arbitrary? Is it then nonincreasing in every single coupling?
+\end{question}
+The proof of Theorem~\ref{thm:product} uses $\lambda_{ij}\ge G(w\setminus i)$ for $w_i\le w_j$, and it is here that the clocks matter. The merged site has the clock $\min(C_i,C_j)$. If $C_i<C_j$, raising its weight to $w_j$ gives the system without $i$ in
+which $j$ has been slowed down. The inequality $\lambda_{ij}\ge G(w)$ then fails in general. For example, let $w_i=0$, let $C_i$ be smaller than the gap of the system without $i$, and let $w_j>0$ and at least one other weight be positive. Then $G(w)=C_i$, and
+$\lambda_{ij}<C_i$ by the test function $\sigma_m$. In numerical tests with three to six sites and unequal clocks the gap did not increase with a weight. The proof of (2) in
+Section~\ref{sec:onepair} uses (1) for smaller systems, and stops at the same place.
+
+\begin{question}[Signs]
+Let the couplings have arbitrary signs, \leavevmode\phantomsection\label{def:gapodd}and let $\operatorname{gap}_{\rm odd}(J)$ be the least value of the Dirichlet quotient over odd functions. Is $\operatorname{gap}_{\rm odd}(J)\ge\operatorname{gap}(|J|)$, where $|J|=(|J_{ij}|)$?
+\end{question}
+This is the statement ``frustration never slows'' of \cite{SauersML}, where it is left open and is shown to imply that the gap is nonincreasing in every coupling. The reason is that on odd functions Lemma~\ref{lem:quasi} holds for all real values of $J_{ab}$. So the
+gap at $J_{ab}=0$ is at least the smaller of the values of $\operatorname{gap}_{\rm odd}$ at $-s$ and at $s$. If the answer is yes, this is the gap at $s$, and the last claim of Lemma~\ref{lem:quasi} applies. It is enough to know the answer when one coupling is negative. For
+maximum degree at most two the answer is yes by Lemma~\ref{lem:linear}(b). The proof uses that the conditional mean of a spin is linear in its neighbours. At a site of degree three it has a cubic term, and the argument stops. We found no violation among $87{,}000$ random choices of
+signs, couplings and clocks on three to five sites. A positive answer would also bound $\lambda_{ab}$ from below by the gap of the system with contacts $|J_{ac}-J_{bc}|$.
+
+A related question is about two blocks. Let $S$ and $T$ be disjoint sets of sites. It is not known to us whether the maximal correlation of $\sigma_S$ and $\sigma_T$ is nondecreasing in every coupling.
+\leavevmode\phantomsection\label{def:rhocorr}If $S\cup T=V$ and $\rho$ is the maximal correlation, $1-\rho$ is the gap of the dynamics that draws each of the two blocks again at rate $1$. For $T=\{x\}$ and $S=V\setminus T$ we have $1-\rho^2=E[1-E[\sigma_x\mid\sigma_S]^2]$, and
+the answer is yes by \cite[Theorem~1]{MikeN}. For $T=\{x,y\}$, $S=V\setminus T$ and $J_{xy}=0$ it is yes for all couplings except $J_{xy}$, by \cite[Corollary~1.1]{MikeN}, because the extremal function on $T$ is linear with nonnegative coefficients. The lemmas on eigenfunctions and
+quasiconcavity in this paper remain true for block updates. Lemma~\ref{lem:merge} does not: its proof compares the separate updates of $a$ and $b$ with the update of the single site $m$, and has no analogue when $a$ and $b$ are updated together or together with
+other sites.

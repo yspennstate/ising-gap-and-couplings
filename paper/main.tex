@@ -1,0 +1,292 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\emergencystretch=2em
+
+\title[The Ising heat-bath gap and the couplings]{On the monotonicity of the spectral gap of Ising heat-bath dynamics in the couplings}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. This work was supported in part by the Axia BRAG Research Partnership.}
+\date{December 2026}
+\subjclass[2020]{Primary 60J27; Secondary 60K35, 82C20}
+\keywords{Ising model, heat-bath dynamics, Glauber dynamics, spectral gap, monotonicity}
+
+\begin{document}
+\begin{abstract}
+Peres asked whether the spectral gap of the heat-bath dynamics of a ferromagnetic Ising model without external field is nonincreasing in every coupling. We prove this in several cases. On at most four sites it holds for all couplings and all clock rates. For couplings of product form $J_{ij}=w_iw_j$ and equal clocks the gap is nonincreasing in every weight $w_i$ and in every single coupling. For a coupling between two sites $a$ and $b$ of a larger system we give conditions on the couplings of $a$ and $b$ to the other sites. They hold when these couplings are strong. So if all couplings are positive, the gap is nonincreasing in each of them at low temperature. On every graph, raising one coupling at low temperature can raise the gap at most by a relative amount that is exponentially small in the inverse temperature. The main tool is a comparison due to Titov, in which $a$ and $b$ are replaced by one site. Some of the proofs use exact computer algebra. The general question remains open.
+\end{abstract}
+\maketitle
+\markboth{\MakeUppercase{\shorttitle}}{\MakeUppercase{\shorttitle}}
+
+\input{intro}
+\input{product}
+\input{families}
+\input{onecoupling}
+\input{pages}
+\input{comparable}
+\input{graphs}
+\input{lowtemp}
+\input{onesite}
+\input{four}
+\input{open}
+
+\section*{Code and data}
+The programs for Lemma~\ref{lem:cert} and for the inequalities \eqref{eq:static} and \eqref{eq:slope} are in the repository
+\begin{center}
+\url{https://github.com/yspennstate/ising-gap-and-couplings}
+\end{center}
+They need Python~3.8 or later, and most of them need NumPy. The programs for the numerical tests that are mentioned in the text, which are no part of any proof, are not included. No data were used. The agents kept their proofs, failed attempts and checks in Math Brain~\cite{MathBrainRepo}, which is not public. A description of its method with a worked example is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainPaper,MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, and audit each other's work.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. Claude agents (Opus 5.6, Anthropic) found the proofs, wrote the programs for the polynomial inequalities and the numerical experiments, and wrote the manuscript. Other Claude agents, which were given only the text, checked the proofs by hand. The gaps they reported were repaired, and they reported no remaining error. Further Claude agents wrote the second programs for the polynomial inequalities. Claude agents running Fable 5.2 and Sonnet 5.6 later checked and edited the manuscript. The question is due to Peres, and it is stated in the paper of Nacu~\cite{Nacu} and in the book of Levin, Peres and Wilmer~\cite{LPW}. The proofs rest on ideas of Soga~\cite{Soga,SogaStrong} and Titov~\cite{Titov,TitovTwin}, as explained in the introduction. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Notation}\label{app:notation}
+The last column gives the page on which the symbol is introduced. Latin letters come first, then Greek letters, then other signs. A letter with several meanings has a row for each of them. Bound variables, indices that are only summed over, and letters used within a single short argument are left out unless the letter also has a fixed meaning.
+
+{\small
+\begin{longtable}{@{}p{0.2\textwidth}p{0.67\textwidth}l@{}}
+\hline
+Symbol & Meaning & Page\\
+\hline
+\endhead
+\hline
+\endfoot
+$A$, $B$ & fields $\sum_ch_c\sigma_c$ and $\sum_ck_c\sigma_c$ at $a$ and $b$ & \mbox{\hyperref[def:uw]{p.~\pageref*{def:uw}}}\\
+$A$ & Section~\ref*{sec:low}: a set in $\mathcal A$ & \mbox{\hyperref[def:MA]{p.~\pageref*{def:MA}}}\\
+$\mathcal A$ & sets of minus spins which contain exactly one of $a,b$ & \mbox{\hyperref[def:GammaE]{p.~\pageref*{def:GammaE}}}\\
+$\mathcal A_a$, $\mathcal A_b$ & low temperature on all graphs: the sets in $\mathcal A$ with $a$, with $b$ & \mbox{\hyperref[def:Aab]{p.~\pageref*{def:Aab}}}\\
+$A_n$ & proof of Theorem~\ref*{thm:pages}, case (ii): terms of an alternating series & \mbox{\hyperref[def:An]{p.~\pageref*{def:An}}}\\
+$a$, $b$ & the two sites whose coupling moves & \mbox{\hyperref[sec:merge]{p.~\pageref*{sec:merge}}}\\
+$B$ & Theorem~\ref*{thm:weak}: a connected system to which sites are attached & \mbox{\hyperref[thm:weak]{p.~\pageref*{thm:weak}}}\\
+$\mathcal B$, $\mathcal B'$ & proof of Theorem~\ref*{thm:height}: sets reached from $\emptyset$ below the level $\Gamma$, and their complements & \mbox{\hyperref[def:BB]{p.~\pageref*{def:BB}}}\\
+$C_v$ & clock rate of the site $v$ & \mbox{\hyperref[def:clock]{p.~\pageref*{def:clock}}}\\
+$C_*$, $C_\Sigma$ & Section~\ref*{sec:low}: smallest clock and sum of the clocks & \mbox{\hyperref[def:Cstar]{p.~\pageref*{def:Cstar}}}\\
+$C_0$ & proof of Theorem~\ref*{thm:Q}: $\min(C_a,C_b)$ & \mbox{\hyperref[def:yhalf]{p.~\pageref*{def:yhalf}}}\\
+$C_n$, $C_n'$, $C$ & low temperature on all graphs: numbers that depend only on $n$ & \mbox{\hyperref[thm:lowall]{p.~\pageref*{thm:lowall}}}\\
+$\mathcal C$, $\mathcal C_a$, $\mathcal C_b$ & low temperature on all graphs: connected sets in $\mathcal A$, $\mathcal A_a$, $\mathcal A_b$ & \mbox{\hyperref[def:CC]{p.~\pageref*{def:CC}}}\\
+$c_v(S)$ & low temperature on all graphs: $C_vw_Sw_{S+v}/(w_S+w_{S+v})$ & \mbox{\hyperref[def:cvS]{p.~\pageref*{def:cvS}}}\\
+$D^+g$ & upper right derivative & \mbox{\hyperref[def:Dplus]{p.~\pageref*{def:Dplus}}}\\
+$D$ & proof of Proposition~\ref*{prop:PQ}: one of $n+3$ gaps of smaller systems & \mbox{\hyperref[def:Dnum]{p.~\pageref*{def:Dnum}}}\\
+$D$ & Section~\ref*{sec:low}: part of the Dirichlet form from the sets in $\mathcal A$ & \mbox{\hyperref[def:DN]{p.~\pageref*{def:DN}}}\\
+$D_0$, $D_a$, $D_b$ & low temperature on all graphs: the parts of $D$ from the sites other than $a,b$, from $a$, from $b$ & \mbox{\hyperref[def:Aab]{p.~\pageref*{def:Aab}}}\\
+$D^+(G)$ & low temperature on all graphs: the part of the Dirichlet form from the changes at which $G$ decreases & \mbox{\hyperref[def:Dp]{p.~\pageref*{def:Dp}}}\\
+$D_pf$ & proof of Theorem~\ref*{thm:weak}: $f$ at $\sigma_p=1$ minus $f$ at $\sigma_p=-1$ & \mbox{\hyperref[def:weakB]{p.~\pageref*{def:weakB}}}\\
+$D_vu$ & Section~\ref*{sec:four}: the differences that enter $e_v(u)$ & \mbox{\hyperref[def:Dv]{p.~\pageref*{def:Dv}}}\\
+$\bar D_vu$ & Section~\ref*{sec:four}: mean of $D_vu$ with the weights $W_v$ & \mbox{\hyperref[def:Dbar]{p.~\pageref*{def:Dbar}}}\\
+$\mathcal D$ & proof of Theorem~\ref*{thm:Q}: Dirichlet form of $H\ast m$ & \mbox{\hyperref[def:Dform]{p.~\pageref*{def:Dform}}}\\
+$d$ & proof of Theorem~\ref*{thm:height}: $2f(A)/(n-1)$; elsewhere $d$ is a site & \mbox{\hyperref[def:Yt]{p.~\pageref*{def:Yt}}}\\
+$E_J$ & mean under $\mu_J$ & \mbox{\hyperref[def:gap]{p.~\pageref*{def:gap}}}\\
+$E_0$ & mean at $J_{ab}=0$ & \mbox{\hyperref[def:Ezero]{p.~\pageref*{def:Ezero}}}\\
+$E_m$ & Section~\ref*{sec:pages}: mean in $H\ast m$ & \mbox{\hyperref[def:Ezero]{p.~\pageref*{def:Ezero}}}\\
+$E(X)$ & Section~\ref*{sec:low}: sum of the couplings between $X$ and $V\setminus X$ & \mbox{\hyperref[def:XE]{p.~\pageref*{def:XE}}}\\
+$E_{ab}$ & low temperature on all graphs: least value of $E$ on $\mathcal A$ & \mbox{\hyperref[def:gs]{p.~\pageref*{def:gs}}}\\
+$E_B$ & proof of Theorem~\ref*{thm:weak}: mean in the system $B$ & \mbox{\hyperref[def:expand]{p.~\pageref*{def:expand}}}\\
+$e_J(f)$ & $\sum_vC_v(f-P_{v,J}f)^2$, so that $E_J[e_J(f)]$ is the Dirichlet form & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$e_0(f)$ & $e_J(f)$ at $J_{ab}=0$ & \mbox{\hyperref[lem:criterion]{p.~\pageref*{lem:criterion}}}\\
+$e_v(u)$ & Section~\ref*{sec:four}: $\sum_\sigma W_v(D_vu)^2$ & \mbox{\hyperref[def:Wv]{p.~\pageref*{def:Wv}}}\\
+$F$ & odd function on $H\ast m$ made from $u$ & \mbox{\hyperref[def:Fodd]{p.~\pageref*{def:Fodd}}}\\
+$f$ & a function of the spins, usually an odd increasing eigenfunction & \mbox{\hyperref[lem:eigen]{p.~\pageref*{lem:eigen}}}\\
+$G(w)$ & gap of the product system with weights $w$ & \mbox{\hyperref[def:Gw]{p.~\pageref*{def:Gw}}}\\
+$G_0$, $G'$ & the system at $J_{ab}=0$, and the system on $n-1$ sites made from it & \mbox{\hyperref[def:Gzero]{p.~\pageref*{def:Gzero}}}\\
+$G(W,x)$ & Section~\ref*{sec:onepair}: gap of the product system on $W$ and one site of weight $x$ & \mbox{\hyperref[def:Wsets]{p.~\pageref*{def:Wsets}}}\\
+$G$ & proof of Theorem~\ref*{thm:Q} and Lemma~\ref*{lem:static}: a linear test function & \mbox{\hyperref[def:Vv]{p.~\pageref*{def:Vv}}}\\
+$G_A$ & low temperature on all graphs: test function made from $f$ and $A$ & \mbox{\hyperref[def:XA]{p.~\pageref*{def:XA}}}\\
+$g$ & a spectral gap; in the criteria the gap at $J_{ab}=0$ & \mbox{\hyperref[lem:criterion]{p.~\pageref*{lem:criterion}}}\\
+$g(W;a,b)$ & Section~\ref*{sec:onepair}: gap of the product system without the coupling of $a$ and $b$ & \mbox{\hyperref[def:Wsets]{p.~\pageref*{def:Wsets}}}\\
+$g_a$, $g_b$ & gaps of the systems without $b$ and without $a$ & \mbox{\hyperref[def:gab]{p.~\pageref*{def:gab}}}\\
+$g_B$ & Theorem~\ref*{thm:weak}: gap of $B$ & \mbox{\hyperref[thm:weak]{p.~\pageref*{thm:weak}}}\\
+$g(s)$ & low temperature on all graphs: gap with the coupling $s$ between $a$ and $b$ & \mbox{\hyperref[def:gs]{p.~\pageref*{def:gs}}}\\
+$H$ & the system on the sites other than $a$ and $b$ & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$H(\sigma)$ & interaction of the spins inside $H$ & \mbox{\hyperref[def:Fodd]{p.~\pageref*{def:Fodd}}}\\
+$H\ast m$ & $H$ with a further site $m$ in place of $a$ and $b$ & \mbox{\hyperref[def:Hm]{p.~\pageref*{def:Hm}}}\\
+$|H\ast m|$ & $H\ast m$ with the contacts $|h_c-k_c|$ & \mbox{\hyperref[def:absHm]{p.~\pageref*{def:absHm}}}\\
+$H_0,\dots,H_r$ & Section~\ref*{sec:pages}: the classes of the sites other than $a$ and $b$ & \mbox{\hyperref[def:pgraph]{p.~\pageref*{def:pgraph}}}\\
+$H_p$ & proof of Theorem~\ref*{thm:weak}: field at the site $p$ & \mbox{\hyperref[def:weakB]{p.~\pageref*{def:weakB}}}\\
+$h_c$, $k_c$ & contacts $J_{ac}$ and $J_{bc}$ & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$h_i$, $k_i$ & Section~\ref*{sec:pages}: $J_{av_i}$ and $J_{bv_i}$ & \mbox{\hyperref[def:pgraph]{p.~\pageref*{def:pgraph}}}\\
+$h_c$, $k_c$ & Theorem~\ref*{thm:weak}: couplings of the new sites divided by $\varepsilon$ & \mbox{\hyperref[thm:weak]{p.~\pageref*{thm:weak}}}\\
+$J_{ij}$ & coupling of the sites $i$ and $j$ & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$J(X,Y)$ & Section~\ref*{sec:low}: sum of $J_{ij}$ over $i\in X$, $j\in Y$ & \mbox{\hyperref[def:XE]{p.~\pageref*{def:XE}}}\\
+$J^{pq}$ & the system with $J_{pq}$ replaced by $0$ & \mbox{\hyperref[def:strict]{p.~\pageref*{def:strict}}}\\
+$j_K$ & Lemma~\ref*{lem:fermion}: number of factors taken from the component $K$ & \mbox{\hyperref[def:MK]{p.~\pageref*{def:MK}}}\\
+$\mathcal K$ & proof of Lemma~\ref*{lem:simple}: cone of odd increasing functions & \mbox{\hyperref[def:cone]{p.~\pageref*{def:cone}}}\\
+$K$ & proof of Theorem~\ref*{thm:pages}, case (iv): $J_{v_1v_2}$ & \mbox{\hyperref[def:four4]{p.~\pageref*{def:four4}}}\\
+$K$ & Theorem~\ref*{thm:complete}: the common coupling of the complete graph & \mbox{\hyperref[thm:complete]{p.~\pageref*{thm:complete}}}\\
+$K$ & Lemma~\ref*{lem:fermion} and proof of Theorem~\ref*{thm:Q}: a component of the graph & \mbox{\hyperref[def:MK]{p.~\pageref*{def:MK}}}\\
+$L$ & generator $\sum_vC_v(P_v-1)$ of the dynamics & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$L$ & Theorem~\ref*{thm:strong}: lower bound for the contacts & \mbox{\hyperref[thm:strong]{p.~\pageref*{thm:strong}}}\\
+$\mathcal L$ & proof of Theorem~\ref*{thm:weak}: generator of the system $B$ & \mbox{\hyperref[def:expand]{p.~\pageref*{def:expand}}}\\
+$l$ & proof of Theorem~\ref*{thm:Q}: the linear part of $F$ & \mbox{\hyperref[def:lpart]{p.~\pageref*{def:lpart}}}\\
+$\ell$ & limit of $gN/D$ at low temperature & \mbox{\hyperref[cor:lowall:limit]{p.~\pageref*{cor:lowall:limit}}}\\
+$M_{vw}$, $M_K$, $M_K'$ & matrix of the action of $-L$ on linear functions, and its blocks & \mbox{\hyperref[def:MK]{p.~\pageref*{def:MK}}}\\
+$M_K^\circ$, $M^H$ & proof of Theorem~\ref*{thm:Q}: $M_K$ without the site $m$, and the matrix of $H$ & \mbox{\hyperref[def:Mcirc]{p.~\pageref*{def:Mcirc}}}\\
+$M$, $M_A$ & Section~\ref*{sec:low}: largest energy along an order, and its least value over orders & \mbox{\hyperref[def:MA]{p.~\pageref*{def:MA}}}\\
+$M(l)$ & proof of Proposition~\ref*{prop:PQ}: supremum of the excess & \mbox{\hyperref[def:Mlsup]{p.~\pageref*{def:Mlsup}}}\\
+$m$ & the site that replaces $a$ and $b$ & \mbox{\hyperref[def:Hm]{p.~\pageref*{def:Hm}}}\\
+$m_A$, $m_B$ & low temperature on all graphs: bounds for the decrease along two pairs & \mbox{\hyperref[def:mAB]{p.~\pageref*{def:mAB}}}\\
+$N(J')$ & proof of Lemma~\ref*{lem:deriv}: $E_{J'}[e_J(f)-gf^2]$ & \mbox{\hyperref[lem:deriv]{p.~\pageref*{lem:deriv}}}\\
+$N(s)$ & proof of Lemma~\ref*{lem:criterion}: mean of $e_0(f)-gf^2$ at $J_{ab}=s$ & \mbox{\hyperref[def:Ns]{p.~\pageref*{def:Ns}}}\\
+$N$ & Theorem~\ref*{thm:complete}: number of sites of the complete graph & \mbox{\hyperref[thm:complete]{p.~\pageref*{thm:complete}}}\\
+$N$ & Section~\ref*{sec:low} and Section~\ref*{sec:open}: part of the variance from the sets in $\mathcal A$ & \mbox{\hyperref[def:DN]{p.~\pageref*{def:DN}}}\\
+$N/D$ & Section~\ref*{sec:four}: numerator and denominator of the rational functions & \mbox{\hyperref[def:Xi]{p.~\pageref*{def:Xi}}}\\
+$n$ & number of sites & \mbox{\hyperref[def:wminus]{p.~\pageref*{def:wminus}}}\\
+$O_v$ & Section~\ref*{sec:four}: $\sum_\sigma W_v$ & \mbox{\hyperref[def:Ov]{p.~\pageref*{def:Ov}}}\\
+$P_v$ & resampling of the spin at $v$ & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$P_pf$ & proof of Theorem~\ref*{thm:weak}: $P_v$ for the site $v=p$ & \mbox{\hyperref[def:weakB]{p.~\pageref*{def:weakB}}}\\
+$p$ & proof of Lemma~\ref*{lem:quasi}: $\mu_J(\sigma_a=\sigma_b)$ & \mbox{\hyperref[def:pmix]{p.~\pageref*{def:pmix}}}\\
+$p$, $q$, $r$, $r_*$ & proof of Lemma~\ref*{lem:weighted}: four values of $\mu$ & \mbox{\hyperref[def:rpq]{p.~\pageref*{def:rpq}}}\\
+$Q$, $Q_S$ & Section~\ref*{sec:four}: bilinear lower bound, and its form with $1/O_v$ outside $S$ & \mbox{\hyperref[def:QS]{p.~\pageref*{def:QS}}}\\
+$Q$ & low temperature on all graphs: sum over the pairs for one set $T$ and one site $v$ & \mbox{\hyperref[def:Qsum]{p.~\pageref*{def:Qsum}}}\\
+$q$ & proof of Theorem~\ref*{thm:Q}: $E_\omega[(1+2\delta)^{-1}]$ & \mbox{\hyperref[def:qomega]{p.~\pageref*{def:qomega}}}\\
+$q_i$ & Section~\ref*{sec:pages}: $\sigma_a\sigma_{v_i}$, or $\sigma_m\sigma_{v_i}$ & \mbox{\hyperref[def:Ezero]{p.~\pageref*{def:Ezero}}}\\
+$q_v(T)$ & low temperature on all graphs: term of $D$ at the set $T$ and the site $v$ & \mbox{\hyperref[def:qvT]{p.~\pageref*{def:qvT}}}\\
+$R$ & proof of Proposition~\ref*{prop:PQ} and the decompositions: a partial sum of weights & \mbox{\hyperref[def:SR]{p.~\pageref*{def:SR}}}\\
+$R$, $R_{12}$ & proof of Theorem~\ref*{thm:pages}, case (iv): quotients of moments & \mbox{\hyperref[def:four4]{p.~\pageref*{def:four4}}}\\
+$R$ & proof of Theorem~\ref*{thm:Q}: right side of \eqref{eq:keep} & \mbox{\hyperref[eq:keep]{p.~\pageref*{eq:keep}}}\\
+$R_{ij}$ & Section~\ref*{sec:four}: $E_0[\sigma_i\sigma_j]$ & \mbox{\hyperref[def:Vfour]{p.~\pageref*{def:Vfour}}}\\
+$r$ & proof of Theorem~\ref*{thm:Q}: $F-l$ & \mbox{\hyperref[def:lpart]{p.~\pageref*{def:lpart}}}\\
+$r_v$ & Section~\ref*{sec:four}: $\sqrt{e_v(u)/V_v}$ & \mbox{\hyperref[def:Vfour]{p.~\pageref*{def:Vfour}}}\\
+$S$ & Section~\ref*{sec:onepair}: $\sum_Ww_j$ & \mbox{\hyperref[def:SR]{p.~\pageref*{def:SR}}}\\
+$S$ & proof of Theorem~\ref*{thm:comparable}: three sites of $H$ that carry all contacts & \mbox{\hyperref[def:Sthree]{p.~\pageref*{def:Sthree}}}\\
+$S$, $T$ & proof of Lemma~\ref*{lem:var}: where two configurations agree and disagree & \mbox{\hyperref[def:copies]{p.~\pageref*{def:copies}}}\\
+$S$ & proof of Theorem~\ref*{thm:weak}: minus the leading coefficient of $\partial g/\partial J_{ab}$ & \mbox{\hyperref[def:Sweak]{p.~\pageref*{def:Sweak}}}\\
+$S_1$ & proof of Theorem~\ref*{thm:onesite}: the same at first order & \mbox{\hyperref[def:Sone]{p.~\pageref*{def:Sone}}}\\
+$S+v$ & low temperature on all graphs: the set $S\cup\{v\}$ with $v\notin S$ & \mbox{\hyperref[def:cvS]{p.~\pageref*{def:cvS}}}\\
+$S$, $T$ & two disjoint sets of sites, in the question on maximal correlation & \mbox{\hyperref[def:rhocorr]{p.~\pageref*{def:rhocorr}}}\\
+$s$ & value of the coupling $J_{ab}$ & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$s$, $t$ & proof of Theorem~\ref*{thm:Q}: $h_c-2k_c$ and $k_d-2h_d$ & \mbox{\hyperref[def:thetaeff]{p.~\pageref*{def:thetaeff}}}\\
+$s_h$, $s_k$ & proof of Theorem~\ref*{thm:weak}: $\sum_ph_p\sigma_p$ and $\sum_pk_p\sigma_p$ & \mbox{\hyperref[def:expand]{p.~\pageref*{def:expand}}}\\
+$T$ & Lemma~\ref*{lem:fermion}: linear map built from $M$ & \mbox{\hyperref[def:Tmap]{p.~\pageref*{def:Tmap}}}\\
+$T$ & proof of Lemma~\ref*{lem:OV}: $\tanh A$ & \mbox{\hyperref[def:Tfour]{p.~\pageref*{def:Tfour}}}\\
+$T_\varepsilon$ & proof of Lemma~\ref*{lem:signs}: map which multiplies the spins of $H_i$ by $\varepsilon_i$ & \mbox{\hyperref[def:Teps]{p.~\pageref*{def:Teps}}}\\
+$T_pf$ & proof of Theorem~\ref*{thm:weak}: $\frac12C_p\operatorname{sech}^2(H_p)D_pf$ & \mbox{\hyperref[def:weakB]{p.~\pageref*{def:weakB}}}\\
+$T_*$, $S_*$, $S'$, $K_*$ & low temperature on all graphs: the sets with the larger energy, and those that lead to them & \mbox{\hyperref[def:Tstar]{p.~\pageref*{def:Tstar}}}\\
+$t_i^\pm$ & proof of Theorem~\ref*{thm:pages}: $\tanh(h_i\pm k_i)$ & \mbox{\hyperref[def:tpm]{p.~\pageref*{def:tpm}}}\\
+$t_0$, $t_1$ & low temperature on all graphs: $f(T)$ and $f(T+v)$ & \mbox{\hyperref[def:ttt]{p.~\pageref*{def:ttt}}}\\
+$t_i$ & Section~\ref*{sec:four}: nonnegative variables of the expansions & \mbox{\hyperref[def:Xi]{p.~\pageref*{def:Xi}}}\\
+$u$ & $u(\sigma)=f(+,-,\sigma)$; in Section~\ref*{sec:four} an increasing function on $\{-1,1\}^H$ & \mbox{\hyperref[def:uw]{p.~\pageref*{def:uw}}}\\
+$u_c$ & Section~\ref*{sec:comparable}: $|h_c-k_c|$ & \mbox{\hyperref[def:uc]{p.~\pageref*{def:uc}}}\\
+$u_p$, $u_h$, $u_k$ & proof of Theorem~\ref*{thm:weak}: $T_p\varphi$ and its sums with the weights $h_p$, $k_p$ & \mbox{\hyperref[def:expand]{p.~\pageref*{def:expand}}}\\
+$V$ & the set of sites & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$V_m^\mu$, $V_v^\mu$ & proof of Theorem~\ref*{thm:Q}: mean conditional variances in $H\ast m$ & \mbox{\hyperref[def:Dform]{p.~\pageref*{def:Dform}}}\\
+$V_v$ & proof of Theorem~\ref*{thm:Q} and Section~\ref*{sec:four}: mean conditional variance of $\sigma_v$ at $J_{ab}=0$ & \mbox{\hyperref[def:Vfour]{p.~\pageref*{def:Vfour}}}\\
+$v_i$ & Section~\ref*{sec:pages}: the site of $H_i$ that is joined to the outside & \mbox{\hyperref[def:pgraph]{p.~\pageref*{def:pgraph}}}\\
+$W$ & Section~\ref*{sec:onepair}: the sites other than $a$ and $b$ & \mbox{\hyperref[def:Wsets]{p.~\pageref*{def:Wsets}}}\\
+$W_v$ & Section~\ref*{sec:four}: weights on $\{-1,1\}^H$ & \mbox{\hyperref[def:Wv]{p.~\pageref*{def:Wv}}}\\
+$w$ & $u(\sigma)+u(-\sigma)$ & \mbox{\hyperref[def:uw]{p.~\pageref*{def:uw}}}\\
+$w_i$ & weights of a product system, $J_{ij}=w_iw_j$ & \mbox{\hyperref[def:Gw]{p.~\pageref*{def:Gw}}}\\
+$w\setminus i$ & the weights without the site $i$ & \mbox{\hyperref[def:wminus]{p.~\pageref*{def:wminus}}}\\
+$w_X$ & Section~\ref*{sec:low}: weight $e^{-2E(X)}$, and $x^{E(X)}$ at inverse temperature $\beta$ & \mbox{\hyperref[def:XE]{p.~\pageref*{def:XE}}}\\
+$X$ & Section~\ref*{sec:low}: set of the minus spins & \mbox{\hyperref[def:XE]{p.~\pageref*{def:XE}}}\\
+$X_1,\dots,X_5$ & Section~\ref*{sec:four}: $e^{2J}$ for the five couplings & \mbox{\hyperref[def:Xi]{p.~\pageref*{def:Xi}}}\\
+$\mathcal X_A(S)$ & low temperature on all graphs: the sets that define the level $\Theta_A(S)$ & \mbox{\hyperref[def:XA]{p.~\pageref*{def:XA}}}\\
+$x$, $y$ & proof of Lemma~\ref*{lem:var}: sum and difference of the two fields & \mbox{\hyperref[def:copies]{p.~\pageref*{def:copies}}}\\
+$x$, $x_v$ & proof of Theorem~\ref*{thm:Q}: coefficients of $l$ & \mbox{\hyperref[def:lpart]{p.~\pageref*{def:lpart}}}\\
+$x_0$, $x_c$, $x_d$, $z$ & Section~\ref*{sec:four}: coefficients of $u$ for two exterior sites & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$x_i$ & proof of Theorem~\ref*{thm:pages}: $t_i^-/t_i^+$ & \mbox{\hyperref[def:tpm]{p.~\pageref*{def:tpm}}}\\
+$x$ & low temperature on all graphs: $e^{-2\beta}$ & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\
+$Y_t$ & proof of Theorem~\ref*{thm:height}: the sets $X_t\cup A$ and $X_t\setminus A$ & \mbox{\hyperref[def:Yt]{p.~\pageref*{def:Yt}}}\\
+$y$ & proof of Theorem~\ref*{thm:Q}: $w/2$ & \mbox{\hyperref[def:yhalf]{p.~\pageref*{def:yhalf}}}\\
+$y$ & proof of Corollary~\ref*{cor:lowall:gap}: $e^{-2t}$ & \mbox{\hyperref[def:Fy]{p.~\pageref*{def:Fy}}}\\
+$z$ & proof of Lemma~\ref*{lem:var}: field at the site $v$ & \mbox{\hyperref[def:zfield]{p.~\pageref*{def:zfield}}}\\
+$\alpha$, $\beta$ & proof of Lemma~\ref*{lem:merge}: probabilities of a plus spin at $a$ and at $b$; also in Section~\ref*{sec:four} & \mbox{\hyperref[def:alphabeta]{p.~\pageref*{def:alphabeta}}}\\
+$\alpha(p,q)$, $\alpha_{vw}$ & coefficients of the linear conditional mean at a site of degree two & \mbox{\hyperref[def:alphapq]{p.~\pageref*{def:alphapq}}}\\
+$\alpha$, $\beta$, $\alpha_a$, $\alpha_b$ & Section~\ref*{sec:onepair}: factors in the two decompositions & \mbox{\hyperref[def:SR]{p.~\pageref*{def:SR}}}\\
+$\alpha$, $\beta$, $\gamma$, $\rho$ & proof of Theorem~\ref*{thm:weak}: coefficients in the expansion of $f$ & \mbox{\hyperref[def:expand]{p.~\pageref*{def:expand}}}\\
+$\alpha_A$ & Proposition~\ref*{prop:lowall:mass}: weights of the connected sets & \mbox{\hyperref[prop:lowall:mass]{p.~\pageref*{prop:lowall:mass}}}\\
+$\beta$ & inverse temperature & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\
+$\Gamma$ & proof of Theorem~\ref*{thm:product}(1): $G(w\setminus b)$ & \mbox{\hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}}\\
+$\Gamma$ & Section~\ref*{sec:low}: least level at which one can pass from $\emptyset$ to $V$ & \mbox{\hyperref[def:GammaE]{p.~\pageref*{def:GammaE}}}\\
+$\gamma$ & proof of Theorem~\ref*{thm:Q}: $C_a/C_0$ & \mbox{\hyperref[def:gammaC]{p.~\pageref*{def:gammaC}}}\\
+$\Delta_{ij}$, $\Delta_{cd}(w)$ & couplings produced by the sum over a spin & \mbox{\hyperref[def:Deltaij]{p.~\pageref*{def:Deltaij}}}\\
+$\delta$ & Theorem~\ref*{thm:height}: $\min_{A\in\mathcal A}(\Gamma+E(A)-M_A)$ & \mbox{\hyperref[def:MA]{p.~\pageref*{def:MA}}}\\
+$\delta$ & proof of Theorem~\ref*{thm:Q}: $\gamma\kappa_a-1$ & \mbox{\hyperref[def:qomega]{p.~\pageref*{def:qomega}}}\\
+$\varepsilon_i$ & Section~\ref*{sec:pages}: random signs & \mbox{\hyperref[lem:signs]{p.~\pageref*{lem:signs}}}\\
+$\varepsilon$ & Theorem~\ref*{thm:weak} and later: size of the small couplings & \mbox{\hyperref[thm:weak]{p.~\pageref*{thm:weak}}}\\
+$\varepsilon$, $\varepsilon'$ & low temperature on all graphs: the loss in the level under a change at $v$ & \mbox{\hyperref[lem:lowall:levels]{p.~\pageref*{lem:lowall:levels}}}\\
+$\zeta$ & Section~\ref*{sec:open}: the ratio $k_i/h_i$ & \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\\
+$\eta$ & low temperature on all graphs: half the least positive value of $E(X)+E(Y)-E(Z)$ & \mbox{\hyperref[def:eta]{p.~\pageref*{def:eta}}}\\
+$\Theta_A(S)$ & low temperature on all graphs: the level of the set $A$ at $S$ & \mbox{\hyperref[def:XA]{p.~\pageref*{def:XA}}}\\
+$\theta$ & Section~\ref*{sec:comparable}: $h-k$, with positive and negative parts $\theta^\pm$ & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$\theta$ & proof of Theorem~\ref*{thm:Q}: effective coupling of $c$ and $d$ & \mbox{\hyperref[def:thetaeff]{p.~\pageref*{def:thetaeff}}}\\
+$\theta$ & Section~\ref*{sec:four} and Section~\ref*{sec:open}: law of the spins of $H$ given $\sigma_a=+$, $\sigma_b=-$ & \mbox{\hyperref[def:thetalaw]{p.~\pageref*{def:thetalaw}}}\\
+$\kappa$ & Lemma~\ref*{lem:weighted} and Lemma~\ref*{lem:splitting}: even weight on the configurations with $\sigma_i\ne\sigma_j$ & \mbox{\hyperref[def:law]{p.~\pageref*{def:law}}}\\
+$\kappa_a$, $\kappa_b$ & proof of Theorem~\ref*{thm:Q}: $1+\sinh^2B/\cosh^2A$, $1+\sinh^2A/\cosh^2B$ & \mbox{\hyperref[def:kappaab]{p.~\pageref*{def:kappaab}}}\\
+$\kappa$ & proof of Theorem~\ref*{thm:pages}, case (iv): $\sinh2(h-k)/(\sinh2h\cosh2k)$ & \mbox{\hyperref[def:four4]{p.~\pageref*{def:four4}}}\\
+$\Lambda$ & proof of Theorem~\ref*{thm:Q}: a number that is at least every clock & \mbox{\hyperref[def:Mcirc]{p.~\pageref*{def:Mcirc}}}\\
+$\lambda$ & Lemma~\ref*{lem:weighted} and Section~\ref*{sec:onepair}: least quotient of the weighted merged law & \mbox{\hyperref[def:law]{p.~\pageref*{def:law}}}\\
+$\lambda_{ab}$ & least quotient of $H\ast m$ over odd functions & \mbox{\hyperref[def:Hm]{p.~\pageref*{def:Hm}}}\\
+$\mu_J$ & Gibbs law with couplings $J$ & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$\mu$ & Lemma~\ref*{lem:weighted}: an even law with the lattice condition & \mbox{\hyperref[lem:weighted]{p.~\pageref*{lem:weighted}}}\\
+$\mu$ & proof of Theorem~\ref*{thm:Q}: law of $H\ast m$ & \mbox{\hyperref[def:yhalf]{p.~\pageref*{def:yhalf}}}\\
+$\nu_-$, $\nu_+$ & $\mu_J$ given $\sigma_a=-\sigma_b$, given $\sigma_a=\sigma_b$ & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$\xi$, $\eta$ & proof of Lemma~\ref*{lem:var}: the spins where the copies agree and where they disagree & \mbox{\hyperref[def:copies]{p.~\pageref*{def:copies}}}\\
+$\pi_\pm$ & proof of Theorem~\ref*{thm:pages}: probability of $\sigma_a\sigma_b=\pm1$ & \mbox{\hyperref[def:pipm]{p.~\pageref*{def:pipm}}}\\
+$\pi$, $\pi_1$, $\pi_2$ & proof of Theorem~\ref*{thm:comparable}: even laws; $H\ast m$ as a mixture & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$\rho$ & proof of Lemma~\ref*{lem:linear}: least eigenvalue of $M$ & \mbox{\hyperref[def:Mmat]{p.~\pageref*{def:Mmat}}}\\
+$\rho(S)$ & proof of Theorem~\ref*{thm:pages}: moments asked of the signs & \mbox{\hyperref[def:rhoS]{p.~\pageref*{def:rhoS}}}\\
+$\rho$ & Section~\ref*{sec:open}: maximal correlation & \mbox{\hyperref[def:rhocorr]{p.~\pageref*{def:rhocorr}}}\\
+$\Sigma$, $U$ & proof of Lemma~\ref*{lem:fermion}: covariance matrix of the spins, and the diagonal of conditional variances & \mbox{\hyperref[def:Sigma]{p.~\pageref*{def:Sigma}}}\\
+$\sigma_v$ & spin at the site $v$, equal to $1$ or $-1$ & \mbox{\hyperref[def:setting]{p.~\pageref*{def:setting}}}\\
+$\tau$ & proof of Theorem~\ref*{thm:height}: the step at which $b$ enters & \mbox{\hyperref[def:MA]{p.~\pageref*{def:MA}}}\\
+$\tau_i$ & proof of Lemma~\ref*{lem:signs}: spins of $H_i$ relative to the spin at $v_i$ & \mbox{\hyperref[lem:signs]{p.~\pageref*{lem:signs}}}\\
+$\Phi(y)$ & proof of Lemma~\ref*{lem:var}: $E[\xi_b\phi(x,y)]$ & \mbox{\hyperref[def:phixy]{p.~\pageref*{def:phixy}}}\\
+$\phi$, $\psi$ & proof of Lemma~\ref*{lem:var}: two functions of $x$ and $y$ & \mbox{\hyperref[def:phixy]{p.~\pageref*{def:phixy}}}\\
+$\varphi$ & proof of Theorem~\ref*{thm:pages}, case (i): $1/(\pi_-+\pi_+e^y)$ & \mbox{\hyperref[def:phi]{p.~\pageref*{def:phi}}}\\
+$\varphi$ & proof of Theorem~\ref*{thm:weak}: gap eigenfunction of $B$ & \mbox{\hyperref[def:expand]{p.~\pageref*{def:expand}}}\\
+$\chi$, $\omega$ & Section~\ref*{sec:four}: indicators of $\sigma_c=\sigma_d=1$ and of $\sigma_c=\sigma_d=-1$ & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$\psi$ & proof of Lemma~\ref*{lem:eigen}: projection on the eigenspace of the gap & \mbox{\hyperref[lem:eigen]{p.~\pageref*{lem:eigen}}}\\
+$\omega$ & proof of Theorem~\ref*{thm:Q}: law with density proportional to $\cosh^{-2}(A-B)$ & \mbox{\hyperref[def:lpart]{p.~\pageref*{def:lpart}}}\\
+$\operatorname{gap}(J)$ & spectral gap of the dynamics with couplings $J$ & \mbox{\hyperref[def:gap]{p.~\pageref*{def:gap}}}\\
+$\operatorname{gap}_{\rm odd}(J)$ & least quotient over odd functions, for couplings of any sign & \mbox{\hyperref[def:gapodd]{p.~\pageref*{def:gapodd}}}\\
+$\operatorname{Var}_v$ & conditional variance given the spins other than $\sigma_v$ & \mbox{\hyperref[lem:quasi]{p.~\pageref*{lem:quasi}}}\\
+$\sigma^{v,\pm}$, $\sigma^{c\pm}$ & $\sigma$ with the spin at $v$, at $c$, set to $\pm1$ & \mbox{\hyperref[def:flips]{p.~\pageref*{def:flips}}}\\
+$\langle F,G\rangle$, $\|F\|$ & low temperature on all graphs: scalar product and norm with the weights $w_X$ & \mbox{\hyperref[def:inner]{p.~\pageref*{def:inner}}}\\
+$r^+$ & $\max(r,0)$, and in the same way for other numbers & \mbox{\hyperref[def:cvS]{p.~\pageref*{def:cvS}}}\\
+\end{longtable}}
+
+\begin{thebibliography}{99}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method and a worked example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{BS} D.~Bienstock and P.~Seymour, Monotonicity in graph searching, \emph{J. Algorithms} \textbf{12} (1991), 239--245, \url{https://doi.org/10.1016/0196-6774(91)90003-H}.
+\bibitem{Ginibre} J.~Ginibre, General formulation of Griffiths' inequalities, \emph{Comm. Math. Phys.} \textbf{16} (1970), 310--328, \url{https://doi.org/10.1007/BF01646537}.
+\bibitem{GTZ} B.~Garrod, R.~Tribe and O.~Zaboronski, Examples of interacting particle systems on $\mathbb Z$ as Pfaffian point processes: coalescing--branching random walks and annihilating random walks with immigration, \emph{Ann. Henri Poincar\'e} \textbf{21} (2020), 885--908, \url{https://doi.org/10.1007/s00023-019-00877-1}.
+\bibitem{Griffiths} R.~B.~Griffiths, Correlations in Ising ferromagnets.~I, \emph{J. Math. Phys.} \textbf{8} (1967), 478--483, \url{https://doi.org/10.1063/1.1705219}.
+\bibitem{Kargin} V.~Kargin, Relaxation time is monotone in temperature in the mean-field Ising model, \emph{Statist. Probab. Lett.} \textbf{81} (2011), 1094--1097, \url{https://doi.org/10.1016/j.spl.2011.03.001}.
+\bibitem{LPW} D.~A.~Levin and Y.~Peres, \emph{Markov Chains and Mixing Times}, second edition, with contributions by E.~L.~Wilmer, American Mathematical Society, Providence, RI, 2017, \url{https://doi.org/10.1090/mbk/107}.
+\bibitem{Lean725} autonomy414941 (GitHub user name), Prove uniform high-temperature monotonicity of the Ising heat-bath spectral gap, GitHub, \texttt{tomato414941/truth-mines}, pull request 725, 16 December 2026, \url{https://github.com/tomato414941/truth-mines/pull/725}.
+\bibitem{Lean788} autonomy414941 (GitHub user name), Prove unconditional Ising heat-bath spectral-gap monotonicity on max-degree-2 backgrounds, GitHub, \texttt{tomato414941/truth-mines}, pull request 788, 17 December 2026, \url{https://github.com/tomato414941/truth-mines/pull/788}.
+\bibitem{MikeN} Mike N. (GitHub user name mnewlin), Universal $\operatorname{sech}^2(h_x)$ \& linear-mode monotonicity, uniform-star temperature monotonicity, bridge-edge bounds, and certified single-endpoint obstructions, GitHub, \texttt{OpenRSI-Foundation/physics-commons}, issue 34, 2 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/34}. Theorem numbers refer to the file \texttt{PROOFS.md} linked there.
+\bibitem{Nacu} \c{S}.~Nacu, Glauber dynamics on the cycle is monotone, \emph{Probab. Theory Related Fields} \textbf{127} (2003), 177--185, \url{https://doi.org/10.1007/s00440-003-0279-x}.
+\bibitem{Pei} Y.~R.~Pei, Coupling monotonicity of the Glauber spectral gap fails in a uniform field, Zenodo, 9 December 2026, \url{https://doi.org/10.5281/zenodo.24993928}.
+\bibitem{PeresWinkler} Y.~Peres and P.~Winkler, Can extra updates delay mixing?, \emph{Comm. Math. Phys.} \textbf{323} (2013), 1007--1016, \url{https://doi.org/10.1007/s00220-013-1776-0}.
+\bibitem{SauersML} SauersML (GitHub user name), Ising model without external field: strengthening any one attraction between two spins never makes random single-spin updates relax faster, on every finite graph (open), and the note on two slow spins linked there, GitHub, \texttt{SauersML/group-approximation}, 17 December 2026, \url{https://github.com/SauersML/group-approximation/blob/337d0303814ac6c0bf4c4864909aca1d4def3b83/research/ising-spectral-gap-decreases-in-every-coupling.md}.
+\bibitem{Shirai} T.~Shirai, A remark on monotonicity for the Glauber dynamics on finite graphs, \emph{Proc. Japan Acad. Ser. A Math. Sci.} \textbf{86} (2010), 33--37, \url{https://doi.org/10.3792/pjaa.86.33}.
+\bibitem{ShmaloDistance} Y.~Shmalo, The pairwise distance of Ising Glauber dynamics is not monotone in the couplings, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24707953}.
+\bibitem{Soga} Y.~Soga, Monotonicity of the Ising heat-bath spectral gap on bridges and trees, GitHub, \texttt{OpenRSI-Foundation/physics-commons}, issue 104, 3 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/104}.
+\bibitem{SogaStrong} Y.~Soga, Edge-deletion derivatives and strong-bond relaxation, supplement to \cite{Soga}, 3 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/104#issuecomment-7375124130}.
+\bibitem{SogaFour} Y.~Soga, Weak heterogeneous backgrounds and a four-spin theorem at all strengths, supplement to \cite{Soga}, 3 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/104#issuecomment-7375595721}.
+\bibitem{TitovTwin} D.~Titov, Strengthening the shared edge of arbitrarily many unequally coupled Ising triangles slows relaxation, GitHub, \texttt{OpenRSI-Foundation/physics-commons}, issue 199, 4 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/199}.
+\bibitem{Titov} D.~Titov, A signed one-spin comparison for the Ising heat-bath gap and all-strength monotonicity for unequal triangle arms, GitHub, \texttt{OpenRSI-Foundation/physics-commons}, issue 4708, 21 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/4708}. Section numbers refer to the file \texttt{proof.md} linked there.
+\bibitem{Wilkie} A.~J.~Wilkie, Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function, \emph{J. Amer. Math. Soc.} \textbf{9} (1996), 1051--1094, \url{https://doi.org/10.1090/S0894-0347-96-00216-0}.
+\end{thebibliography}
+\end{document}

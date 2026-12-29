@@ -1,0 +1,108 @@
+\section{Setting}
+\leavevmode\phantomsection\label{def:setting}Let $V$ be a finite set, $J=(J_{ij})$ symmetric with $J_{ij}\ge 0$, and let $\mu_J$ be the law on $\{-1,1\}^V$ with weights
+$\exp(\sum_{\{i,j\}}J_{ij}\sigma_i\sigma_j)$. Let $P_v=P_{v,J}$ resample $\sigma_v$ from its conditional law given the other spins, and let
+$Lf=\sum_v C_v(P_vf-f)$ with clocks $C_v>0$. Put
+\[ e_J(f)=\sum_v C_v\,(f-P_{v,J}f)^2 ,\qquad E_J[e_J(f)]=-E_J[fLf]. \]
+\leavevmode\phantomsection\label{def:gap}The spectral gap $\operatorname{gap}(J)$ is the least value of $E_J[e_J(f)]/E_J[f^2]$ over $f\ne 0$ with $E_Jf=0$. A function $f$ is odd if
+$f(-\sigma)=-f(\sigma)$, and increasing if it is nondecreasing in every spin.
+
+The next lemma is due to Peres \cite[Lemma~3]{Nacu}, except for the word odd, which is added in \cite{Soga}. We give the short proof because our clocks may be unequal and
+the system may be disconnected.
+
+\begin{lemma}\label{lem:eigen}
+There is an eigenfunction for the gap that is odd and increasing.
+\end{lemma}
+\begin{proof}
+Write $g$ for the gap. Increasing functions span all functions, so some increasing $\varphi$ has a nonzero projection $\psi$ on the eigenspace of the gap.
+Heat bath preserves increasing functions, and $\psi=\lim_{t\to\infty} e^{gt}\,e^{tL}(\varphi-E_J\varphi)$, so $\psi$ is increasing. The dynamics commutes
+with $\sigma\mapsto-\sigma$, so the odd part of $\psi$ also lies in the eigenspace, and it is increasing. If it were zero, $\psi$ would be even and
+increasing, hence $\psi(-1,\dots,-1)=\psi(1,\dots,1)$ and $\psi$ would be constant. Its mean is $0$, so $\psi=0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:simple}
+If the graph of the positive couplings is connected, the gap is a simple eigenvalue on odd functions.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:cone}Let $\mathcal K$ be the cone of odd increasing functions. It contains no line, and its interior in the space of odd functions consists of the odd $f$ which are strictly increasing in every spin, for instance the sum of the spins. Let $f\in\mathcal K$, $f\ne0$. Then there are a site $u$ and a configuration $\eta$ with $f(\eta^{u,+})>f(\eta^{u,-})$. \leavevmode\phantomsection\label{def:flips}Let $v$ be a site and
+$\sigma$ a configuration. Start the monotone coupling of two copies of the dynamics at $\sigma^{v,+}$ and $\sigma^{v,-}$. If the copies differ at $w$ only and $w'$ is a neighbour of $w$, then an update of $w'$ makes them differ at $w'$ with positive probability, and a further update of $w$ makes them agree at $w$ with positive probability. So the two
+copies can be led to differ at $u$ only. Updates of the other sites then lead them to $\eta^{u,+}$ and $\eta^{u,-}$. This happens before a given time $t>0$ with positive probability, and the copies are ordered at all times. So $e^{tL}f(\sigma^{v,+})>e^{tL}f(\sigma^{v,-})$, that is, $e^{tL}f$ is in the interior of $\mathcal K$. By the
+Perron--Frobenius theorem for cones the largest eigenvalue of $e^{tL}$ on odd functions is simple. By Lemma~\ref{lem:eigen} it is $e^{-tg}$ with the gap $g$.
+\end{proof}
+
+\section{Merging two sites}\label{sec:merge}
+Fix two sites $a,b$ with coupling $s=J_{ab}\ge0$. Let $H$ be the system on the other sites, and let $h_c=J_{ac}$, $k_c=J_{bc}$ for $c\in H$. \leavevmode\phantomsection\label{def:nu}Write
+$\nu_-$ and $\nu_+$ for $\mu_J$ conditioned on $\sigma_a=-\sigma_b$ and on $\sigma_a=\sigma_b$. These laws do not depend on $s$.
+\leavevmode\phantomsection\label{def:Hm}Let $H\ast m$ be the system $H$ with one further site $m$, coupled to $c\in H$ by $h_c-k_c$ (of either sign), with clock $\min(C_a,C_b)$, and let
+$\lambda_{ab}$ be the least value of the Dirichlet quotient of $H\ast m$ over odd functions. If $h_c\ge k_c$ for all $c$, then $\lambda_{ab}$ is the gap of $H\ast m$ by
+Lemma~\ref{lem:eigen}. For unit clocks the comparison with $H\ast m$ is due to Titov \cite[Sections~1 and~2]{Titov}.
+
+\begin{lemma}\label{lem:merge}
+If $f$ is odd and increasing, then $E_{\nu_-}[e_J(f)]\ge\lambda_{ab}\,E_{\nu_-}[f^2]$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:uw}For $\sigma\in\{-1,1\}^H$ put $u(\sigma)=f(+,-,\sigma)$, the first two arguments being $\sigma_a,\sigma_b$, and $w(\sigma)=u(\sigma)+u(-\sigma)$,
+$A=\sum h_c\sigma_c$, $B=\sum k_c\sigma_c$. \leavevmode\phantomsection\label{def:alphabeta}Let $\alpha$ be the probability that $\sigma_a=+$ given $\sigma$ and $\sigma_b=-$, and $\beta$ the
+probability that $\sigma_b=+$ given $\sigma$ and $\sigma_a=+$. At $(+,-,\sigma)$,
+\[ f-P_af=(1-\alpha)\bigl(u(\sigma)+f(+,+,-\sigma)\bigr),\qquad P_bf-f=\beta\bigl(f(+,+,\sigma)-u(\sigma)\bigr). \]
+Since $f$ is odd and increasing, $f(+,+,-\sigma)$ is at least $u(-\sigma)$ and at least $-u(\sigma)$, and $f(+,+,\sigma)$ is at least $-u(-\sigma)$ and at
+least $u(\sigma)$. So the two differences are at least $(1-\alpha)w^+$ and $\beta w^-$, with $w^\pm=\max(\pm w,0)$. Both $1-\alpha$ and $\beta$
+increase with $s$, so we may replace them by their values at $s=0$, which are $e^{-A}/(2\cosh A)$ and $e^{B}/(2\cosh B)$.
+
+The configurations with $\sigma_a=-$, $\sigma_b=+$ contribute as much as those with $\sigma_a=+$, $\sigma_b=-$. On the latter $\nu_-$ is proportional to
+$e^{H(\sigma)+A-B}$, where $H(\sigma)$ is the interaction inside $H$. The function $w$ is even. For a pair $\{\sigma,-\sigma\}$ the terms of $a$ and $b$, both
+halves counted, are therefore at least
+\[ C_a\,w^2e^{H}\,\frac{\cosh(A+B)}{\cosh^2A}\ \ (w>0),\qquad C_b\,w^2e^{H}\,\frac{\cosh(A+B)}{\cosh^2B}\ \ (w<0). \]
+From $\cosh(A+B)\cosh(A-B)=\cosh^2A+\sinh^2B=\cosh^2B+\sinh^2A$, each is at least $\min(C_a,C_b)\,w^2e^H/\cosh(A-B)$.
+
+\leavevmode\phantomsection\label{def:Fodd}Now let $F(+,\sigma)=u(\sigma)$ and $F(-,\sigma)=-u(-\sigma)$ on $H\ast m$. This function is odd. The weights of $H\ast m$ are
+$e^{H(\sigma)+\sigma_m(A-B)}$, with the same total as above, so $E[F^2]=E_{\nu_-}[f^2]$ and the terms of the sites of $H$ agree. The term of $m$ is
+$\min(C_a,C_b)\,w^2e^H/\cosh(A-B)$ for the pair $\{\sigma,-\sigma\}$. Adding the terms, $E_{\nu_-}[e_J(f)]$ is at least the Dirichlet form of $F$, which is
+at least $\lambda_{ab}E[F^2]$.
+\end{proof}
+
+\section{Moving the couplings}
+\begin{lemma}\label{lem:deriv}
+Let the couplings move along a differentiable path $J(t)$ with $\dot J_{ij}\ge0$, and let $g(t)=\operatorname{gap}(J(t))$. \leavevmode\phantomsection\label{def:Dplus}Then the upper right derivative of
+$g$ satisfies $D^+g\le 2\sum_{\{i,j\}}\dot J_{ij}\,(g-\lambda_{ij})^+$.
+\end{lemma}
+\begin{proof}
+Fix $t$, let $J=J(t)$ and $g=g(t)$, and take $f$ from Lemma~\ref{lem:eigen} with $E_Jf^2=1$. For any couplings $J'$, the average $P_{v,J'}f$ is the best
+approximation of $f$ given the other spins, so $E_{J'}(f-P_{v,J'}f)^2\le E_{J'}(f-P_{v,J}f)^2$. As $f$ is odd, its mean is $0$, and
+\[ \operatorname{gap}(J')-g\le \frac{N(J')}{E_{J'}f^2},\qquad N(J')=E_{J'}\bigl[e_J(f)-g f^2\bigr],\qquad N(J)=0 . \]
+The function $e_J(f)-gf^2$ is fixed, so $N$ is differentiable. If only $J'_{ab}$ moves, then $\mu_{J'}=(1-p)\nu_-+p\nu_+$ with
+$p=\mu_{J'}(\sigma_a=\sigma_b)$ and $dp/dJ'_{ab}=2p(1-p)$. Since $N(J)=0$, at $J'=J$
+\[ \frac{\partial N}{\partial J'_{ab}}=-2(1-p)\,E_{\nu_-}\bigl[e_J(f)-gf^2\bigr]\le 2(1-p)\,E_{\nu_-}[f^2]\,(g-\lambda_{ab})^+\le 2\,(g-\lambda_{ab})^+ \]
+by Lemma~\ref{lem:merge}. The chain rule gives the claim.
+\end{proof}
+A continuous function with $D^+\le0$ everywhere is nonincreasing. So the gap is nonincreasing in $J_{ab}$ on every interval on which $\lambda_{ab}\ge g$.
+
+\section{Product couplings}
+In this section we prove Theorem~\ref{thm:product}(1) and a part of (2). The rest of (2) is proved in Section~\ref{sec:onepair}. \leavevmode\phantomsection\label{def:Gw}All clocks are $1$, $J_{ij}=w_iw_j$ with $w_i\ge0$, and $G(w)$ is the gap.
+Flipping the spins with $w_i<0$ shows that for weights of any sign the gap depends only on the $|w_i|$. In particular the gap of the Mattis model is
+nonincreasing in the inverse temperature. When all weights are equal and move together, (1) is the zero-field case of \cite[Theorem~1]{Kargin}. For equal weights the gap is
+nonincreasing in $J_{ab}$ on $[0,\infty)$ by a result of Titov \cite[Section~4]{Titov}.
+\begin{proof}[Proof of (1)]
+We use induction on the number $n$ of sites. One site has gap $1$. Let $n\ge2$ and suppose (1) holds for $n-1$ sites. \leavevmode\phantomsection\label{def:wminus}Write $w\setminus i$ for the
+weights without site $i$. If $w_i\le w_j$, the merged system for $i,j$ has product couplings, $m$ having weight $w_j-w_i\ge 0$. Raising that weight to $w_j$
+gives $w\setminus i$, so $\lambda_{ij}\ge G(w\setminus i)$ by induction.
+
+\emph{A lightest site.} Let $b$ have the least weight. \leavevmode\phantomsection\label{def:Gamma}Keep the other weights and let that of $b$ grow from $0$ to $w_b$; let $G(t)$ be the gap when it is
+$t$, and $\Gamma=G(w\setminus b)$. At $t=0$ the site $b$ is free and $G(0)=\min(\Gamma,1)\le\Gamma$. For $t\le w_b$ we have $\lambda_{bj}\ge\Gamma$ for all $j$. The
+moving couplings are $tw_j$, so Lemma~\ref{lem:deriv} gives $D^+G\le K(G-\Gamma)^+$ with $K=2\sum_{j\ne b}w_j$. By Gronwall's inequality $G(t)\le\Gamma$ on $[0,w_b]$, so
+$G(w)\le G(w\setminus b)$.
+
+\emph{Any site.} Let $l\ne b$. Up to the name of a site, $w\setminus l$ arises from $w\setminus b$ by lowering the weight $w_l$ to $w_b$. By induction
+$G(w\setminus l)\ge G(w\setminus b)\ge G(w)$.
+
+So for every pair, with $i$ the lighter site, $\lambda_{ij}\ge G(w\setminus i)\ge G(w)$. By Lemma~\ref{lem:deriv} the upper right derivative of $G$ in each
+weight is at most $0$ at every $w$, and $G$ is continuous.
+\end{proof}
+\begin{lemma}\label{lem:above}
+If all couplings except $J_{ab}$ are kept, the gap is nonincreasing in $J_{ab}$ on $[w_aw_b,\infty)$. For $0\le J_{ab}\le w_aw_b$ it is at least its value at $J_{ab}=w_aw_b$.
+\end{lemma}
+\begin{proof}
+Write $\lambda=\lambda_{ab}$, which does not depend on $J_{ab}$, $g(s)$ for the gap at $J_{ab}=s$, and $s_0=w_aw_b$. The proof of (1) gives $g(s_0)=G(w)\le\lambda$. By
+Lemma~\ref{lem:deriv}, $D^+g\le2(g-\lambda)^+$. So if $g(s)\le\lambda$ for some $s$, then $g\le\lambda$ on $[s,\infty)$ by Gronwall's inequality, and $g$ is nonincreasing there.
+With $s=s_0$ this is the first claim. If $g(s)<g(s_0)$ for some $s<s_0$, then $g(s)\le\lambda$, so $g$ is nonincreasing on $[s,\infty)$ and $g(s_0)\le g(s)$, a
+contradiction.
+\end{proof}

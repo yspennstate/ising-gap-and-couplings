@@ -1,0 +1,101 @@
+\section{One coupling in a product system}\label{sec:onepair}
+In this section we prove Theorem~\ref{thm:product}(2). All clocks are $1$, and $J_{ij}=w_iw_j$ with $w_i\ge0$ for all pairs except $\{a,b\}$. Lemma~\ref{lem:above} leaves open the behaviour of the gap for $J_{ab}<w_aw_b$.
+By Lemma~\ref{lem:criterion} it is enough to show $g\le\lambda_{ab}$ at $J_{ab}=0$. The merged systems which arise from moving a weight at $J_{ab}=0$ have contacts of both
+signs, and their gaps can lie below the bounds used for Theorem~\ref{thm:product}(1). We avoid them by giving weights to the configurations with $\sigma_i\ne\sigma_j$.
+
+\begin{lemma}\label{lem:weighted}
+Let $\mu>0$ be a law on $\{-1,1\}^V$ that is invariant under $\sigma\mapsto-\sigma$ and satisfies the lattice condition of Fortuin, Kasteleyn and Ginibre, as $\mu_J$ does for $J\ge0$, let $P_v$ be the resampling of $\sigma_v$ under $\mu$, and let
+$e(f)=\sum_v(f-P_vf)^2$. \leavevmode\phantomsection\label{def:law}Let $i\ne j$, let $\kappa\ge0$ be even and not identically $0$ on $\{\sigma_i\ne\sigma_j\}$, and let $\lambda$ be the least value of the Dirichlet quotient, with unit
+clocks and over odd functions, of the law of $(\sigma_m,\sigma_H)$, $H=V\setminus\{i,j\}$, which is proportional to $\kappa\mu$ on $\sigma_i=\sigma_m=-\sigma_j$ (it may have zeros, and the quotient is taken over the $F$ with positive second moment). If $f$ is odd and increasing, then
+\[ E_\mu\bigl[\kappa\,1_{\sigma_i\ne\sigma_j}e(f)\bigr]\ge\lambda\,E_\mu\bigl[\kappa\,1_{\sigma_i\ne\sigma_j}f^2\bigr]. \]
+\end{lemma}
+\begin{proof}
+For $\sigma\in\{-1,1\}^H$ \leavevmode\phantomsection\label{def:rpq}let $r,r_*,p,q$ be the values of $\mu$ at $(\sigma_i,\sigma_j,\sigma_H)=(+,-,\sigma)$, $(-,+,\sigma)$, $(+,+,\sigma)$, $(-,-,\sigma)$. Then $pq\ge rr_*$. Since $\mu$ is
+even, its values at $(+,-,-\sigma)$, $(+,+,-\sigma)$, $(-,-,-\sigma)$ are $r_*$, $q$, $p$. Let $\kappa_1,\kappa_2$ be the values of $\kappa$ at $(+,-,\sigma)$ and $(-,+,\sigma)$, and put
+$u(\sigma)=f(+,-,\sigma)$, $w=u(\sigma)+u(-\sigma)$. As in the proof of Lemma~\ref{lem:merge}, at $(+,-,\sigma)$
+\[ f-P_if\ge\frac{q}{r+q}\,w^+,\qquad P_jf-f\ge\frac{p}{r+p}\,w^-, \]
+and at $(+,-,-\sigma)$ the same holds with $r_*,p,q$ in place of $r,q,p$. Let $w>0$ and $y=r_*/(p+r_*)$. From $q\ge rr_*/p$ we get $q/(r+q)\ge y$. So the terms of $i$ at $(+,-,\sigma)$ and
+$(+,-,-\sigma)$ add up to at least
+\[ w^2\bigl(\kappa_1r\,y^2+\kappa_2r_*(1-y)^2\bigr)\ge w^2\,\frac{\kappa_1r\,\kappa_2r_*}{\kappa_1r+\kappa_2r_*}, \]
+the right side being $0$ if $\kappa_1=\kappa_2=0$. For $w<0$ the terms of $j$ give the same bound, now with $y=r_*/(q+r_*)$ and $p/(r+p)\ge y$. The right side is the term of $m$, for the pair
+$\{\sigma,-\sigma\}$, in the Dirichlet form of the odd function $F(+,\sigma)=u(\sigma)$, $F(-,\sigma)=-u(-\sigma)$ under the unnormalized merged law. The configurations with $\sigma_i=-$, $\sigma_j=+$
+contribute as much again. For $k\in H$ a flip of $\sigma_k$ keeps $\{\sigma_i\ne\sigma_j\}$, and $P_kf$ does not depend on $\sigma_k$. So the term of $k$ is at least the mean of the
+conditional variance of $f$ given the other spins under $\kappa\mu$. Adding the terms, the left side of the claim is at least the Dirichlet form of $F$, hence at least $\lambda$ times the second moment of $F$.
+\end{proof}
+For $\kappa=1$ this is the comparison of Section~\ref{sec:merge}. If the merged law is a mixture of laws which are invariant under a global flip, then $\lambda$ is at least the least of their
+quotients, since $E\operatorname{Var}_vF$ is concave in the law and $EF^2$ is affine.
+
+\begin{lemma}\label{lem:splitting}
+Let $J$ and $\dot J$ have nonnegative entries, and suppose that
+\[ c-\sum_{\{i,j\}}\dot J_{ij}\sigma_i\sigma_j=\sum_{\{i,j\}}1_{\sigma_i\ne\sigma_j}\kappa_{ij}(\sigma) \]
+with a constant $c$ and even functions $0\le\kappa_{ij}\le K$. Let $\lambda_{ij}$ be the number $\lambda$ of Lemma~\ref{lem:weighted} for $\mu_J$ and $\kappa_{ij}$. Then the upper right derivative of
+the gap at $J$ in the direction $\dot J$ is at most $K\sum(\operatorname{gap}(J)-\lambda_{ij})^+$, the sum being over the pairs with $\kappa_{ij}\not\equiv0$ on $\{\sigma_i\ne\sigma_j\}$.
+\end{lemma}
+\begin{proof}
+Let $g$, $f$ and $N$ be as in the proof of Lemma~\ref{lem:deriv}, and let $h=\sum\dot J_{ij}\sigma_i\sigma_j$. Since $N(J)=0$, the derivative of $N$ in the direction $\dot J$ is
+\begin{align*}
+E_J\bigl[(e_J(f)-gf^2)h\bigr]&=-E_J\bigl[(e_J(f)-gf^2)(c-h)\bigr]\\
+&=-\sum E_J\bigl[\kappa_{ij}1_{\sigma_i\ne\sigma_j}(e_J(f)-gf^2)\bigr]\le\sum(g-\lambda_{ij})^+E_J[\kappa_{ij}f^2],
+\end{align*}
+and $E_Jf^2=1$.
+\end{proof}
+
+\subsection*{Two decompositions}
+\leavevmode\phantomsection\label{def:Wsets}Let $W$ be a finite set of sites with weights $w_j\ge0$, and let $a,b$ be two further sites, whose weights we also call $a,b$. Write $g(W;a,b)$ for the gap of the system on $W\cup\{a,b\}$ with
+product couplings, except that the coupling of $a$ and $b$ is $0$, and $G(W,x)$ for the gap of the product system on $W$ and one site of weight $x$. So $G(W,a)$ belongs to the system without $b$ and $G(W,b)$ to the system without $a$. For weights of any sign only the absolute
+values matter, for $g(W;a,b)$ as for $G$.
+
+\emph{Raising the weight of $b$ at $b=t$.} Here $h=\sigma_bX$ with $X=\sum_Ww_j\sigma_j$. \leavevmode\phantomsection\label{def:SR}Let $S=\sum_Ww_j$, let $R$ be the sum of the $w_j$ with $\sigma_j=\sigma_b$, and put
+$\alpha=2e^{-2tR}$, $\beta=2(1-e^{-2tR})/R$, with $\beta=4t$ if $R=0$. Then $\alpha+R\beta=2$ and
+\[ S-h=2(S-R)=\sum_{j\in W}w_j1_{\sigma_j\ne\sigma_b}\,\alpha+\sum_{\{j,k\}\subset W}w_jw_k1_{\sigma_j\ne\sigma_k}\,\beta. \]
+\begin{itemize}
+\item[(i)] The pair $\{b,j\}$ with the factor $\alpha$. On $\sigma_m=\sigma_j=-\sigma_b$ the contacts of $m$ are $(w_j-t)w_k$ with $k\in W\setminus j$ and $w_ja$ with $a$. There
+$2R=\sum_{k\ne j}w_k(1-\sigma_m\sigma_k)$, so $\alpha$ adds $tw_k$ to the contact with $k$. The merged system is the product system on $W$ and $a$, and $\lambda=G(W,a)$.
+\item[(ii)] The pair $\{j,k\}$ with the factor $\beta$, $w_j\ge w_k$. Now $m$ has weight $w_j-w_k$. Since $\beta=4t\int_0^1e^{-2t\theta R}\,d\theta$ and $2R=S+\sigma_bX$, the merged law is a mixture of the laws in
+which $b$ has weight $t'=t(1-\theta)$. So $\lambda\ge\min_{0\le t'\le t}g(W_{jk};a,t')$, where in $W_{jk}$ the sites $j,k$ are replaced by one site of weight $w_j-w_k$.
+\end{itemize}
+The weight of $a$ is raised in the same way.
+
+\emph{Raising the weight of $j\in W$ at $w_j=s>0$.} The value $s=0$ is covered by the continuity of the gap in the couplings. Let $W'=W\setminus j$ and $c=a+b+\sum_{W'}w_k$. Here $h=\sigma_j(\sum_{W'}w_k\sigma_k+a\sigma_a+b\sigma_b)$, and
+\[ c-h=\sum_{k\in W'}2w_k1_{\sigma_k\ne\sigma_j}+a1_{\sigma_a\ne\sigma_j}\alpha_a+b1_{\sigma_b\ne\sigma_j}\alpha_b+1_{\sigma_a\ne\sigma_b}\beta, \]
+where $\alpha_a$ is $2$ if $\sigma_b\ne\sigma_j$ and $2e^{-2sb}$ if $\sigma_b=\sigma_j$, where $\alpha_b$ is $2$ if $\sigma_a\ne\sigma_j$ and $2e^{-2sa}$ if $\sigma_a=\sigma_j$, and where $\beta$ is
+$2a(1-e^{-2sb})$ if $\sigma_a\ne\sigma_j$ and $2b(1-e^{-2sa})$ if $\sigma_a=\sigma_j$. This is checked for the four values of $(\sigma_a\sigma_j,\sigma_b\sigma_j)$.
+\begin{itemize}
+\item[(iii)] The pair $\{j,k\}$, $k\in W'$. Now $m$ has weight $w_k-s$; if this is negative we flip $\sigma_m$, which maps odd functions to odd functions. So $\lambda=g(W'_k;a,b)$, where in $W'_k$ the weight of $k$ is $|w_k-s|$.
+\item[(iv)] The pair $\{j,a\}$. On $\sigma_m=\sigma_a=-\sigma_j$ the contacts of $m$ are $(a-s)w_k$ with $k\in W'$ and $-sb$ with $b$. The factor $\alpha_a=2e^{-sb}e^{sb\sigma_m\sigma_b}$ removes the contact with $b$, so
+$\lambda=g(W';|a-s|,b)$. In the same way the pair $\{j,b\}$ has $\lambda=g(W';a,|b-s|)$.
+\item[(v)] The pair $\{a,b\}$ with $a\ge b>0$, say. On $\sigma_m=\sigma_a=-\sigma_b$ the contacts of $m$ are $(a-b)w_k$ with $k\in W'$ and $s(a-b)$ with $j$, and $\beta$ turns the last one into
+\[ s(a-b)+\frac12\log\frac{b(1-e^{-2sa})}{a(1-e^{-2sb})}=\frac12\log\frac{(e^{2sa}-1)/a}{(e^{2sb}-1)/b}. \]
+The left side is at most $s(a-b)$, since $(1-e^{-x})/x$ decreases in $x$, and the right side is at least $0$, since $(e^x-1)/x$ increases. So $\lambda$ is the gap of the product system on $W$ and
+a site of weight $a-b$ with one coupling lowered, and $\lambda\ge G(W,|a-b|)$ by Lemma~\ref{lem:above}.
+\end{itemize}
+If $a$ or $b$ is $0$, or $s=0$, then $\beta$ is $0$ in the second decomposition and (v) does not occur.
+
+\begin{proposition}\label{prop:PQ}
+The gap $g(W;a,b)$ is nonincreasing in $a$, in $b$ and in every $w_j$, and $g(W;a,b)\le G(W,|a-b|)$.
+\end{proposition}
+\begin{proof}
+We use induction on $n=|W|$. For $n=0$ both gaps are $1$. Let $n\ge1$, and suppose that the first claim holds for $n-1$. For $x=(W,a,b)\in[0,\infty)^{n+2}$ \leavevmode\phantomsection\label{def:Dnum}let $D$ run through the $n+3$ numbers
+\[ g(W\setminus j;a,b)\ (j\in W),\qquad G(W,a),\qquad G(W,b),\qquad G(W,|a-b|), \]
+and let $E(x)$ be the largest of the numbers $(g(W;a,b)-D)^+$.
+
+\emph{Every $\lambda$ above is at least one of the numbers $D$ at the same $x$.} In (i) $\lambda=G(W,a)$. In (ii) and (iii) we use the induction hypothesis. Raising $t'$ to $t$ and $w_j-w_k$ to $w_j$ gives
+$\lambda\ge g(W\setminus k;a,b)$ in (ii). In (iii) we raise $|w_k-s|$ to the larger of $w_k$ and $s$ and get $g(W\setminus j;a,b)$ or $g(W\setminus k;a,b)$. In (iv), if $s\le a$, raising $a-s$ to $a$ gives
+$\lambda\ge g(W\setminus j;a,b)$. If $s>a$, raising $s-a$ to $s$ gives $\lambda\ge g(W';s,b)$, and this is at least $G(W,b)$ by Lemma~\ref{lem:above}, since the systems differ in the coupling of
+$j$ and $b$ only. The pair $\{j,b\}$ is treated in the same way, and (v) gives $G(W,|a-b|)$.
+
+Fix $l_0>0$ and consider the $x$ with $|x|=\sum x_i\le l_0$. By Lemma~\ref{lem:splitting} there is a constant $C$ such that at each such $x$ the upper right derivative of $g(W;a,b)$ in each of the $n+2$
+coordinates is at most $C\,E(x)$.
+
+\emph{Each excess is an integral from $0$.} For each $D$ there is a coordinate such that, when this coordinate grows from $0$ to its value in $x$ and the others are fixed, $D$ is nondecreasing and
+$g(W;a,b)\le D$ at the start. For $g(W\setminus j;a,b)$ it is $w_j$: this $D$ does not depend on $w_j$, and at $w_j=0$ the site $j$ is free, and with unit clocks no gap exceeds $1$, as the test function $\sigma_v$ shows. For $G(W,a)$ it is $b$, and for $G(W,b)$ it is $a$, for the same reason.
+For $G(W,|a-b|)$ it is the smaller one of $a$ and $b$. If this is $b$, then $D=G(W,a-b)$ is nondecreasing in $b\in[0,a]$ by Theorem~\ref{thm:product}(1), and at $b=0$ both gaps are $G(W,a)$. Therefore
+\[ E(x)\le C\max_i\int_0^{x_i}E(x^{i,r})\,dr, \]
+where $x^{i,r}$ is $x$ with $x_i$ replaced by $r$. Here $E$ is continuous. \leavevmode\phantomsection\label{def:Mlsup}Let $M(l)$ be the supremum of $E$ over $|x|\le l$. It is finite and nondecreasing in $l$, and $M(l)\le C\int_0^lM(r)\,dr$ for $l\le l_0$. So $M=0$ on $[0,l_0]$, and $l_0$ is arbitrary.
+
+Hence $g(W;a,b)\le D$ for all $D$ and all $x$. With $D=G(W,|a-b|)$ this is the second claim. Moreover every upper right derivative above is at most $0$, which is the first claim for $n$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:product}(2)]
+At $J_{ab}=0$ the gap is $g(W;w_a,w_b)$, and the merged system of $a$ and $b$ is the product system on $W$ and a site of weight $w_a-w_b$. So $\lambda_{ab}=G(W,|w_a-w_b|)$, and Proposition~\ref{prop:PQ} and
+Lemma~\ref{lem:criterion} give the claim.
+\end{proof}

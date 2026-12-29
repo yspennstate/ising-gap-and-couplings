@@ -1,0 +1,116 @@
+\section{Merged graphs of maximum degree two}
+In this section all clocks are arbitrary. \leavevmode\phantomsection\label{def:absHm}Write $|H\ast m|$ for the merged system with the contacts $|h_c-k_c|$ in place of $h_c-k_c$.
+
+\begin{lemma}[Mike N. \cite{MikeN}]\label{lem:var}
+For every site $v$, $E_J\operatorname{Var}(\sigma_v\mid\text{the other spins})$ is nonincreasing in every coupling.
+\end{lemma}
+\begin{proof}
+We repeat the argument of \cite{MikeN}. \leavevmode\phantomsection\label{def:zfield}Write $z$ for the field at $v$. \leavevmode\phantomsection\label{def:copies}We sum out $\sigma_v$ and take two independent copies $\sigma,\tau$ of the other spins. Let $S$ be the set of sites with $\sigma=\tau$ and $T$ the set with
+$\sigma=-\tau$, and put $\xi=\sigma$ on $S$, $\eta=\sigma$ on $T$. Given $S$, the exponent of the two copies together is a zero-field ferromagnetic exponent in $\xi$ plus one in $\eta$.
+Further $x=z(\sigma)+z(\tau)$ is twice the field of $\xi$, and $y=z(\sigma)-z(\tau)$ is twice the field of $\eta$. \leavevmode\phantomsection\label{def:phixy}Let
+\[ \phi(x,y)=\frac{\sinh x\sinh y}{\cosh x+\cosh y},\qquad \psi(x,y)=\partial_y\phi(x,y)=\frac{\sinh x\,(1+\cosh x\cosh y)}{(\cosh x+\cosh y)^2}. \]
+The function $\psi$ is odd in $x$. It is increasing in $x$, because with $p=\cosh x$ and $r=\cosh y$ its derivative has the sign of
+$(2r^2-1)p^2+2rp+2-r^2$, which is at least $(r+1)^2$ for $p\ge1$.
+
+\emph{A coupling $J_{bc}$ with $b,c\ne v$.} The derivative of $1-E\operatorname{Var}_v\sigma_v=E\tanh^2z$ is the covariance of $\tanh^2z$ and $\sigma_b\sigma_c$. Up to a positive factor it is
+the sum over $(\sigma,\tau)$, with the weights above, of $\phi(x,y)(\sigma_b\sigma_c-\tau_b\tau_c)$. The last factor is $0$ unless one of $b,c$ is in $S$ and the other in $T$. If $b\in S$ and
+$c\in T$ it is $2\xi_b\eta_c$. The function $\Phi(y)=E[\xi_b\phi(x,y)]$, with the mean over $\xi$, is odd, and $\Phi'(y)=E[\xi_b\psi(x,y)]\ge0$ by the FKG inequality. So the mean of
+$\eta_c\Phi(y)$ over $\eta$ is nonnegative, again by FKG.
+
+\emph{A coupling $J_{vb}$.} Here $E\operatorname{Var}_v\sigma_v=N_1/N_2$, where $N_1$ and $N_2$ are the sums of $\cosh^{-1}z$ and $\cosh z$ with weights that do not contain $J_{vb}$. The
+derivative is nonpositive if
+\[ \sum_{\sigma,\tau}\frac{\cosh z(\tau)}{\cosh z(\sigma)}\bigl(\sigma_b\tanh z(\sigma)+\tau_b\tanh z(\tau)\bigr)\ge0 \]
+with the same weights. After symmetrization in $\sigma$ and $\tau$ the summand is $2\xi_b\psi(x,y)$ if $b\in S$ and $2\eta_b\psi(y,x)$ if $b\in T$. Its mean is nonnegative by FKG.
+\end{proof}
+
+For unit clocks part (a) of the next lemma follows from \cite[Corollaries 1.1 and 1.2]{MikeN}. Part (b) is a case of the statement ``frustration never slows'' of
+\cite{SauersML}: signs on the couplings of any graph do not lower the gap on odd functions. That statement is open. It implies that the gap is nonincreasing in every coupling
+\cite{SauersML}, because on odd functions Lemma~\ref{lem:quasi} holds on the whole line, so the value at $0$ is at least the smaller of the values at $-s$ and $s$.
+\begin{lemma}\label{lem:linear}
+Let $J\ge0$ have maximum degree at most $2$.
+\begin{enumerate}
+\item[(a)] If $J'\ge J$, possibly on a larger set of sites with the same clocks on the old ones, then $\operatorname{gap}(J')\le\operatorname{gap}(J)$.
+\item[(b)] If some couplings of $J$ are given negative signs, the gap does not become smaller.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:alphapq}For $x,y\in\{-1,1\}$ we have $\tanh(px+qy)=\alpha(p,q)x+\alpha(q,p)y$ with $\alpha(p,q)=\frac12(\tanh(p+q)+\tanh(p-q))$. \leavevmode\phantomsection\label{def:Mmat}So
+$P_v\sigma_v=\sum_w\alpha_{vw}\sigma_w$ is linear in the neighbours of $v$, also when the couplings have signs, and changing signs does not change $|\alpha_{vw}|$. Let
+$M_{vw}=C_v(\delta_{vw}-|\alpha_{vw}|)$. For a function $\varphi$ let $d_v(t)$ be the maximum of $|e^{tL}\varphi(\sigma^{v,+})-e^{tL}\varphi(\sigma^{v,-})|$. Resampling $v$
+removes the dependence on $\sigma_v$, and resampling $w\ne v$ passes on at most the fraction $|\alpha_{wv}|$ of $d_w$. Hence $d(t)\le e^{-tM^T}d(0)$ entrywise, and the gap is at
+least the least eigenvalue $\rho$ of $M$. This holds with signs too, which gives (b) once we know that $\rho$ is the gap for $J\ge0$.
+
+For $J\ge0$ the matrix $M^T$ has nonpositive entries off the diagonal, so it has an eigenvector $x\ge0$ for $\rho$. The function $l=\sum_vx_v\sigma_v$ satisfies $-Ll=\rho l$, so
+$\operatorname{gap}(J)=\rho$. For (a) use $l$ as a test function for $J'$. By Griffiths' inequality $E_{J'}l^2\ge E_Jl^2$, and by Lemma~\ref{lem:var}
+$\sum_vC_vx_v^2E_{J'}\operatorname{Var}_v\sigma_v\le\sum_vC_vx_v^2E_J\operatorname{Var}_v\sigma_v$. So the quotient of $l$ at $J'$ is at most $\rho$.
+\end{proof}
+
+\input{fermion}
+\begin{theorem}\label{thm:G}
+Suppose $H\ast m$ has maximum degree at most $2$, $k_c\le2h_c$ for all $c\in H$, and $C_a\le C_b$. Then the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+If $h_c/2\le k_c\le2h_c$ for all $c$, this holds for all clocks.
+\end{theorem}
+\begin{proof}
+Let $g$ be the gap at $J_{ab}=0$. By Lemma~\ref{lem:linear}(b), $\lambda_{ab}\ge\operatorname{gap}(|H\ast m|)$, where $m$ has clock $C_a$. Since $|h_c-k_c|\le h_c$, the system at
+$J_{ab}=0$ has couplings at least those of $|H\ast m|$ when $a$ takes the place of $m$, and it has the further site $b$. By Lemma~\ref{lem:linear}(a),
+$\operatorname{gap}(|H\ast m|)\ge g$. Use Lemma~\ref{lem:criterion}. In the second case exchange $a$ and $b$ if $C_b<C_a$.
+\end{proof}
+The contacts need not be ordered. If $h=k$ the condition says that $H$ is a union of paths and cycles; for unit clocks this case is due to Titov \cite{TitovTwin}. For unit
+clocks the theorem also follows from \cite{Titov} and \cite{MikeN} when the signs of $h-k$ can be removed by changing the signs of spins in $H\ast m$. The remaining cases are those where $m$
+lies on a cycle with a negative product, and those with unequal clocks.
+
+\begin{theorem}\label{thm:Q}
+Suppose $a$ and $b$ have no neighbours in $H$ except two sites $c$ and $d$, that $H\ast m$ has maximum degree at most $2$, and that
+\begin{equation}\label{eq:far} h_c\ge2k_c,\qquad k_d\ge2h_d . \end{equation}
+Then, for all clocks, the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{theorem}
+\begin{corollary}\label{cor:K4path}
+Suppose $a$ and $b$ have no neighbours in $H$ except $c$ and $d$, $H\ast m$ has maximum degree at most $2$, and $C_a=C_b$. Then the gap is nonincreasing in $J_{ab}$ for all contacts.
+\end{corollary}
+\begin{proof}
+If \eqref{eq:far} fails, and also fails with $c$ and $d$ exchanged, then $k\le2h$ or $h\le2k$ at both sites, and Theorem~\ref{thm:G} applies, with $a$ and $b$ exchanged in the second case.
+\end{proof}
+An example is the complete graph on $a,b,c,d$ with the edge $cd$ replaced by a path of any length, with any couplings.
+
+\begin{proof}[Proof of Theorem~\ref{thm:Q}]
+Let $g$ be the gap at $J_{ab}=0$, let $f$ be an odd increasing eigenfunction there, and let $u$, $w$ and $F$ be as in the proof of Lemma~\ref{lem:merge}. \leavevmode\phantomsection\label{def:yhalf}Put $y=w/2$, let
+$\mu$ be the law of $H\ast m$, and let $C_0=\min(C_a,C_b)$. We keep the terms that were dropped in that proof. It gives
+\begin{equation}\label{eq:keep}
+E_{\nu_-}[e_0(f)]\ge E_\mu\bigl[\cosh^{-2}(A-B)\,\bigl(C_a\kappa_a(y^+)^2+C_b\kappa_b(y^-)^2\bigr)\bigr]+\sum_{v\in H}C_vE_\mu\operatorname{Var}_vF,
+\end{equation}
+\leavevmode\phantomsection\label{def:kappaab}where $\kappa_a=1+\sinh^2B/\cosh^2A$ and $\kappa_b=1+\sinh^2A/\cosh^2B$. By Lemma~\ref{lem:criterion} it is enough that the right side $R$ is at least $gE_\mu F^2$. Let
+\leavevmode\phantomsection\label{def:Dform}$\mathcal D$ be the Dirichlet form of $H\ast m$ with clock $C_0$ at $m$, and $V^\mu_v=E_\mu\operatorname{Var}_v\sigma_v$. In particular $V^\mu_m=E_\mu\cosh^{-2}(A-B)$.
+
+\emph{Step 1, the linear part.} In $H\ast m$ each $P_v\sigma_v$ is linear, so the dynamics maps linear functions to linear functions. \leavevmode\phantomsection\label{def:lpart}Let $l=x\sigma_m+\sum_{v\in H}x_v\sigma_v$ be the
+projection of $F$ on them in $L^2(\mu)$, and $r=F-l$. The function $\sigma_v-P_v\sigma_v$ is orthogonal to every $\sigma_{v'}$ with $v'\ne v$. Pairing it with $F$ shows that $x_vV_v^\mu$ is the
+mean of $\operatorname{Var}_v(\sigma_v)$ times the discrete derivative of $F$ in $\sigma_v$. As $u$ is increasing, $x_v\ge0$ for $v\in H$. For $m$ we get $x=E_\omega y$, where $\omega$ is the
+probability law with density proportional to $\cosh^{-2}(A-B)$ with respect to $\mu$. If $x<0$, replace $u(\sigma)$ by $-u(-\sigma)$ and exchange $a$ with $b$ and $c$ with $d$. This
+preserves \eqref{eq:far}. So we may assume $x\ge0$, with $C_a$ and $C_b$ in any order. \leavevmode\phantomsection\label{def:gammaC}Put $\gamma=C_a/C_0\ge1$.
+
+\emph{Step 2, the rest.} We claim $\mathcal D(r)\ge2gE_\mu r^2$. The function $r$ is odd and orthogonal to the linear functions. By Lemma~\ref{lem:fermion} it is enough that each sum in that lemma is at least $2g$. \leavevmode\phantomsection\label{def:Mcirc}Let $K$ be the component of $m$, and let $M_K^\circ$ be $M_K$ without the row and the column
+of $m$. Let $M^H$ be the matrix of Lemma~\ref{lem:linear} for the system $H$. Its least eigenvalue is $\operatorname{gap}(H)$, and $\operatorname{gap}(H)\ge g$ by part (a) of that lemma. A neighbour $v$ of $m$ has at most one neighbour $v'$ in $H$. Its entry $\alpha_{vv'}$ is
+$\alpha(p,p')$ with $p=J_{vv'}$ and $p'=J_{vm}$ in $H\ast m$ and $\tanh p$ in $H$, and $|\alpha(p,p')|\le\tanh p$. At the other sites of $H$ the entries agree. So for $\Lambda\ge\max_vC_v$ the entries of $\Lambda-M_K^\circ$, and those of $\Lambda$ minus the block of any other component, are in absolute value at most those of
+$\Lambda-M^H$. By the Perron--Frobenius theorem the spectral radius does not become larger, and the eigenvalues are real. Hence the eigenvalues of $M_K^\circ$ and of the blocks of the other components are at least $\operatorname{gap}(H)\ge g$, for all signs of the couplings.
+For $M_K'$ take the edge with the changed sign at $m$; then $M_K^\circ$ is the same for $M_K$ and $M_K'$. Each of $M_K$ and $M_K'$ becomes symmetric after a diagonal change of basis, by the proof of Lemma~\ref{lem:fermion}. So interlacing applies, and each of them has at most one eigenvalue below $g$. So each sum in the lemma has at least two terms that are at least $g$, and all its terms are positive.
+
+\emph{Step 3, the terms that were kept.} Let $1+\delta=\gamma\kappa_a$. On $\{y>0\}$ the first term of \eqref{eq:keep} has rate $C_0(1+\delta)$, on $\{y<0\}$ at least $C_0$. The part of $\mathcal D(r)$
+that belongs to $m$ is $C_0V^\mu_mE_\omega(y-x)^2$. With Step 2,
+\[ R-gE_\mu F^2\ge\mathcal D(l)-gE_\mu l^2+C_0V_m^\mu\,E_\omega\bigl[\delta(y^+)^2+\tfrac12(y-x)^2\bigr]. \]
+\leavevmode\phantomsection\label{def:qomega}Let $q=E_\omega[(1+2\delta)^{-1}]$. For given $x=E_\omega y$ the last mean is at least $\frac{x^2}2(\frac1q-1)$: the integrand is convex in $y$, and its tangent at $x/(q(1+2\delta))\geq 0$ has the
+slope $x/q-x$, which is constant.
+
+\emph{Step 4, a linear test function.} \leavevmode\phantomsection\label{def:Vv}Let $V_v$ be the mean of $\operatorname{Var}_v\sigma_v$ at $J_{ab}=0$, and $G=x\sigma_a+\sum_{v\in H}x_v\sigma_v$. The gap at $J_{ab}=0$ gives
+$gE_0G^2\le C_aV_ax^2+\sum_{v\in H}C_vV_vx_v^2$. The law at $J_{ab}=0$ is a mixture of $\nu_-$ and $\nu_+$. By Griffiths' inequality $E_{\nu_-}G^2\le E_0G^2$, and $E_{\nu_-}G^2=E_\mu l^2$. For
+$v\in H$ the conditional law of $\sigma_v$ does not depend on $J_{ab}$, so Lemma~\ref{lem:var} gives $V_v^\mu\ge V_v$ in the same way. Therefore $R\ge gE_\mu F^2$ follows from
+\begin{equation}\label{eq:static}
+\tfrac12V_m^\mu\Bigl(1+\frac1q\Bigr)\ge\gamma V_a,\qquad q=E_\omega\Bigl[\frac1{2\gamma\kappa_a-1}\Bigr].
+\end{equation}
+The left side is concave in $\gamma$, since a harmonic mean is concave. So \eqref{eq:static} holds for all $\gamma\ge1$ if it holds for $\gamma=1$ and if the slope at infinity satisfies
+\begin{equation}\label{eq:slope} V_m^\mu\ge V_aE_\omega[\kappa_a^{-1}] . \end{equation}
+
+\emph{Step 5, two polynomials.} In \eqref{eq:static} with $\gamma=1$ and in \eqref{eq:slope} \leavevmode\phantomsection\label{def:thetaeff}the system $H$ enters only through one effective coupling $\theta\ge0$ of $c$ and $d$. Write
+$h_c=2k_c+s$ and $k_d=2h_d+t$, and let the five variables be $e^{2k_c}-1$, $e^{2s}-1$, $e^{2h_d}-1$, $e^{2t}-1$, $e^{2\theta}-1$, all nonnegative. The denominators are products of polynomials with positive coefficients. After multiplication by them and
+division by a common positive factor, the difference of the two sides is a polynomial with integer coefficients. For \eqref{eq:static} it has $78{,}383$ nonzero coefficients, for
+\eqref{eq:slope} it has $37{,}337$, and none is negative. The expansions were done in exact arithmetic by two programs written separately; the first consists of \texttt{cert\_ia.py} for \eqref{eq:static} and \texttt{cert\_inf.py} for \eqref{eq:slope}.
+\end{proof}
+The remaining case with two contact sites is $C_a<C_b$ with $h\le2k$ but not $k\le2h$. Outside \eqref{eq:far} the inequality \eqref{eq:static} can fail, for example for $h=0$ and $k$ large.

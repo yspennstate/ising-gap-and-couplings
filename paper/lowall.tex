@@ -1,0 +1,287 @@
+\subsection*{Low temperature on all graphs}
+Theorem~\ref{thm:height} gives monotonicity at low temperature if $\delta>0$. On sparse graphs $\delta$ can be zero. Then the proof of Theorem~\ref{thm:height} bounds the quotient $gN/D$ only by a constant that depends on the number of sites and on the clocks. We now show that the upper limit of this quotient as the temperature tends to $0$ is at most $1$ on every graph that is
+connected without the edge $ab$. So the gap is nonincreasing in $J_{ab}$ at low temperature unless the quotient tends to $1$. As before we use the increasing eigenfunction of Peres \cite{Nacu}, and Soga's criterion \cite{SogaStrong} and the quasiconcavity of the gap \cite{Soga}.
+
+The gap is the least of the gaps of the components of the graph, so only the component of $a$ and $b$ matters. If $a$ and $b$ are not connected without the edge $ab$, the gap is nonincreasing in $J_{ab}$ at every temperature. To see this, let $J_{ab}=0$ and let $f$ be an odd eigenfunction for the gap that depends only on the spins of one component of the graph. This component contains at most one of $a$ and $b$, so its spins have the same law under $\nu_-$ as under $\mu_J$. Hence equality holds in Lemma~\ref{lem:criterion}. For unit clocks this is Soga's theorem on bridges \cite{Soga}.
+
+Until the end of this subsection let $J_{ab}=0$, and let the graph of the positive couplings be connected. \leavevmode\phantomsection\label{def:beta}We consider the system with couplings $\beta J_{ij}$, where $\beta>0$. The numbers $J(X,Y)$ and $E(X)$ are formed with $J$, not with $\beta J$. Put $x=e^{-2\beta}$, so that the weight of a configuration with the set $X$ of minus spins is $w_X=x^{E(X)}$. As the graph is connected, $E(X)>0$ for $X\ne\emptyset,V$.
+
+Let $g$ be the gap of this system and $f$ an odd increasing eigenfunction. As a function of the set of minus spins $f$ is decreasing, and $f(V\setminus X)=-f(X)$. So $f(\emptyset)$ is the largest value of $f$ and it is positive. We normalize $f$ by $f(\emptyset)=1$; then $|f|\le1$. As in the proof of Theorem~\ref{thm:height} let
+\[ D=\sum_{T\in\mathcal A}w_T\,e_0(f)(T),\qquad N=\sum_{T\in\mathcal A}w_T\,f(T)^2 . \]
+Here $D>0$. Otherwise no change of one site at a set in $\mathcal A$ changes $f$. Then $f(\{a\})=f(\emptyset)=1$ and $f(\{b\})=f(\emptyset)=1$. Changing the sites other than $a,b$ one at a time we also get $f(\{a\})=f(V\setminus\{b\})=-f(\{b\})$, a contradiction.
+
+\leavevmode\phantomsection\label{def:eta}Let $2\eta$ be the least positive number of the form $E(X)+E(Y)-E(Z)$ with $X,Y,Z\subseteq V$. It depends only on $J$. With $Y=Z=\emptyset$ we see that
+\begin{equation}\label{eq:lowall:min} w_X\le x^{2\eta}\qquad(X\ne\emptyset,V). \end{equation}
+
+\begin{theorem}\label{thm:lowall}
+Let the graph of the positive couplings other than $J_{ab}$ be connected. There is a number $C_n$ which depends only on the number $n$ of sites, such that for all clocks and all $\beta>0$ with $C_nx^\eta\le1$
+\[ gN\le(1+C_nx^\eta)\,D . \]
+In particular $\limsup_{\beta\to\infty}gN/D\le1$, also if the clocks depend on $\beta$.
+\end{theorem}
+The couplings $J$ are fixed here. If they vary with $\beta$, the number $\eta$ may tend to $0$, and then the bound may be empty.
+
+For $s\ge0$ \leavevmode\phantomsection\label{def:gs}let $g(s)$ be the gap of the system with coupling $s$ between $a$ and $b$ and couplings $\beta J_{ij}$ for the other pairs. So $g(0)=g$. Let $E_{ab}$ be the least value of $E$ on $\mathcal A$.
+\begin{corollary}\label{cor:lowall:gap}
+In the situation of Theorem~\ref{thm:lowall} there is a number $C_n'$ which depends only on $n$, such that for $C_nx^\eta\le1$ and all $0\le s<t$
+\[ g(t)\le\bigl(1+C_n'x^{E_{ab}+\eta}\bigr)\,g(s). \]
+\end{corollary}
+\begin{proof}
+\leavevmode\phantomsection\label{def:Fy}Let $F=e_0(f)-gf^2$. Then $\sum_Xw_XF(X)=0$ and $\sum_{X\in\mathcal A}w_XF(X)=D-gN$. With the coupling $t$ between $a$ and $b$ the weights are, up to a common factor, $yw_X$ for $X\in\mathcal A$ and $w_X$ for $X\notin\mathcal A$, where $y=e^{-2t}$. The sum of $F$ with these weights is $(1-y)(gN-D)$. The sum of $f^2$ is at least $w_\emptyset+w_V=2$. As in the proof of
+Lemma~\ref{lem:deriv},
+\[ g(t)-g\ \le\ \tfrac12\,(gN-D)^+ . \]
+If $gN\le D$, this gives $g(t)\le g$. If $gN>D$, Theorem~\ref{thm:lowall} gives $gN-D\le C_nx^\eta D\le C_nx^\eta gN$. Since $|f|\le1$ and $\mathcal A$ has $2^{n-1}$ elements, $N\le2^{n-1}x^{E_{ab}}$. So in both cases $g(t)\le(1+C_n'x^{E_{ab}+\eta})g(0)$ with $C_n'=2^{n-2}C_n$.
+
+Now let $0<s<t$. By Lemma~\ref{lem:quasi}, $g(s)\ge\min(g(0),g(t))$. If $g(s)\ge g(t)$, there is nothing to show. Otherwise $g(s)\ge g(0)$, and the claim follows from the bound for $g(t)$ just proved.
+\end{proof}
+
+\begin{corollary}\label{cor:lowall:limit}
+In the situation of Theorem~\ref{thm:lowall} let the clocks be fixed. Then $gN/D$ has a limit $\ell\in[0,1]$ as $\beta\to\infty$. If $\ell<1$, there is $\beta_0$ such that for $\beta\ge\beta_0$ the gap of the system with couplings $\beta J_{ij}$ is nonincreasing in the coupling of $a$ and $b$ on $[0,\infty)$.
+\end{corollary}
+\begin{proof}
+By Wilkie's theorem \cite{Wilkie} the field of real numbers with the exponential function is o-minimal: every subset of $\mathbb R$ that is definable in it, with real parameters, is a finite union of points and intervals. The matrix entries of the generator on odd functions are definable functions of $\beta$. The number $g$ is the least eigenvalue of minus this matrix, so it is definable as a function of $\beta$. By Lemma~\ref{lem:simple} the odd
+solution $f$ of the eigenvalue equation with $f(\emptyset)=1$ is unique, so its values are definable functions of $\beta$. Hence $\beta\mapsto gN/D$ is definable. For each real $c$ the set of $\beta>0$ with $gN/D>c$ is a finite union of points and intervals, so it contains all large $\beta$ or no large $\beta$. Therefore $gN/D$ has a limit in $[0,\infty]$, and by Theorem~\ref{thm:lowall} the limit is at most $1$. If $\ell<1$, then
+$gN\le D$ for all large $\beta$, and Lemma~\ref{lem:criterion} applies.
+\end{proof}
+
+The rest of this subsection contains the proof of Theorem~\ref{thm:lowall}. We test the gap with functions $G_A$ which are built from $f$ and from small connected sets $A\in\mathcal A$. The sum of their Dirichlet forms with the weights $w_A$ is compared with $D$, and the squares of their scalar products with $f$ are compared with $N$. From now on $C$ denotes a number that depends only on $n$ and may change from
+line to line.
+
+\subsubsection*{Notation}
+\leavevmode\phantomsection\label{def:cvS}We write $S+v$ for $S\cup\{v\}$ if $v\notin S$, and $r^+=\max(r,0)$. For $v\notin S$ let
+\[ c_v(S)=C_v\,\frac{w_Sw_{S+v}}{w_S+w_{S+v}} . \]
+For positive $p,q$ the number $pq/(p+q)$ is nondecreasing in $p$ and in $q$, homogeneous of degree one, and
+\begin{equation}\label{eq:lowall:harm} \tfrac12\min(p,q)\le\frac{pq}{p+q}\le\min(p,q). \end{equation}
+\leavevmode\phantomsection\label{def:qvT}For a set $T$ and a site $v$ let $T'$ be the set that arises from $T$ by the change at $v$, and let
+\[ q_v(T)=C_vw_T\Bigl(\frac{w_{T'}}{w_T+w_{T'}}\Bigr)^2\bigl(f(T)-f(T')\bigr)^2 . \]
+Then $w_Te_0(f)(T)=\sum_vq_v(T)$, $q_v(V\setminus T)=q_v(T)$, and for $v\notin S$
+\begin{equation}\label{eq:lowall:split} q_v(S)+q_v(S+v)=c_v(S)\bigl(f(S)-f(S+v)\bigr)^2 . \end{equation}
+In particular $q_v(T)\le D$ for $T\in\mathcal A$. If $S$ and $S+v$ are both in $\mathcal A$, the right side of \eqref{eq:lowall:split} is at most $D$.
+
+\leavevmode\phantomsection\label{def:Aab}Let $\mathcal A_a$ be the family of sets that contain $a$ and not $b$, and $\mathcal A_b$ the family of sets that contain $b$ and not $a$. Complements map one to the other. So $D=2(D_0+D_a+D_b)$ with
+\[ D_a=\sum_{T\in\mathcal A_a}q_a(T),\qquad D_b=\sum_{T\in\mathcal A_a}q_b(T),\qquad D_0=\sum_{T\in\mathcal A_a}\ \sum_{v\ne a,b}q_v(T), \]
+and in each of the three sums $\mathcal A_a$ may be replaced by $\mathcal A_b$. By \eqref{eq:lowall:split}
+\begin{equation}\label{eq:lowall:D0} D_0=\sum_{v\ne a,b}\ \sum_{T\in\mathcal A_a,\,v\notin T}c_v(T)\bigl(f(T)-f(T+v)\bigr)^2 . \end{equation}
+
+\subsubsection*{The test functions}
+\leavevmode\phantomsection\label{def:CC}We call a set of sites connected if the graph of the positive couplings between its sites is connected. Let $\mathcal C_a$ and $\mathcal C_b$ be the families of connected sets in $\mathcal A_a$ and in $\mathcal A_b$, and $\mathcal C=\mathcal C_a\cup\mathcal C_b$.
+
+Let $A\in\mathcal C_a$. For a set $S$ which contains neither $a$ nor $b$ \leavevmode\phantomsection\label{def:XA}let $\mathcal X_A(S)$ be the family of all $X\subseteq V\setminus S$ with $b\in X$, $a\notin X$ and
+\begin{equation}\label{eq:lowall:X} E(S\cup X)-E(S\cup Y)<E(A)\qquad\text{for all }Y\subseteq X\setminus\{b\}. \end{equation}
+Here $Y=\emptyset$ is allowed. Let $\Theta_A(S)$ be the largest of the numbers $f(S\cup X)$ with $X\in\mathcal X_A(S)$, and $\Theta_A(S)=-\infty$ if this family is empty. For sets $S$ that do not contain $b$ put
+\[ G_A(S)=\begin{cases}f(S)&(a\in S),\\ \max\bigl(f(S\cup A),\Theta_A(S)\bigr)&(a\notin S).\end{cases} \]
+Of a set and its complement exactly one does not contain $b$. So $G_A(V\setminus S)=-G_A(S)$ extends $G_A$ to an odd function on all sets. For a set $S$ with $b\in S$, $a\notin S$ this gives $G_A(S)=-f(V\setminus S)=f(S)$. For $A\in\mathcal C_b$ we define $\mathcal X_A$, $\Theta_A$ and $G_A$ in the same way with $a$ and $b$ exchanged. All statements below about $A\in\mathcal C_a$ hold for $A\in\mathcal C_b$ with $a$ and $b$ exchanged.
+
+The level $\Theta_A$ is needed where a set $A\in\mathcal C_a$ and a set $B\in\mathcal C_b$ lead to the same decrease of $f$. It ensures that $G_A$ and $G_B$ use disjoint parts of this decrease; see Lemma~\ref{lem:lowall:overlap}.
+
+\begin{lemma}\label{lem:lowall:energy}
+\begin{enumerate}
+\item[(a)] If $S\subseteq P$ and $v\notin P$, then $w_{P+v}/w_P\ge w_{S+v}/w_S$.
+\item[(b)] Let $A\in\mathcal C_a$ and $b\notin S$. Then either $w_Aw_S=w_{S\cup A}$ or $w_Aw_S\le x^{2\eta}w_{S\cup A}$. In the first case $S\cap A=\emptyset$ and $J(S,A)=0$. For every set $T$ there is at most one pair $(A,S)$ of this kind with $S\cup A=T$ and $w_Aw_S=w_T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:sub1} for the sets $P$ and $S+v$, whose union is $P+v$ and whose intersection is $S$, we have $E(P+v)+E(S)\le E(P)+E(S+v)$.
+
+(b) By \eqref{eq:sub1},
+\[ E(S)+E(A)-E(S\cup A)=E(S\cap A)+2J(S\setminus A,A\setminus S)\ge0 . \]
+If the left side is positive, it is at least $2\eta$. If it is $0$, then $E(S\cap A)=0$, and as $b\notin S$ we get $S\cap A=\emptyset$. Then also $J(S,A)=0$. In this case $A$ is connected, contains $a$, and has no coupling to $T\setminus A=S$, where $T=S\cup A$. So $A$ is the component of $a$ in the graph on $T$, and $S=T\setminus A$. Hence $T$ determines the pair.
+\end{proof}
+
+\begin{lemma}\label{lem:lowall:levels}
+Let $A\in\mathcal C_a$, and let $S$ contain neither $a$ nor $b$.
+\begin{enumerate}
+\item[(a)] If $X\in\mathcal X_A(S)$, then $w_Aw_S\le x^{2\eta}w_{S\cup X}$.
+\item[(b)] Let $v\notin S$ and $v\ne a,b$. There is $\varepsilon\ge0$ with
+\[ \Theta_A(S)\le\Theta_A(S+v)+\varepsilon\qquad\text{and}\qquad w_A\,c_v(S)\,\varepsilon^2\le x^{2\eta}D . \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) With $Y=\emptyset$ in \eqref{eq:lowall:X} we get $E(S)+E(A)-E(S\cup X)>0$. So this number is at least $2\eta$.
+
+(b) If $\mathcal X_A(S)$ is empty, take $\varepsilon=0$. Otherwise choose $X\in\mathcal X_A(S)$ with $\Theta_A(S)=f(S\cup X)$.
+
+Suppose first that $v\in X$, and let $X_1=X\setminus\{v\}$. Then $b\in X_1$. For $Y\subseteq X_1\setminus\{b\}$ we have $(S+v)\cup X_1=S\cup X$ and $(S+v)\cup Y=S\cup(Y+v)$ with $Y+v\subseteq X\setminus\{b\}$. So \eqref{eq:lowall:X} for $S$ and $X$ gives the same condition for $S+v$ and $X_1$, that is, $X_1\in\mathcal X_A(S+v)$. Hence $\Theta_A(S+v)\ge f(S\cup X)=\Theta_A(S)$, and we take $\varepsilon=0$.
+
+Now let $v\notin X$. For $Y\subseteq X\setminus\{b\}$ the set $S\cup Y$ is contained in $S\cup X$. Lemma~\ref{lem:lowall:energy}(a) gives
+\[ E(S\cup X+v)-E(S\cup Y+v)\le E(S\cup X)-E(S\cup Y)<E(A). \]
+So $X\in\mathcal X_A(S+v)$ and $\Theta_A(S+v)\ge f(S\cup X+v)$. We take $\varepsilon=f(S\cup X)-f(S\cup X+v)\ge0$. By (a) for $S$ and for $S+v$,
+\[ w_Aw_S\le x^{2\eta}w_{S\cup X},\qquad w_Aw_{S+v}\le x^{2\eta}w_{S\cup X+v}. \]
+Hence $w_Ac_v(S)\le x^{2\eta}c_v(S\cup X)$. The sets $S\cup X$ and $S\cup X+v$ contain $b$ and not $a$, so $c_v(S\cup X)\varepsilon^2\le D$ by \eqref{eq:lowall:split}.
+\end{proof}
+
+\subsubsection*{The cost of the test functions}
+\leavevmode\phantomsection\label{def:Dp}For an odd function $G$ let
+\[ D^+(G)=\sum_v\ \sum_{S\not\ni v}c_v(S)\bigl((G(S)-G(S+v))^+\bigr)^2 . \]
+This is the part of the Dirichlet form of $G$, up to the normalization of the weights, that comes from the changes at which $G$ decreases like $f$. We shall prove that
+\begin{equation}\label{eq:lowall:cost} \sum_{A\in\mathcal C}w_AD^+(G_A)\le(1+Cx^\eta)\,D . \end{equation}
+
+Let $A\in\mathcal C_a$. The complement maps the pair $S,S+v$ to the pair $V\setminus(S+v),V\setminus S$, and an odd function has the same decrease along both. If $v\ne b$, exactly one of the two pairs consists of sets without $b$. If $v=b$, exactly one of them consists of sets without $a$. Therefore
+\begin{equation}\label{eq:lowall:half} D^+(G_A)=2\sum_{(S,v)}c_v(S)\bigl((G_A(S)-G_A(S+v))^+\bigr)^2 , \end{equation}
+where $v\notin S$, and the sum is over the pairs with $b\notin S$ and $v\ne b$, and the pairs with $v=b$ and $a\notin S$. The next lemma treats all of these except those for which $v\ne a,b$ and $S$ contains neither $a$ nor $b$.
+
+\begin{lemma}\label{lem:lowall:ends}
+Let $A\in\mathcal C_a$, $v\notin S$ and $b\notin S$, and let $d=G_A(S)-G_A(S+v)$.
+\begin{enumerate}
+\item[(a)] If $v=a$, then $w_Ac_a(S)(d^+)^2\le4x^{2\eta}D$.
+\item[(b)] If $v=b$ and $a\notin S$, then
+\[ w_Ac_b(S)(d^+)^2\le\frac{w_Aw_S}{w_{S\cup A}}\,q_b(S\cup A)+x^{2\eta}D . \]
+\item[(c)] If $v\ne a,b$ and $a\in S$, then $w_Ac_v(S)(d^+)^2\le x^{2\eta}D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We may assume $d>0$. By \eqref{eq:lowall:min}, $w_A\le x^{2\eta}$.
+
+(a) Here $G_A(S+a)=f(S+a)\ge f(S\cup A)$. As $d>0$, there is $X\in\mathcal X_A(S)$ with $d=f(S\cup X)-f(S+a)$. Since $f$ is decreasing, $d\le f(S)-f(S+a)$ and $d\le f(S\cup X)-f(S\cup X+a)$. Let $r=w_{S+a}/w_S$.
+
+If $r\le1$, we use the term at $S+a\in\mathcal A$. We have $c_a(S)d^2\le(1+r)\,q_a(S+a)\le2D$, and the claim follows from $w_A\le x^{2\eta}$.
+
+If $r>1$, we use the term at $S\cup X\in\mathcal A$. By Lemma~\ref{lem:lowall:energy}(a), $w_{S\cup X+a}/w_{S\cup X}\ge r>1$, so $q_a(S\cup X)\ge\frac14C_aw_{S\cup X}d^2$. On the other hand $c_a(S)\le C_aw_S$, and $w_Aw_S\le x^{2\eta}w_{S\cup X}$ by Lemma~\ref{lem:lowall:levels}(a). So $w_Ac_a(S)d^2\le4x^{2\eta}q_a(S\cup X)$.
+
+(b) Here $G_A(S+b)=f(S+b)$. For $X\in\mathcal X_A(S)$ we have $b\in X$ and so $f(S\cup X)\le f(S+b)$. As $d>0$, it follows that $d=f(S\cup A)-f(S+b)$. Let $P=S\cup A$. Since $f$ is decreasing, $d\le f(P)-f(P+b)$ and $d\le f(S)-f(S+b)$. With $r=w_{S+b}/w_S$ we write
+\[ c_b(S)=C_bw_S\Bigl(\frac r{1+r}\Bigr)^2+C_bw_{S+b}\Bigl(\frac1{1+r}\Bigr)^2 . \]
+By Lemma~\ref{lem:lowall:energy}(a), $w_{P+b}/w_P\ge r$, and $r\mapsto r/(1+r)$ is increasing. So the first term times $d^2$ is at most $(w_S/w_P)\,q_b(P)$. The second term times $d^2$ is at most $q_b(S+b)\le D$, because $S+b\in\mathcal A$. Multiply by $w_A\le x^{2\eta}$ in the second term.
+
+(c) Here $G_A=f$ at $S$ and at $S+v$, and both sets are in $\mathcal A$. So $c_v(S)d^2\le D$ by \eqref{eq:lowall:split}.
+\end{proof}
+
+It remains to treat the changes at $v\ne a,b$ at sets $S$ which contain neither $a$ nor $b$. Here $f(S\cup A)$ and $f(S\cup A+v)$ enter, and $S\cup A$ is in $\mathcal A_a$. For $B\in\mathcal C_b$ the corresponding sets are in $\mathcal A_b$, and we pass to their complements. So fix a site $v\ne a,b$ and a set $T\in\mathcal A_a$ with $v\notin T$. We consider
+\begin{itemize}
+\item the pairs $(A,S)$ with $A\in\mathcal C_a$, $a\notin S$ and $S\cup A=T$,
+\item the pairs $(B,K)$ with $B\in\mathcal C_b$, $b\notin K$ and $K\cup B=V\setminus(T+v)$.
+\end{itemize}
+Then $S$ and $K$ contain none of $a,b,v$, and $v\notin A$, $v\notin B$.
+
+\begin{lemma}\label{lem:lowall:overlap}
+\leavevmode\phantomsection\label{def:Qsum}For these $T$ and $v$ let $Q$ be the sum of $w_Ac_v(S)\bigl((G_A(S)-G_A(S+v))^+\bigr)^2$ over the pairs $(A,S)$ and of $w_Bc_v(K)\bigl((G_B(K)-G_B(K+v))^+\bigr)^2$ over the pairs $(B,K)$. Then
+\[ Q\le(1+x^\eta)\,c_v(T)\bigl(f(T)-f(T+v)\bigr)^2+Cx^\eta D . \]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:ttt}Put $t_0=f(T)$ and $t_1=f(T+v)$, so $t_1\le t_0$.
+
+\emph{Step 1, the decrease along one pair.} For a pair $(A,S)$ let $\varepsilon$ be as in Lemma~\ref{lem:lowall:levels}(b), and let $\Theta$ be either of the numbers $\Theta_A(S)$, $\Theta_A(S+v)$. Then
+\begin{equation}\label{eq:lowall:dropA} \bigl(G_A(S)-G_A(S+v)\bigr)^+\le\bigl(t_0-\max(t_1,\Theta)\bigr)^++\varepsilon . \end{equation}
+Indeed, $G_A(S)=\max(t_0,\Theta_A(S))$ and $G_A(S+v)=\max(t_1,\Theta_A(S+v))$. We have $\Theta_A(S)\le\Theta_A(S+v)+\varepsilon$. If $\Theta=\Theta_A(S+v)$, then $G_A(S)\le\max(t_0,\Theta)+\varepsilon$. If $\Theta=\Theta_A(S)$, then $G_A(S+v)\ge\max(t_1,\Theta)-\varepsilon$. In both cases the decrease is at most $\max(t_0,\Theta)-\max(t_1,\Theta)+\varepsilon$, and as $t_1\le t_0$ this is the right side of \eqref{eq:lowall:dropA}.
+
+For a pair $(B,K)$ we have $f(K\cup B)=-t_1$ and $f(K\cup B+v)=-t_0$. So \eqref{eq:lowall:dropA} holds for this pair with $-t_1$ and $-t_0$ in the place of $t_0$ and $t_1$. Let $\varepsilon'$ be the number from Lemma~\ref{lem:lowall:levels}(b) for $(B,K)$, and let $\varphi$ be either of the numbers $-\Theta_B(K)$, $-\Theta_B(K+v)$. Then
+\begin{equation}\label{eq:lowall:dropB} \bigl(G_B(K)-G_B(K+v)\bigr)^+\le\bigl(\min(t_0,\varphi)-t_1\bigr)^++\varepsilon' . \end{equation}
+
+\emph{Step 2, main pairs.} \leavevmode\phantomsection\label{def:Tstar}Let $T_*$ be the one of the sets $T$, $T+v$ which has the larger energy, with $T_*=T$ if the energies are equal. Let $S_*$ be the one of the sets $S$, $S+v$ with $S_*\cup A=T_*$, and $S'$ the other one. By Lemma~\ref{lem:lowall:energy}(b),
+\begin{equation}\label{eq:lowall:pw} w_Aw_S\le w_T,\qquad w_Aw_{S+v}\le w_{T+v},\qquad\text{so}\quad w_Ac_v(S)\le c_v(T). \end{equation}
+As $w_{T_*}$ is the smaller of the two weights $w_T,w_{T+v}$, \eqref{eq:lowall:harm} gives
+\begin{equation}\label{eq:lowall:star} \tfrac12C_vw_{T_*}\le c_v(T)\le C_vw_{T_*} . \end{equation}
+We call the pair $(A,S)$ main if $w_Aw_{S_*}=w_{T_*}$ and $w_Aw_{S'}\ge w_{T_*}$.
+
+If $(A,S)$ is not main, then $E(A)+E(S_*)-E(T_*)$ or $E(A)+E(S')-E(T_*)$ is positive, and so it is at least $2\eta$. By \eqref{eq:lowall:harm} and \eqref{eq:lowall:star} then $w_Ac_v(S)\le x^{2\eta}C_vw_{T_*}\le2x^{2\eta}c_v(T)$. By \eqref{eq:lowall:dropA} the decrease along this pair is at most $t_0-t_1+\varepsilon$. So the pair contributes to $Q$ at most
+\[ 4x^{2\eta}c_v(T)(t_0-t_1)^2+2w_Ac_v(S)\varepsilon^2\le Cx^{2\eta}D , \]
+because $T$ and $T+v$ are in $\mathcal A$.
+
+If $(A,S)$ is main, then $w_Ac_v(S)\ge\frac12C_vw_{T_*}\ge\frac12c_v(T)$, and hence
+\begin{equation}\label{eq:lowall:eps} c_v(T)\,\varepsilon^2\le2w_Ac_v(S)\,\varepsilon^2\le2x^{2\eta}D . \end{equation}
+By Lemma~\ref{lem:lowall:energy}(b), applied to $T_*$, there is at most one main pair $(A,S)$. For it $S_*\cap A=\emptyset$ and $J(S_*,A)=0$.
+
+The same holds for the pairs $(B,K)$, with the following changes. Let $K_*$ be the one of the sets $K$, $K+v$ with $K_*\cup B=V\setminus T_*$. The pair is main if $w_Bw_{K_*}=w_{T_*}$ and the product of $w_B$ with the weight of the other set is at least $w_{T_*}$. Since $w_{V\setminus T}=w_T$ and $w_{V\setminus(T+v)}=w_{T+v}$, the estimates \eqref{eq:lowall:pw}--\eqref{eq:lowall:eps} remain true for $(B,K)$ and $\varepsilon'$. There is at most one main pair
+$(B,K)$, and for it $K_*\cap B=\emptyset$ and $J(K_*,B)=0$.
+
+The pairs that are not main contribute at most $Cx^{2\eta}D$ to $Q$. By \eqref{eq:lowall:pw} a main pair contributes at most $c_v(T)$ times the square of its decrease.
+
+\emph{Step 3, two main pairs.} Suppose that there are a main pair $(A,S)$ and a main pair $(B,K)$. Then $V$ is the disjoint union of $S_*,A,B,K_*$, and $J(S_*,A)=J(K_*,B)=0$. We claim that
+\begin{equation}\label{eq:lowall:member} B\in\mathcal X_A(S_*)\qquad\text{and}\qquad A\in\mathcal X_B(K_*). \end{equation}
+The set $B$ is disjoint from $S_*$, contains $b$ and does not contain $a$. Let $Y\subseteq B\setminus\{b\}$ and $Z=B\setminus Y$. Since $J(S_*,A)=J(K_*,B)=0$,
+\begin{align*}
+E(S_*\cup B)&=J(S_*,K_*)+J(A,Y)+J(A,Z),\\
+E(S_*\cup Y)&=J(S_*,K_*)+J(S_*,Z)+J(A,Y)+J(Y,Z),\\
+E(A)&=J(A,Y)+J(A,Z)+J(A,K_*),\\
+E(A\cup Z)&=J(S_*,Z)+J(A,Y)+J(Y,Z)+J(A,K_*).
+\end{align*}
+Therefore
+\[ E(S_*\cup B)-E(S_*\cup Y)-E(A)=-E(A\cup Z). \]
+The set $A\cup Z$ contains $a$, and it does not contain $v$, because $v\notin A\cup B$. So $E(A\cup Z)>0$, and \eqref{eq:lowall:X} holds for $S_*$ and $B$. This is the first claim in \eqref{eq:lowall:member}. The assumptions are symmetric under the exchange of $(a,A,S_*)$ and $(b,B,K_*)$, so the second claim follows too.
+
+Now let $\Theta=\Theta_A(S_*)$ and $\varphi=-\Theta_B(K_*)$. By \eqref{eq:lowall:member}, $\Theta\ge f(S_*\cup B)$ and
+\[ \varphi\le-f(K_*\cup A)=f\bigl(V\setminus(K_*\cup A)\bigr)=f(S_*\cup B). \]
+So $\varphi\le\Theta$. \leavevmode\phantomsection\label{def:mAB}Let $m_A=(t_0-\max(t_1,\Theta))^+$ and $m_B=(\min(t_0,\varphi)-t_1)^+$. Then
+\begin{equation}\label{eq:lowall:sum} m_A+m_B\le t_0-t_1 . \end{equation}
+This is clear if one of the two numbers is $0$. If both are positive, $m_A\le t_0-\Theta$ and $m_B\le\varphi-t_1$, and the sum is at most $t_0-t_1+\varphi-\Theta$. By \eqref{eq:lowall:dropA} and \eqref{eq:lowall:dropB} the decreases along the two pairs are at most $m_A+\varepsilon$ and $m_B+\varepsilon'$.
+
+\emph{Conclusion.} The sum of the squares of the decreases along the main pairs is at most $(t_0-t_1+\varepsilon+\varepsilon')^2$. If there are two main pairs, this follows from \eqref{eq:lowall:sum}. If there is at most one, it follows from \eqref{eq:lowall:dropA} or \eqref{eq:lowall:dropB}, where $\varepsilon=0$ or $\varepsilon'=0$ is taken for a missing pair. Since $x<1$,
+\begin{align*}
+(t_0-t_1+\varepsilon+\varepsilon')^2&\le(1+x^\eta)(t_0-t_1)^2+(1+x^{-\eta})(\varepsilon+\varepsilon')^2\\
+&\le(1+x^\eta)(t_0-t_1)^2+4x^{-\eta}\bigl(\varepsilon^2+\varepsilon'^2\bigr).
+\end{align*}
+We multiply by $c_v(T)$ and use \eqref{eq:lowall:eps} for both pairs. The last term is then at most $16x^\eta D$. Together with the pairs that are not main this gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:lowall:cost}]
+We use \eqref{eq:lowall:half} for $A\in\mathcal C_a$, and the same formula with $a$ and $b$ exchanged for $A\in\mathcal C_b$. The number of terms is at most a constant which depends on $n$.
+
+First take $A\in\mathcal C_a$. By Lemma~\ref{lem:lowall:ends}(a),(c) the pairs $(S,v)$ with $v=a$, and those with $v\ne a,b$ and $a\in S$, contribute at most $Cx^{2\eta}D$. The pairs with $v=b$ contribute, summed over $A\in\mathcal C_a$, at most
+\[ \sum_{P\in\mathcal A_a}q_b(P)\sum_{(A,S):\,S\cup A=P}\frac{w_Aw_S}{w_P}+Cx^{2\eta}D\le(1+Cx^{2\eta})D_b+Cx^{2\eta}D . \]
+This holds by Lemma~\ref{lem:lowall:energy}(b): for given $P$ at most one of the quotients is $1$, and the others are at most $x^{2\eta}$. In the same way the pairs with $v=a$ for the sets in $\mathcal C_b$ contribute at most $(1+Cx^{2\eta})D_a+Cx^{2\eta}D$. The sum over $P$ is then over $\mathcal A_b$ and has the terms $q_a(P)$.
+
+There remain the pairs with $v\ne a,b$ for which $S$ contains neither $a$ nor $b$. If $v\in A$, then $S\cup A=S\cup A+v$. With $t=f(S\cup A)$ the decrease is
+\[ \max\bigl(t,\Theta_A(S)\bigr)-\max\bigl(t,\Theta_A(S+v)\bigr)\le\varepsilon , \]
+and Lemma~\ref{lem:lowall:levels}(b) bounds the contribution by $x^{2\eta}D$. If $v\notin A$, the pair belongs to exactly one set $T$ in Lemma~\ref{lem:lowall:overlap}, namely $T=S\cup A$ for $A\in\mathcal C_a$ and $T=V\setminus(S\cup A+v)$ for $A\in\mathcal C_b$. We sum the lemma over $v$ and $T$ and use \eqref{eq:lowall:D0}. The contribution is at most $(1+x^\eta)D_0+Cx^\eta D$.
+
+Altogether the left side of \eqref{eq:lowall:cost} is at most $2(1+Cx^\eta)(D_0+D_a+D_b)+Cx^\eta D$, and $2(D_0+D_a+D_b)=D$.
+\end{proof}
+
+\subsubsection*{The lower bound}
+\leavevmode\phantomsection\label{def:inner}For functions $F,G$ put $\langle F,G\rangle=\sum_Xw_XF(X)G(X)$ and $\|F\|^2=\langle F,F\rangle$.
+\begin{lemma}\label{lem:lowall:lower}
+We have
+\[ \sum_{A\in\mathcal C}w_AD^+(G_A)\ge(1-Cx^\eta)\,gN . \]
+\end{lemma}
+\begin{proof}
+Let $G$ be an odd function. Since $f$ is an eigenfunction,
+\[ g\langle f,G\rangle=\sum_v\ \sum_{S\not\ni v}c_v(S)\bigl(f(S)-f(S+v)\bigr)\bigl(G(S)-G(S+v)\bigr). \]
+Here $f(S)-f(S+v)\ge0$. So the sum does not decrease when the terms with $G(S)\le G(S+v)$ are omitted. By the Cauchy--Schwarz inequality it is at most $(g\|f\|^2)^{1/2}D^+(G)^{1/2}$, and hence
+\begin{equation}\label{eq:lowall:cs} D^+(G)\ge\frac{g}{\|f\|^2}\bigl(\langle f,G\rangle^+\bigr)^2 . \end{equation}
+By \eqref{eq:lowall:min} and $|f|\le1$ we have $\|f\|^2\le2+Cx^{2\eta}$.
+
+\emph{The scalar products.} Let $A\in\mathcal C_a$ and $f(A)>0$. As $f$ and $G_A$ are odd, $\langle f,G_A\rangle=2\sum_{S\not\ni b}w_Sf(S)G_A(S)$. The term $S=\emptyset$ of this sum is $G_A(\emptyset)\ge f(A)$. Let $S\ne\emptyset$ and $b\notin S$. Then $G_A(S)=f(T)$, where $T$ is one of the sets $S$, $S\cup A$, $S\cup X$ with $X\in\mathcal X_A(S)$, and $T\in\mathcal A$. In all cases $w_T\ge w_Aw_S$, by Lemma~\ref{lem:lowall:energy}(b) and
+Lemma~\ref{lem:lowall:levels}(a). So $w_Aw_SG_A(S)^2\le N$. With $|f|\le1$ and \eqref{eq:lowall:min},
+\[ w_A^{1/2}\sum_{S\ne\emptyset,\,S\not\ni b}w_S|f(S)G_A(S)|\le\sum_{S\ne\emptyset,\,S\not\ni b}w_S^{1/2}N^{1/2}\le Cx^\eta N^{1/2}. \]
+Hence $w_A^{1/2}\langle f,G_A\rangle\ge2w_A^{1/2}f(A)-Cx^\eta N^{1/2}$. For $p,q\ge0$ we have $((p-q)^+)^2\ge p^2-2pq$. Since $w_Af(A)^2\le N$, this gives
+\begin{equation}\label{eq:lowall:sp} w_A\bigl(\langle f,G_A\rangle^+\bigr)^2\ge4w_Af(A)^2-Cx^\eta N . \end{equation}
+The same holds for $A\in\mathcal C_b$ with $f(A)>0$.
+
+\emph{Connected sets suffice.} We claim that
+\begin{equation}\label{eq:lowall:conn} \sum_{A\in\mathcal C,\,f(A)>0}w_Af(A)^2\ge\tfrac12(1-Cx^{2\eta})N . \end{equation}
+Since $f(V\setminus T)=-f(T)$, the number $\frac12N$ is the sum of $w_Tf(T)^2$ over the sets $T\in\mathcal A$ with $f(T)>0$. Let $T$ be such a set, and let $A$ be the component of $a$ in the graph on $T$ if $a\in T$, and that of $b$ if $b\in T$. Then $A\in\mathcal C$ and $f(A)\ge f(T)>0$. If $T\ne A$, then $E(T)=E(A)+E(T\setminus A)$ and $T\setminus A\ne\emptyset,V$. By \eqref{eq:lowall:min} we get $w_Tf(T)^2\le x^{2\eta}w_Af(A)^2\le x^{2\eta}N$. So the sets $T\notin\mathcal C$
+contribute at most $Cx^{2\eta}N$ to $\frac12N$.
+
+\emph{Conclusion.} In the sum of the lemma we keep only the sets $A\in\mathcal C$ with $f(A)>0$. By \eqref{eq:lowall:cs}, \eqref{eq:lowall:sp} and \eqref{eq:lowall:conn} the sum is at least
+\[ \frac{g}{2+Cx^{2\eta}}\bigl(2(1-Cx^{2\eta})N-Cx^\eta N\bigr)\ge(1-Cx^\eta)\,gN . \qedhere \]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lowall}]
+By \eqref{eq:lowall:cost} and Lemma~\ref{lem:lowall:lower} there is a number $C$ which depends only on $n$, such that $(1-Cx^\eta)gN\le(1+Cx^\eta)D$. If $Cx^\eta\le\frac12$, then $(1+Cx^\eta)/(1-Cx^\eta)\le1+4Cx^\eta$. So the theorem holds with $C_n=4C$.
+\end{proof}
+
+\subsubsection*{The remaining case}
+The proof loses a factor $1+Cx^\eta$, because the cost and the scalar products are estimated separately. With other weights in place of $w_A$ one of the two estimates has no loss.
+\begin{proposition}\label{prop:lowall:mass}
+There are unique numbers $\alpha_A$, $A\in\mathcal C$, such that for every $T\in\mathcal A_a$
+\begin{equation}\label{eq:lowall:alpha} \sum_{A\in\mathcal C_a}\alpha_A\sum_{S\not\ni b,\ S\cup A=T}w_S=w_T , \end{equation}
+and the same holds with $a$ and $b$ exchanged. They are positive if $\beta$ is large enough, depending on $J$. At every $\beta$ at which all $\alpha_A$ are nonnegative,
+\[ \sum_{A\in\mathcal C,\,f(A)>0}\alpha_A\|G_A\|^2\ge N . \]
+\end{proposition}
+\begin{proof}
+Let $T\in\mathcal A_a$, let $A_1$ be the component of $a$ in the graph on $T$, and $S_1=T\setminus A_1$. If $A\in\mathcal C_a$ and $S\cup A=T$, then $A\subseteq A_1$ and $S=S_1\cup U$ with $U\cup A=A_1$. There is no coupling between $S_1$ and $A_1$, so $w_S=w_{S_1}w_U$ and $w_T=w_{S_1}w_{A_1}$. Thus \eqref{eq:lowall:alpha} for $T$ is $w_{S_1}$ times the same equation for $A_1$, and it is enough to consider $T\in\mathcal C_a$. For $T\in\mathcal C_a$ the
+equation contains $\alpha_T$ with the positive factor $\sum_{S\subseteq T}w_S$, and otherwise only $\alpha_A$ with $A\subsetneq T$. So the numbers $\alpha_A$ are determined one after the other.
+
+For $T\in\mathcal C_a$ the pair $(A,S)=(T,\emptyset)$ is the only one in \eqref{eq:lowall:alpha} with $w_Aw_S=w_T$. For any other pair with this property $S=T\setminus A$ would be nonempty and without coupling to $A$, by Lemma~\ref{lem:lowall:energy}(b), and $T$ would not be connected. So $w_Aw_S\le x^{2\eta}w_T$ for the other pairs. By induction on the number of elements, $\alpha_T/w_T\to1$ as $\beta\to\infty$.
+
+Now let all $\alpha_A$ be nonnegative. Let $T\in\mathcal A_a$ with $f(T)>0$, and let $A\in\mathcal C_a$, $b\notin S$ and $S\cup A=T$. As $A\subseteq T$, we have $f(A)\ge f(T)>0$. Also $G_A(S)\ge f(T)$. For $a\notin S$ this follows from $G_A(S)\ge f(S\cup A)$, and for $a\in S$ from $G_A(S)=f(S)$ and $S\subseteq T$. Since $\|G_A\|^2=2\sum_{S\not\ni b}w_SG_A(S)^2$, \eqref{eq:lowall:alpha} gives
+\[ \sum_{A\in\mathcal C_a,\,f(A)>0}\alpha_A\|G_A\|^2\ge2\sum_{T\in\mathcal A_a,\,f(T)>0}w_Tf(T)^2 . \]
+Add the inequality with $a$ and $b$ exchanged. The right sides add up to $2\sum w_Tf(T)^2$ over all $T\in\mathcal A$ with $f(T)>0$, and this is $N$, since sets with $f(T)=0$ contribute nothing.
+\end{proof}
+
+\begin{remark}
+We do not know whether $gN\le D$ for all large $\beta$ when the limit $\ell$ in Corollary~\ref{cor:lowall:limit} is $1$. By Theorem~\ref{thm:height} this case requires $\delta=0$. It seems to occur. Take five sites $a,b,c,d,e$ with unit clocks, $J_{ac}=J_{cd}=J_{be}=1$, $J_{ce}=3$, $J_{de}=9$ and no other couplings. Numerically $1-gN/D$ is close to $x/2$ for small $x$. In general $1-gN/D$, if it is positive, may be much smaller than the error $C_nx^\eta$ in
+Theorem~\ref{thm:lowall}. By Corollary~\ref{cor:lowall:gap}, raising $J_{ab}$ can then raise the gap at most by a factor $1+C_n'x^{E_{ab}+\eta}$.
+
+With the sums over $A\in\mathcal C$, $f(A)>0$, it would be enough to show for all large $\beta$ that $D^+(G_A)\ge g\|G_A\|^2$ for these $A$ and that
+\[ \sum_A\alpha_AD^+(G_A)-D\ \le\ g\Bigl(\sum_A\alpha_A\|G_A\|^2-N\Bigr). \]
+By Proposition~\ref{prop:lowall:mass} the right side is nonnegative at low temperature.
+\end{remark}

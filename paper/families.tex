@@ -1,0 +1,101 @@
+\section{Comparison with the value at zero}\label{sec:zero}
+For unit clocks Lemma~\ref{lem:quasi} and the first claim of Lemma~\ref{lem:criterion} are due to Soga \cite{Soga,SogaStrong}, who also shows that the condition is necessary when it is
+required of some odd eigenfunction for $g$. The last claim of Lemma~\ref{lem:criterion} is due to Titov \cite{Titov}, and Lemma~\ref{lem:pendant} is a case of Soga's theorem on
+bridges \cite{Soga}. For arbitrary clocks the first claim of Lemma~\ref{lem:quasi} is also in \cite{SauersML}.
+\begin{lemma}\label{lem:quasi}
+As a function of a single coupling $J_{ab}\ge0$ the gap is quasiconcave: $\operatorname{gap}(s)\ge\min(\operatorname{gap}(s_1),\operatorname{gap}(s_2))$ for $s_1\le s\le s_2$.
+Hence, if $\operatorname{gap}(s)\le\operatorname{gap}(0)$ for all $s\ge0$, the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:pmix}Write the law as $(1-p)\nu_-+p\nu_+$. The parameter $p$ increases with $J_{ab}$. By Lemma~\ref{lem:eigen} the gap is at least $c$ if and only if
+$\sum_vC_vE\operatorname{Var}_v f\ge cE f^2$ for all odd $f$, where $\operatorname{Var}_v$ is the conditional variance given the other spins. Now
+$E\operatorname{Var}_vf$ is the least value of $E(f-q)^2$ over functions $q$ of the other spins, so it is concave in $p$, and $Ef^2$ is affine in $p$. So the set of $p$ with
+gap at least $c$ is an interval. For the last claim take $s_1=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:criterion}
+Let $g$ be the gap at $J_{ab}=0$, with eigenfunction $f$ odd, and let $e_0(f)$ be formed at $J_{ab}=0$. If
+$E_{\nu_-}[e_0(f)]\ge gE_{\nu_-}[f^2]$, then the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$. In particular this holds if $\lambda_{ab}\ge g$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:Ns}Let $N(s)$ be the mean of $e_0(f)-gf^2$ at $J_{ab}=s$. Then $N(0)=0$, and the mean under $\nu_-$ is nonnegative, so the mean under $\nu_+$ is at most $0$. As $p$ increases with
+$s$, $N(s)\le0$. As in the proof of Lemma~\ref{lem:deriv}, $\operatorname{gap}(s)-g\le N(s)/E_sf^2\le0$. Now use Lemma~\ref{lem:quasi}. For the last claim take $f$ increasing and use
+Lemma~\ref{lem:merge}.
+\end{proof}
+
+\begin{lemma}\label{lem:pendant}
+If $a$ is the only neighbour of $b$, the gap is nonincreasing in $J_{ab}$, for all clocks. It is at most the gap of the system without $b$.
+\end{lemma}
+\begin{proof}
+At $J_{ab}=0$ the site $b$ is free, and $g=\min(g',C_b)$ with $g'$ the gap of the system without $b$. If $g=g'$, take for $f$ an odd eigenfunction of that system. It does not
+depend on $\sigma_b$, and the other spins have the same law under $\nu_-$ as in that system, so equality holds in Lemma~\ref{lem:criterion}. If $g=C_b$, take $f=\sigma_b$; then
+$e_0(f)=C_b$ and $f^2=1$, with equality again.
+\end{proof}
+
+\section{Ordered contacts}
+The two theorems of this section pass from $n-1$ sites to $n$ sites. For five sites they use Theorem~\ref{thm:four}, whose proof in Section~\ref{sec:four} does not depend on this section.
+\begin{theorem}\label{thm:ordered}
+Let $n\ge2$ and suppose the gap is nonincreasing in every coupling for all systems on $n-1$ sites. On $n$ sites let $v_1\neq b$ be a site and let $v_2,\dots,v_r$ be the other
+neighbours of $b$, ordered so that
+\[ J_{bv_j}\le J_{v_iv_j}\quad(i<j),\qquad C_{v_i}\le C_b\quad(i<r). \]
+Then the gap is nonincreasing in $J_{bv_1}$ on $[0,\infty)$. By Theorem~\ref{thm:four} this holds without further assumption for $n=5$.
+\end{theorem}
+\begin{proof}
+Induction on $r$. The case $r=1$ is Lemma~\ref{lem:pendant}. Let $r>1$, $a=v_1$, and let $g$ be the gap at $J_{ab}=0$. The contacts satisfy $k\le h$ at every site, and
+$\min(C_a,C_b)=C_a$. Raising the contacts of $m$ from $h-k$ to $h$ inside a system on $n-1$ sites gives the system without $b$, so $\lambda_{ab}$ is at least the gap $g'$ of
+that system. At $J_{ab}=0$ the neighbours of $b$ are $v_2,\dots,v_r$ and satisfy the same conditions, so by induction the gap does not decrease when $J_{bv_2}$ is lowered to $0$.
+Continue with $v_3,\dots,v_r$. At the end $b$ is free and the gap is $\min(g',C_b)$, so $g\le g'\le\lambda_{ab}$. Use Lemma~\ref{lem:criterion}.
+\end{proof}
+The conditions hold for every order if all clocks are equal, the neighbours of $b$, with $a$ counted among them, are pairwise joined, and no edge at $b$ is stronger than an edge joining two neighbours of $b$.
+
+The next theorem uses the hypothesis on $n-1$ sites in another way. For unit clocks the sum over a spin with two contacts, with the comparison of variances used below, is in \cite{TitovTwin}, and \cite{Titov} uses a comparison of this kind for ordered contacts in a counterexample with the fewest edges. No condition on the couplings between the neighbours of $b$ is needed, but $b$ may have only three of them besides $a$. If $b$ has one, two or three neighbours besides $a$, the hypotheses of Theorem~\ref{thm:ordered} with $v_1=a$
+imply those of Theorem~\ref{thm:three}, so for $n=5$ Theorem~\ref{thm:ordered} adds only the case of Lemma~\ref{lem:pendant}, in which $a$ is the only neighbour of $b$ and the clocks are arbitrary.
+\begin{theorem}\label{thm:three}
+Let $n\ge3$ and suppose the gap is nonincreasing in every coupling for all systems on $n-1$ sites. On $n$ sites let $a\ne b$, let $b$ have at most three neighbours other than $a$, and suppose
+$J_{bc}\le J_{ac}$ for all $c\ne a,b$ and $C_a\le C_b$. Then the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$. By Theorem~\ref{thm:four} this holds without further assumption for $n\le5$.
+\end{theorem}
+\begin{proof}
+\leavevmode\phantomsection\label{def:Gzero}Let $G_0$ be the system at $J_{ab}=0$ and $g$ its gap. Let $c_1,c_2,c_3$ be the neighbours of $b$ in $G_0$, with $k_i=J_{bc_i}$; if there are fewer, take further spins with $k_i=0$. The sum over $\sigma_b$ multiplies the weight of the other
+spins by $2\cosh(\sum_ik_i\sigma_{c_i})$. \leavevmode\phantomsection\label{def:Deltaij}This is a positive even function of three spins, so it equals $\mathrm{const}\cdot\exp(\sum_{i<j}\Delta_{ij}\sigma_{c_i}\sigma_{c_j})$, and comparing its four values gives
+\[ e^{4\Delta_{12}}=\frac{\cosh2(k_1+k_2)+\cosh2k_3}{\cosh2(k_1-k_2)+\cosh2k_3}\ge1, \]
+and likewise for the other pairs. If $k_i=0$ then $\Delta_{ij}=0$ for all $j$. So under $G_0$ the spins other than $\sigma_b$ have the law of a system $G'$ on $n-1$ sites, whose couplings are those of $G_0$ raised by $\Delta_{ij}\ge0$ on the pairs $c_i,c_j$.
+
+Let $F$ be a function which does not depend on $\sigma_b$. Then $E[F^2]$ is the same in $G_0$ and in $G'$, and the term of $b$ in the Dirichlet form is zero. For another site $v$ the mean conditional variance of $F$ given the other spins is
+at most as large in $G_0$ as in $G'$, because in $G_0$ one also conditions on $\sigma_b$. Hence $g\le\operatorname{gap}(G')$.
+
+In the system $H\ast m$ the site $m$ has clock $C_a$ and contacts $J_{ac}-J_{bc}\in[0,J_{ac}]$. Raise these contacts to $J_{ac}$ and the couplings of the pairs $c_i,c_j$ by $\Delta_{ij}$, one at a time. The result is $G'$ with $m$ in the place of $a$. By the hypothesis
+on $n-1$ sites the gap does not increase, so $\lambda_{ab}\ge\operatorname{gap}(G')\ge g$. Use Lemma~\ref{lem:criterion}.
+\end{proof}
+
+\section{Two families of any size}
+The last claim of the next theorem, which is the case $c_2=\dots=c_N=K$, $C_b=1$, is due to Titov \cite[Section~4]{Titov}. If the clocks are $1$ and $x$ is the only neighbour of $a$ in
+$G_0$, then Theorem~\ref{thm:triangle} is Titov's result on the free edge of a triangle.
+\begin{theorem}\label{thm:complete}
+Let $H$ be the complete graph on $N\ge1$ sites with coupling $K\ge0$ on every edge and unit clocks. Join a site $b$ with clock $C_b\ge1$ to $H$ by couplings $c_1\ge0$ and
+$c_2,\dots,c_N\in[0,K]$. Then the gap is nonincreasing in $c_1$ on $[0,\infty)$. In particular, in a complete graph with equal couplings and unit clocks the gap is nonincreasing in any single
+coupling, the others being kept.
+\end{theorem}
+\begin{proof}
+Induction on $N$, and for given $N$ on the number $r$ of positive couplings among $c_2,\dots,c_N$. Let $a$ be the first site of $H$, let $g$ be the gap at $c_1=0$, and let $g_N$ be the gap
+of $H$. The merged system consists of the complete graph on $N-1$ sites and the site $m$ with unit clock and contacts $K-c_j\in[0,K]$. If $N>1$, raise these contacts to $K$ one
+at a time; by the theorem for $N-1$ this does not raise the gap, and the result is $H$. So $\lambda_{ab}\ge g_N$; for $N=1$ both sides are $1$. On the other hand, at $c_1=0$ lower
+the positive contacts among $c_2,\dots,c_N$ to $0$ one at a time. When $c_j$ is lowered, fewer than $r$ of the other contacts are positive, so by induction on $r$ the gap does not decrease.
+At the end $b$ is free, so $g\le g_N\le\lambda_{ab}$. Use Lemma~\ref{lem:criterion}. For the last claim take $C_b=1$ and $c_2=\dots=c_N=K$.
+\end{proof}
+
+\begin{theorem}\label{thm:triangle}
+Let $G_0$ be a system with an edge $ax$, and suppose its gap is nonincreasing in $J_{ax}$ on $[J_{ax}-k,J_{ax}]$, where $0\le k\le J_{ax}$. Add a site $b$ with $C_b\ge C_a$, joined to $x$ with
+coupling $k$ and to $a$ with coupling $J_{ab}$. Then the gap of the new system is nonincreasing in $J_{ab}$ on $[0,\infty)$.
+\end{theorem}
+\begin{proof}
+The merged system is $G_0$ with $J_{ax}-k$ in place of $J_{ax}$, so $\lambda_{ab}\ge\operatorname{gap}(G_0)$. At $J_{ab}=0$ the only neighbour of $b$ is $x$, so the gap there is at most
+$\operatorname{gap}(G_0)$ by Lemma~\ref{lem:pendant}. Use Lemma~\ref{lem:criterion}.
+\end{proof}
+
+\begin{remark}
+For contacts that are not ordered, $\lambda_{ab}$ can be smaller than the gap. Let $H=\{c,d\}$ have no edge, take unit clocks, and let $a$ be joined to $c$ only and $b$ to $d$ only, both with
+coupling $\kappa>0$. At $J_{ab}=0$ the gap is $1-\tanh\kappa$. In the merged system $m$ has contacts $\kappa$ and $-\kappa$. The function
+$\sigma_c-\sigma_d+2\sqrt{\tanh\kappa/\tanh2\kappa}\,\sigma_m$ is an odd eigenfunction with eigenvalue $1-\sqrt{\tanh\kappa\tanh2\kappa}$, which is smaller than $1-\tanh\kappa$. So the last
+statement of Lemma~\ref{lem:criterion} does not apply here. Titov gives the same example \cite[Section~5]{Titov}. The graph is a path, so the gap is still nonincreasing in $J_{ab}$ by
+\cite{Nacu}, and for all clocks by Theorem~\ref{thm:four}.
+\end{remark}

@@ -1,0 +1,40 @@
+\section{Contacts of comparable size}\label{sec:comparable}
+In Theorem~\ref{thm:three} the contacts of $a$ and $b$ are ordered. In this section they need not be, but they must be comparable in size. The merged system may then have contacts of both signs. We write its law as a mixture of two
+laws whose signs can be removed.
+\begin{theorem}\label{thm:comparable}
+Let $n\ge4$ and suppose the gap is nonincreasing in every coupling for all systems on $n-1$ sites. On $n$ sites let $a\ne b$, \leavevmode\phantomsection\label{def:uc}let $H$ be the set of the other sites, and write $h_c=J_{ac}$, $k_c=J_{bc}$ and $u_c=|h_c-k_c|$ for $c\in H$.
+Suppose that $h_c=k_c=0$ for all but at most three sites $c$, that $C_a\le C_b$, and that
+\begin{equation}\label{eq:comparable}
+\tfrac12h_c\le k_c\le\tfrac32h_c\quad(c\in H),\qquad \tanh J_{cd}\ge\tanh u_c\tanh u_d\quad(c,d\in H,\ c\ne d).
+\end{equation}
+Then the gap is nonincreasing in $J_{ab}$ on $[0,\infty)$. If $C_a=C_b$, the first condition may be replaced by $\frac12h_c\le k_c\le2h_c$. By Theorem~\ref{thm:four} the result holds without further assumption for $n=5$.
+\end{theorem}
+The second condition in \eqref{eq:comparable} is empty for pairs with $h_c=k_c$ or $h_d=k_d$.
+\begin{lemma}\label{lem:convex}
+Fix the clocks and a number $g\ge0$. The set of laws $\pi$ on $\{-1,1\}^V$ that are invariant under $\sigma\mapsto-\sigma$ and satisfy $\sum_vC_vE_\pi\operatorname{Var}_vf\ge gE_\pi f^2$ for all odd $f$ is convex.
+\end{lemma}
+\begin{proof}
+Let $f$ be odd. For a pair of configurations that differ at $v$, with weights $p$ and $q$ and values $f$ and $f'$, the contribution to $E_\pi\operatorname{Var}_vf$ is $\frac{pq}{p+q}(f-f')^2$, or $0$ if $p=q=0$. This is concave in $(p,q)$, and $E_\pi f^2$ is linear in $\pi$. So the
+left side minus the right side is concave in $\pi$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:comparable}]
+\leavevmode\phantomsection\label{def:Sthree}Let $S\subset H$ have three elements and contain all sites with a contact; if $H$ has only two sites, add an isolated site to $H$ for the computations with $S$, and drop it afterwards. For $w\in[0,\infty)^S$ let $\Delta_{cd}(w)$ be defined by
+\[ \cosh\Bigl(\sum_{c\in S}w_c\sigma_c\Bigr)=\mathrm{const}\cdot\exp\Bigl(\sum_{\{c,d\}\subset S}\Delta_{cd}(w)\sigma_c\sigma_d\Bigr). \]
+By the formula in the proof of Theorem~\ref{thm:three}, $\Delta_{cd}(w)\ge0$. The formula also shows that $\Delta_{cd}(w)$ is largest when the third component of $w$ is $0$. In that case $\tanh\Delta_{cd}(w)=\tanh w_c\tanh w_d$. Hence
+\begin{equation}\label{eq:Delta}
+0\le\tanh\Delta_{cd}(w)\le\tanh w_c\tanh w_d .
+\end{equation}
+Put $\Delta_{cd}(w)=0$ for the other pairs in $H$.
+
+\emph{The mixture.} \leavevmode\phantomsection\label{def:theta}Let $\theta=h-k$, so that $u=|\theta|$, let $\theta^+$ and $\theta^-$ be the positive and negative parts of $\theta$, taken coordinate by coordinate, and let $t_c=\sigma_c\sigma_m$. From $\theta+u=2\theta^+$ and $\theta-u=-2\theta^-$ we get
+\[ e^{\theta\cdot t}\cosh(u\cdot t)=\tfrac12\bigl(e^{2\theta^+\cdot t}+e^{-2\theta^-\cdot t}\bigr). \]
+Since $t_ct_d=\sigma_c\sigma_d$, division by $\cosh(u\cdot t)$ lowers the couplings in $H$ by $\Delta(u)$. So the law of $H\ast m$, which has the contacts $\theta$, is a mixture of two laws $\pi_1$ and $\pi_2$. Their weights are positive, because each is a positive constant times a partition function. Both have the couplings $J_{cd}-\Delta_{cd}(u)$ in $H$.
+The contacts of $m$ are $2\theta^+$ in $\pi_1$ and $-2\theta^-$ in $\pi_2$. By \eqref{eq:Delta} and \eqref{eq:comparable} the couplings in $H$ are nonnegative. So $\pi_1$ is ferromagnetic, and $\pi_2$ becomes ferromagnetic when $\sigma_m$ is replaced by $-\sigma_m$.
+
+\emph{The comparison.} Let $g$ be the gap at $J_{ab}=0$. As in the proof of Theorem~\ref{thm:three}, $g$ is at most the gap of the system $G'$ on $H\cup\{a\}$ with contacts $h$ and with the couplings $J_{cd}+\Delta_{cd}(k)$ in $H$. By \eqref{eq:comparable} we have $2\theta^+\le h$ and
+$2\theta^-\le h$. So both ferromagnetic systems of the last paragraph, with the clock $C_a$ at $m$, arise from $G'$ by lowering couplings. Both have $n-1$ sites, so by hypothesis their gaps are at least $\operatorname{gap}(G')\ge g$. By Lemma~\ref{lem:convex} the least Dirichlet quotient over odd functions on
+$H\ast m$ is at least $g$. This says that $\lambda_{ab}\ge g$. Use Lemma~\ref{lem:criterion}.
+
+If $C_a=C_b$, we compare $\pi_2$ with the system obtained by the sum over $\sigma_a$ in place of $\sigma_b$. It has the contacts $k$ and the couplings $J_{cd}+\Delta_{cd}(h)$, and its gap is at least $g$ too. The condition needed is $2(k_c-h_c)\le k_c$, that is, $k_c\le2h_c$.
+\end{proof}
+For unit clocks and $h=k$ the merged site is free, and the comparison is Titov's \cite{TitovTwin}. The proof uses three contact sites because for four spins the logarithm of $\cosh(w\cdot\sigma)$ also contains a product of all four.

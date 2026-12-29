@@ -1,0 +1,87 @@
+\section{Triangles on a common edge}\label{sec:pages}
+In this section $J_{ab}$ is the coupling that moves, and the other couplings have the following form. \leavevmode\phantomsection\label{def:pgraph}The sites other than $a$ and $b$ are divided into sets $H_0,H_1,\dots,H_r$ with $r\ge1$.
+Inside each set the couplings are arbitrary. For $i\ge1$ the set $H_i$ contains a site $v_i$, which is the only site of $H_i$ joined to a site outside $H_i$. It may be joined to $a$, to $b$ and to the other $v_j$ with $j\ge1$. We write
+\[ h_i=J_{av_i}>0,\qquad k_i=J_{bv_i}\ge0\qquad(1\le i\le r). \]
+The sites of $H_0$ are joined to $a$ by any couplings and are not joined to $b$. So the graph consists of triangles $abv_i$ on the common edge $ab$, with an arbitrary graph attached at each $v_i$ and an arbitrary graph attached at $a$. The sites $v_i$ may be joined to each other.
+
+\begin{theorem}\label{thm:pages}
+Let the couplings have this form and let $C_a\le C_b$. The gap is nonincreasing in $J_{ab}$ on $[0,\infty)$ in each of the following cases. In \textup{(i)}, \textup{(ii)} and \textup{(iii)} we assume that $J_{v_iv_j}=0$ for all $i\ne j$.
+\begin{enumerate}
+\item[(i)] $k_i\le h_i$ for all $i$, and $k_i<h_i$ for at most two $i$.
+\item[(ii)] $k_i\le h_i$ for all $i$, and $\prod_{i=1}^r\sinh(2h_i+2k_i)\ge\prod_{i=1}^r2\sinh(2h_i)$.
+\item[(iii)] $r=1$ and $k_1\le2h_1$.
+\item[(iv)] $r=2$, $h_1=h_2$, $k_1=k_2\le h_1$, and $J_{v_1v_2}\ge0$ is arbitrary.
+\end{enumerate}
+\end{theorem}
+\begin{corollary}\label{cor:hung}
+Let $a,b,v$ be a triangle in any system. Suppose that $b$ has no other neighbours, and that after the removal of $b$ every path from $a$ to $v$ uses the edge $av$. If $J_{bv}\le2J_{av}$ and $C_a\le C_b$, the gap is nonincreasing in $J_{ab}$. If $J_{ab}\le2J_{av}$ and $C_v\le C_b$,
+it is nonincreasing in $J_{bv}$.
+\end{corollary}
+\begin{proof}
+The first claim is case (iii), where $H_1$ is the component of $v$ after the removal of $a$ and $b$. For the second claim exchange $a$ and $v$.
+\end{proof}
+
+For unit clocks, one triangle and $H_0$ empty, the theorem is contained in Titov's result on the free edge of a triangle attached to an arbitrary graph at one site \cite[Section~4]{Titov}. That result has no condition on $h_1$ and $k_1$. For unit clocks, one triangle, $k_1\le h_1$ and any $H_0$, the
+same argument works, because it uses only that $av_1$ is a bridge when $b$ is removed. This is Theorem~\ref{thm:triangle} together with Soga's theorem on bridges \cite{Soga}. For unit clocks, any number of triangles with $k_i=h_i$, each $H_i$ a single site and $H_0$ empty, the result is in \cite{TitovTwin}. The argument given there for one contact site also covers arbitrary graphs at the $v_i$ when $k_i=h_i$ for all $i$ and $H_0$ is empty.
+
+A graph to which case (i) applies is the complete graph on $a,b,v_1,v_2$ without the edge $v_1v_2$, with arbitrary graphs attached at $a$, $v_1$ and $v_2$. When both $k_i$ are positive, Theorem~\ref{thm:ordered} does not apply to it, because $v_1$ and $v_2$ are not joined. Case (iv) concerns the complete graph on $a,b,v_1,v_2$ with graphs attached at $a$, $v_1$ and $v_2$. Without attached graphs it is contained in Theorem~\ref{thm:four}, and for unit clocks and $h_1=k_1$ it is due to Soga \cite{SogaFour}.
+For $h_1=k_1$, unit clocks and a path formed by the sites other than $a$ and $b$, it is in \cite{TitovTwin}. The attached graphs are what case (iv) adds.
+
+\subsection*{Random signs}
+\leavevmode\phantomsection\label{def:Ezero}Let $E_0$ be the mean at $J_{ab}=0$ and $E_m$ the mean in $H\ast m$. Put $q_i=\sigma_a\sigma_{v_i}$ in the first system and $q_i=\sigma_m\sigma_{v_i}$ in the second.
+\begin{lemma}\label{lem:signs}
+Let the couplings have the form above, with any $J_{v_iv_j}\ge0$. Let $C_a\le C_b$, and let $g$ be the gap at $J_{ab}=0$. Suppose there are random signs $\varepsilon_1,\dots,\varepsilon_r$, independent of the spins, such that
+\begin{equation}\label{eq:moments}
+E\Bigl[\prod_{i\in S}\varepsilon_i\Bigr]\,E_0\Bigl[\prod_{i\in S}q_i\Bigr]=E_m\Bigl[\prod_{i\in S}q_i\Bigr]\qquad\text{for all }S\subset\{1,\dots,r\}.
+\end{equation}
+Then $\lambda_{ab}\ge g$.
+\end{lemma}
+\begin{proof}
+Let $J_{ab}=0$. Write the spins of $H_i$ as $\sigma_{v_i}\tau_i$, where $\tau_i$ is a configuration on $H_i$ with value $+$ at $v_i$. Given $\sigma_a$, $\sigma_b$ and $q=(q_1,\dots,q_r)$, the configurations $\tau_1,\dots,\tau_r$ and $\sigma_{H_0}$ are independent, because the interaction of the sites $v_i$ with each other and with $a$ and $b$ is a function of $\sigma_a\sigma_b$ and $q$. The law of $\tau_i$ depends only on the couplings inside $H_i$, and
+the law of $\sigma_{H_0}$ depends only on $\sigma_a$. By the symmetry under a global flip, $\sigma_a$ is a fair sign independent of $q$. All this holds for $H\ast m$ with $m$ in the place of $a$, and with the same conditional laws.
+
+\leavevmode\phantomsection\label{def:Teps}For a sign vector $\varepsilon$ let $T_\varepsilon$ multiply all spins of $H_i$ by $\varepsilon_i$ for each $i\ge1$, leave $\sigma_{H_0}$ unchanged, and give $m$ the spin $\sigma_a$. The spin $\sigma_b$ is forgotten. This map keeps every $\tau_i$ and changes $q_i$ to $\varepsilon_iq_i$. By \eqref{eq:moments} the vector
+$(\varepsilon_iq_i)_i$ has the law of $q$ in $H\ast m$, since a law on $\{-1,1\}^r$ is determined by these moments. So if $\sigma$ has the law at $J_{ab}=0$ and $\varepsilon$ is independent of it, $T_\varepsilon\sigma$ has the law of $H\ast m$.
+
+Let $F$ be an odd function on $H\ast m$ whose Dirichlet quotient is $\lambda_{ab}$, and put $f_\varepsilon=F\circ T_\varepsilon$. Each $f_\varepsilon$ is odd and does not depend on $\sigma_b$, and the mean of $E_0[f_\varepsilon^2]$ over $\varepsilon$ is $E_m[F^2]$. Let $v\ne b$, let $v'=v$ if $v\ne a$, and let $v'=m$ if $v=a$. The function
+$(P_{v'}F)\circ T_\varepsilon$ does not depend on $\sigma_v$. Hence
+\[ E_0\operatorname{Var}_vf_\varepsilon\le E_0\bigl[\bigl((F-P_{v'}F)\circ T_\varepsilon\bigr)^2\bigr], \]
+and the mean of the right side over $\varepsilon$ is $E_m\operatorname{Var}_{v'}F$. The variance for $v=b$ is zero. The clock of $m$ is $C_a$. Using the definition of $g$ for each $f_\varepsilon$ and taking the mean over $\varepsilon$ we get
+\[ g\,E_m[F^2]\le\sum_{v\ne b}C_v\,E_m\operatorname{Var}_{v'}F=\lambda_{ab}\,E_m[F^2]. \qedhere \]
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:pages}}
+By Lemma~\ref{lem:criterion} and Lemma~\ref{lem:signs} it is enough to find signs with \eqref{eq:moments}. \leavevmode\phantomsection\label{def:tpm}In the first three cases put
+\[ t_i^+=\tanh(h_i+k_i),\qquad t_i^-=\tanh(h_i-k_i),\qquad x_i=t_i^-/t_i^+ . \]
+At $J_{ab}=0$ the joint weight of $\sigma_a\sigma_b$ and $q$ is $\prod_ie^{(h_i+\sigma_a\sigma_bk_i)q_i}$. Given $\sigma_a\sigma_b=\pm1$ the $q_i$ are therefore independent with means $t_i^\pm$. \leavevmode\phantomsection\label{def:pipm}Let $\pi_\pm$ be the probability of $\sigma_a\sigma_b=\pm1$. Then
+\[ \frac{\pi_+}{\pi_-}=\prod_{i=1}^r\frac{\cosh(h_i+k_i)}{\cosh(h_i-k_i)}\ge1 . \]
+In $H\ast m$ the $q_i$ are independent with means $t_i^-$.
+
+\emph{Case (iii).} At $J_{ab}=0$ the only neighbour of $b$ is $v_1$, so $E_0[q_1]=\tanh h_1$. In $H\ast m$ the mean is $\tanh(h_1-k_1)$, and $|h_1-k_1|\le h_1$. So there is a random sign $\varepsilon_1$ with mean $\tanh(h_1-k_1)/\tanh h_1$.
+
+In cases (i) and (ii) we have $0\le x_i\le1$, \leavevmode\phantomsection\label{def:rhoS}and \eqref{eq:moments} asks for signs with the moments
+\[ \rho(S)=\frac{\prod_{i\in S}x_i}{\pi_++\pi_-\prod_{i\in S}x_i} . \]
+As $\rho(\emptyset)=1$, such signs exist if and only if $\sum_S\rho(S)\prod_{i\in S}\delta_i\ge0$ for every $\delta\in\{-1,1\}^r$.
+
+\emph{Case (i).} If $k_i=h_i$ then $x_i=0$, and $\rho(S)=0$ for every $S$ containing $i$. For these $i$ take fair signs, independent of all others. Let $I$ be the set of the other indices; it has at most two elements. If $I=\{i\}$, a sign with mean $\rho(\{i\})\in[0,1]$ is enough. \leavevmode\phantomsection\label{def:phi}Let $I=\{1,2\}$, and put $L_i=-\log x_i\ge0$ and
+$\varphi(y)=1/(\pi_-+\pi_+e^y)$. Then
+\[ \rho(\emptyset)=\varphi(0),\qquad\rho(\{i\})=\varphi(L_i),\qquad\rho(\{1,2\})=\varphi(L_1+L_2). \]
+The function $\varphi$ is positive and decreasing. Its second derivative has the sign of $\pi_+e^y-\pi_-$, so it is convex on $[0,\infty)$. For $\delta=(1,1)$ the sum is positive. For $\delta=(1,-1)$ it is $\varphi(0)-\varphi(L_2)+\varphi(L_1)-\varphi(L_1+L_2)\ge0$, and $\delta=(-1,1)$ is similar. For $\delta=(-1,-1)$ it is
+$\varphi(0)+\varphi(L_1+L_2)-\varphi(L_1)-\varphi(L_2)$, which is nonnegative by convexity.
+
+\emph{Case (ii).} We have
+\[ 1+x_i=\frac{\sinh2h_i}{\cosh(h_i-k_i)\sinh(h_i+k_i)},\qquad\text{so the hypothesis is}\qquad\prod_{i=1}^r(1+x_i)\le\frac{\pi_+}{\pi_-}. \]
+It implies $\pi_+>\pi_-$: if all $k_i$ are $0$ then $x_i=1$ and $\pi_+=\pi_-$, which contradicts it. \leavevmode\phantomsection\label{def:An}Expanding $\rho(S)$ in powers of $\pi_-/\pi_+$ we get
+\[ \sum_S\rho(S)\prod_{i\in S}\delta_i=\sum_{n\ge0}(-1)^nA_n,\qquad A_n=\frac{\pi_-^n}{\pi_+^{n+1}}\prod_{i=1}^r\bigl(1+\delta_ix_i^{n+1}\bigr)\ge0 . \]
+For $x\in[0,1]$ we have $1+x^{n+2}\le1+x^{n+1}$ and
+\[ (1+x)(1-x^{n+1})-(1-x^{n+2})=x-x^{n+1}\ge0 . \]
+Hence $A_{n+1}\le A_n\,(\pi_-/\pi_+)\prod_i(1+x_i)\le A_n$. Also $A_n\to0$. An alternating series with nonincreasing terms that tend to $0$ and a nonnegative first term has a nonnegative sum.
+
+\emph{Case (iv).} \leavevmode\phantomsection\label{def:four4}Write $h=h_1=h_2$, $k=k_1=k_2$ and $K=J_{v_1v_2}$. Let $R$ be the quotient $E_m[q_i]/E_0[q_i]$, which is the same for $i=1,2$, and let $R_{12}=E_m[q_1q_2]/E_0[q_1q_2]$. Signs with the moments $R$, $R$, $R_{12}$ exist if $R_{12}\le1$ and $1+R_{12}\ge2R\ge0$. Put
+\[ y_m=e^{2K}\cosh2(h-k),\qquad y_0=e^{2K}\cosh2h\cosh2k . \]
+Then $1\le y_m\le y_0$ and $y_0>1$. In $H\ast m$ the weights of $q=(1,1)$ and $q=(-1,-1)$ are proportional to $e^{2K\pm2(h-k)}$, and those of the other two values to $1$. At $J_{ab}=0$ the weights are proportional to $e^{2K\pm2h}\cosh2k$ and $1$. This gives
+\[ E_m[q_1q_2]=\frac{y_m-1}{y_m+1},\qquad E_0[q_1q_2]=\frac{y_0-1}{y_0+1},\qquad R=\kappa\,\frac{y_0+1}{y_m+1},\qquad\kappa=\frac{\sinh2(h-k)}{\sinh2h\cosh2k}\ge0 . \]
+So $0\le R_{12}\le1$. After multiplication by $(y_m+1)/(y_0+1)$ the inequality $1+R_{12}\ge2R$ becomes
+\[ \frac{y_m+1}{y_0+1}+\frac{y_m-1}{y_0-1}=\frac{2(y_my_0-1)}{y_0^2-1}\ \ge\ 2\kappa . \]
+With $s=e^{4K}$, $c_m=\cosh2(h-k)$ and $c_0=\cosh2h\cosh2k$ the left side is $2(sc_mc_0-1)/(sc_0^2-1)$. Its derivative in $s$ has the sign of $c_0(c_0-c_m)\ge0$. As $\kappa$ does not depend on $K$, it is enough to have the inequality for $K=0$. There the signs exist by case (i), and so
+$1+R_{12}\ge2R$. \qed
