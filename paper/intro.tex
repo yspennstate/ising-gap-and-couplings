@@ -65,10 +65,12 @@ Titov \cite{TitovTwin} considered two sites $a,b$ with equal contacts, $J_{ac}=J
 $J_{ad}=J_{bd}$ with any $J_{cd}$. In \cite{Titov} the contacts are arbitrary, and the gap is compared with that of the system in which $a$ and $b$ are replaced by one site with couplings $J_{ac}-J_{bc}$. This comparison is the main tool of the present paper. Among the
 applications are the free edge of a triangle attached to an arbitrary graph at one site, and a pair with equal contacts for which a slowest component of the rest is a complete graph with equal couplings. Titov also shows that in a counterexample with the smallest number of edges the two contact vectors are not ordered.
 
-Two statements have been proved in Lean. The first \cite{Lean725} treats every edge of every graph on which the row sums $\sum_j\tanh J_{ij}$ of the given couplings are at most $1/1024$, with no bound on the
+The following two statements have been proved in Lean. The first \cite{Lean725} treats every edge of every graph on which the row sums $\sum_j\tanh J_{ij}$ of the given couplings are at most $1/1024$, with no bound on the
 strength added to the edge. The second \cite{Lean788} is a formal proof of Soga's result on edges whose removal leaves a graph of maximum degree two. We read the statements and did not run the formal proofs.
 
-For arbitrary clocks we know of one source, \cite{SauersML}. It contains the quasiconcavity in a single coupling for arbitrary clocks, and a proof of monotonicity in the limit in which all sites but at most two are infinitely fast. It also asks whether signs on the couplings can lower the gap on odd functions. A negative answer would
+Two records posted on Zenodo in late December 2026 bear on edges whose removal disconnects the graph and on high temperature. Ceballos Rastello \cite{Ceballos} proved monotonicity in the coupling of a pendant edge whose leaf has no field, with arbitrary fields at the other sites, and states that the proof is checked in Lean; we did not run it. Xu \cite{Xu} proved that the gap on the component which a bridge joins decreases strictly in the coupling of the bridge, for arbitrary clocks. For unit clocks Xu also proves monotonicity in a coupling of any strength when, without that coupling, the sum of the couplings at every site is small enough.
+
+For arbitrary clocks we know of two sources. One is the bridge theorem of \cite{Xu}. The other, \cite{SauersML}, contains the quasiconcavity in a single coupling for arbitrary clocks, and a proof of monotonicity in the limit in which all sites but at most two are infinitely fast. It also asks whether signs on the couplings can lower the gap on odd functions. A negative answer would
 imply monotonicity in every coupling; see Section~\ref{sec:open}.
 
 \subsection*{How the results relate to these}
