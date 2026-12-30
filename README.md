@@ -1,5 +1,7 @@
 # On the monotonicity of the spectral gap of Ising heat-bath dynamics in the couplings
 
+Paper: [main.pdf](paper/main.pdf)
+
 Yitzchak Shmalo
 
 Take a ferromagnetic Ising model without external field on a finite graph, and let every spin be resampled at the times of a clock from its conditional law given the other spins. Peres asked whether the spectral gap of this dynamics is nonincreasing in every coupling. The question is in the book of Levin and Peres with contributions by Wilmer, *Markov Chains and Mixing Times*, second edition, Section 26.1, Question 2. Nacu stated it as a conjecture in *Glauber dynamics on the cycle is monotone* ([Probab. Theory Related Fields 127, 2003](https://doi.org/10.1007/s00440-003-0279-x)).
